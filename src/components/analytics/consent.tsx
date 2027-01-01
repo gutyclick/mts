@@ -17,6 +17,12 @@ import {
   setStatsPermission,
 } from "@/lib/analytics/client";
 import { GoogleAdsTag } from "./google-ads";
+import { MetaPixel } from "./meta-pixel";
+import {
+  metaPreference,
+  metaPreferenceKey,
+  metaConsentEvent,
+} from "@/lib/analytics/meta-pixel";
 import { adsPreference, adsPreferenceKey } from "@/lib/analytics/google-ads";
 import { destinationFromPath, publicStatsPath } from "@/lib/analytics/model";
 async function readPreference(signal?: AbortSignal) {
@@ -76,14 +82,20 @@ export function StatsProvider({
     [error, setError] = useState(false);
   const [adsChoice, setAdsChoice] = useState<"yes" | "no" | null>(null);
   const [adsDraft, setAdsDraft] = useState(false);
+  const [metaChoice, setMetaChoice] = useState<"yes" | "no" | null>(null);
+  const [metaDraft, setMetaDraft] = useState(false);
   useEffect(() => {
     const refresh = () => {
       try {
         const choice = adsPreference(localStorage.getItem(adsPreferenceKey));
         setAdsChoice(choice);
         setAdsDraft(choice === "yes" && !browserStatsBlocked());
+        const meta = metaPreference(localStorage.getItem(metaPreferenceKey));
+        setMetaChoice(meta);
+        setMetaDraft(meta === "yes" && !browserStatsBlocked());
       } catch {
         setAdsChoice("no");
+        setMetaChoice("no");
       }
     };
     refresh();
@@ -126,6 +138,8 @@ export function StatsProvider({
       setStatsPermission(false);
       setAdsChoice("no");
       setAdsDraft(false);
+      setMetaChoice("no");
+      setMetaDraft(false);
       try {
         localStorage.setItem(
           adsPreferenceKey,
@@ -134,6 +148,14 @@ export function StatsProvider({
             expires: Date.now() + 180 * 86400000,
           }),
         );
+        localStorage.setItem(
+          metaPreferenceKey,
+          JSON.stringify({
+            choice: "no",
+            expires: Date.now() + 180 * 86400000,
+          }),
+        );
+        window.dispatchEvent(new Event(metaConsentEvent));
       } catch {
         /* No storage means no advertising permission. */
       }
@@ -154,14 +176,28 @@ export function StatsProvider({
         choice === "yes" && adsDraft && !data.blocked && !browserStatsBlocked()
           ? "yes"
           : "no";
+      const meta =
+        choice === "yes" && metaDraft && !data.blocked && !browserStatsBlocked()
+          ? "yes"
+          : "no";
       try {
         localStorage.setItem(
           adsPreferenceKey,
           JSON.stringify({ choice: ads, expires: Date.now() + 180 * 86400000 }),
         );
         setAdsChoice(ads);
+        localStorage.setItem(
+          metaPreferenceKey,
+          JSON.stringify({
+            choice: meta,
+            expires: Date.now() + 180 * 86400000,
+          }),
+        );
+        setMetaChoice(meta);
+        window.dispatchEvent(new Event(metaConsentEvent));
       } catch {
         setAdsChoice("no");
+        setMetaChoice("no");
       }
       setStatsPermission(accepted);
       setState((old) => ({
@@ -293,6 +329,19 @@ export function StatsProvider({
             : "Allow advertising measurement cookies with Google Ads (optional). No personalized ads."}
         </span>
       </label>
+      <label className="stats-ads-choice">
+        <input
+          type="checkbox"
+          checked={metaDraft}
+          disabled={busy || state?.blocked}
+          onChange={(event) => setMetaDraft(event.target.checked)}
+        />
+        <span>
+          {es
+            ? "Permitir la medición de anuncios con Meta (Facebook e Instagram), incluidas las visitas, el carrito y las compras. Opcional."
+            : "Allow advertising measurement with Meta (Facebook and Instagram), including visits, cart activity and purchases. Optional."}
+        </span>
+      </label>
       <div className="stats-actions">
         <button type="button" disabled={busy} onClick={() => void choose("no")}>
           {es ? "Solo necesarias" : "Necessary only"}
@@ -302,7 +351,7 @@ export function StatsProvider({
           disabled={busy || state?.blocked || !state?.enabled}
           onClick={() => void choose("yes")}
         >
-          {adsDraft
+          {adsDraft || metaDraft
             ? es
               ? "Aceptar selección"
               : "Accept selection"
@@ -317,8 +366,13 @@ export function StatsProvider({
     <Context.Provider value={{ open: () => setManual(true) }}>
       {children}
       <GoogleAdsTag consent={adsChoice === "yes" && !state?.blocked} />
+      <MetaPixel
+        consent={
+          metaChoice === null ? null : metaChoice === "yes" && !state?.blocked
+        }
+      />
       {state?.enabled &&
-        (!state.choice || adsChoice === null) &&
+        (!state.choice || adsChoice === null || metaChoice === null) &&
         !state.blocked &&
         publicPage &&
         !manual && (

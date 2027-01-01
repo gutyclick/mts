@@ -1,0 +1,11 @@
+{
+  "timeZone": "America/Panama",
+  "utcOffsetHours": -5,
+  "groups": {
+    "Ancla": { "enabled": true, "always": true },
+    "A": { "enabled": true, "start": "11-15", "end": "01-15" },
+    "B": { "enabled": true, "start": "03-01", "end": "04-30" },
+    "C": { "enabled": true, "start": "06-01", "end": "08-31" },
+    "D": { "enabled": true, "start": "09-01", "end": "10-31" }
+  }
+}

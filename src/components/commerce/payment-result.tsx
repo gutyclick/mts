@@ -11,6 +11,8 @@ import {
   CircleX,
 } from "lucide-react";
 import { z } from "zod";
+import { GoogleAdsPurchase } from "@/components/analytics/google-ads-purchase";
+import { MetaPurchaseEvent } from "@/components/analytics/meta-conversion";
 import { useCart } from "./cart-provider";
 import { pathFor, type Locale } from "@/lib/i18n";
 import { experiencePath } from "@/lib/experience-routes";
@@ -32,6 +34,22 @@ const receiptSchema = z.object({
   total: z.number().int().positive(),
   currency: currencySchema,
   test: z.boolean(),
+  metaPurchase: z
+    .object({
+      event_id: z.string().regex(/^[a-f0-9]{64}$/),
+      value: z.number().positive(),
+      currency: currencySchema,
+    })
+    .nullable()
+    .optional(),
+  googleAdsPurchase: z
+    .object({
+      transaction_id: z.string().regex(/^[a-f0-9]{64}$/),
+      value: z.number().positive(),
+      currency: currencySchema,
+    })
+    .nullable()
+    .optional(),
   items: z.array(
     z.object({
       plan_id: z.string(),
@@ -221,6 +239,14 @@ export function PaymentResult({
             : "We’re checking your payment";
   return (
     <div className="container payment-result-wrap">
+      <MetaPurchaseEvent
+        purchase={paid && !receipt.test ? (receipt.metaPurchase ?? null) : null}
+      />
+      <GoogleAdsPurchase
+        purchase={
+          paid && !receipt.test ? (receipt.googleAdsPurchase ?? null) : null
+        }
+      />
       <section
         className={`commerce-card payment-result ${paid ? "payment-result-paid" : ""}`}
         aria-labelledby="payment-result-title"

@@ -52,6 +52,7 @@
   "estonia": "/images/destinations/estonia.png",
   "eswatini": "/images/destinations/esuatini.png",
   "ethiopia": "/images/destinations/etiopia.png",
+  "europe": "/images/destinations/europa.png",
   "fiji": "/images/destinations/fiyi.png",
   "finland": "/images/destinations/finlandia.png",
   "france": "/images/destinations/france.png",
@@ -120,5 +121,11 @@
   "united-kingdom": "/images/destinations/reino unido.png",
   "united-states": "/images/destinations/usa.png",
   "uruguay": "/images/destinations/uruguay.png",
-  "venezuela": "/images/destinations/venezuela.png"
+  "venezuela": "/images/destinations/venezuela.png",
+  "vietnam": "/images/destinations/vietnam.png",
+  "europe-30-areas": "/images/destinations/europa.png",
+  "europe-31-areas": "/images/destinations/europa.png",
+  "europe-33-areas": "/images/destinations/europa.png",
+  "europe-35-areas": "/images/destinations/europa.png",
+  "europe-40-areas-and-morocco": "/images/destinations/europa.png"
 }

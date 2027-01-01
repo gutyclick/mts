@@ -31,8 +31,10 @@ import { experiencePath } from "@/lib/experience-routes";
 import { pathFor, type Locale } from "@/lib/i18n";
 import { DestinationFlag } from "../destination-flag";
 import { planVariant } from "@/lib/plan-variants";
-import { Price, CartPrice } from "@/components/price";
+import { CartPrice } from "@/components/price";
 import { recordStats } from "@/lib/analytics/client";
+import { OfferPrice } from "../offer-price";
+import { metaProductEvent } from "@/lib/analytics/meta-pixel-client";
 
 const empty: CartLine[] = [];
 let memory = empty;
@@ -111,6 +113,22 @@ export function CartProvider({
   }>();
   const [isOpen, setOpen] = useState(false);
   const [notice, setNotice] = useState("");
+  const expiry = Math.min(
+    ...(response?.result.items ?? []).flatMap((item) =>
+      item.offerEndsAt ? [Date.parse(item.offerEndsAt)] : [],
+    ),
+  );
+  useEffect(() => {
+    if (!Number.isFinite(expiry)) return;
+    const timer = window.setTimeout(
+      () => {
+        setResponse(undefined);
+        setAttempt((value) => value + 1);
+      },
+      Math.min(2147483647, Math.max(100, expiry - Date.now() + 100)),
+    );
+    return () => window.clearTimeout(timer);
+  }, [expiry]);
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     if (key === "[]") return;
@@ -203,16 +221,20 @@ export function CartProvider({
       if (!current.some((item) => cartKey(item) === cartKey(line))) {
         const next = addCartLine(current, line);
         write(next);
-        if (JSON.stringify(current) !== JSON.stringify(next))
+        if (JSON.stringify(current) !== JSON.stringify(next)) {
           recordStats("add_to_cart", line.destination);
+          metaProductEvent("AddToCart", line.planId, undefined, line.quantity);
+        }
       }
     },
     add(line) {
       const before = snapshot();
       const next = addCartLine(before, line);
       write(next);
-      if (JSON.stringify(before) !== JSON.stringify(next))
+      if (JSON.stringify(before) !== JSON.stringify(next)) {
         recordStats("add_to_cart", line.destination);
+        metaProductEvent("AddToCart", line.planId, undefined, line.quantity);
+      }
       setNotice(
         JSON.stringify(before) === JSON.stringify(next)
           ? es
@@ -432,6 +454,23 @@ export function CartItems({ locale }: { locale: Locale }) {
                 }
               </small>
               {item.network && <small>{item.network}</small>}
+              {item.networks && (
+                <details>
+                  <summary>{es ? "Ver redes" : "View networks"}</summary>
+                  {item.networks}
+                </details>
+              )}
+              {item.activation && (
+                <small>
+                  {["First Network Connection", "network"].includes(
+                    item.activation,
+                  )
+                    ? es
+                      ? "Se activa al conectarse en destino"
+                      : "Activates when connected at destination"
+                    : item.activation}
+                </small>
+              )}
             </div>
             <button
               type="button"
@@ -468,8 +507,14 @@ export function CartItems({ locale }: { locale: Locale }) {
             </div>
             <span className="cart-price-pending">
               {item.retailPriceCents != null ? (
-                <Price
-                  cents={item.retailPriceCents}
+                <OfferPrice
+                  plan={{
+                    ...item,
+                    id: item.planId,
+                    name: item.planName,
+                    kind: "fixed",
+                    coverageCode: item.countryCode,
+                  }}
                   quantity={item.quantity}
                   locale={locale}
                 />

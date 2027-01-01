@@ -5,6 +5,7 @@ import {
   paymentHeaders,
 } from "@/lib/payments/checkout-server";
 import { runFulfillmentWorker } from "@/lib/fulfillment/server";
+import { queueMetaDelivery } from "@/lib/analytics/meta-capi-server";
 export const runtime = "nodejs";
 export const maxDuration = 60;
 export async function GET(request: NextRequest) {
@@ -59,6 +60,7 @@ export async function GET(request: NextRequest) {
       p_live: config.live,
     });
     if (settled.error) return reply(503);
+    if (input.status === "E" && config.live) queueMetaDelivery();
     if (input.status === "E")
       after(async () => {
         try {

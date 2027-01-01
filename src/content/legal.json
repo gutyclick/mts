@@ -410,7 +410,7 @@
           ]
         },
         {
-          "id": "google-ads",
+          "id": "section-11",
           "title": "Medición publicitaria opcional con Google Ads",
           "blocks": [
             {
@@ -424,6 +424,28 @@
             {
               "type": "paragraph",
               "text": "Guardamos únicamente tu elección publicitaria, sin identificador de persona, en el almacenamiento local mts_google_ads_consent_v1 durante un máximo de 180 días. Al retirar el permiso comunicamos el rechazo a Google; la etiqueta puede seguir enviando señales sin cookies. El permiso de estadísticas internas se gestiona por separado."
+            }
+          ]
+        },
+        {
+          "id": "section-12",
+          "title": "Medición publicitaria opcional con Meta",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Utilizamos Meta Pixel 1787726812346482 para medir visitas a páginas públicas, consultas de planes, adiciones al carrito, inicio del pago y compras confirmadas. Facebook e Instagram reciben estos eventos solo después de seleccionar expresamente la opción de Meta en Preferencias de privacidad. Aceptar estadísticas propias o Google Ads no concede permiso a Meta. Rechazar no impide comprar."
+            },
+            {
+              "type": "paragraph",
+              "text": "Antes del permiso no cargamos el código de Meta ni su imagen de seguimiento sin JavaScript. Tras aceptarlo, Meta puede recibir la dirección IP, datos técnicos del navegador, la página pública consultada, identificadores públicos de planes, importe, moneda y un identificador seudónimo para deduplicar compras. Puede utilizar cookies como _fbp y _fbc para atribuir publicidad. No enviamos correos, teléfonos, datos de tarjetas, QR, códigos de instalación, mensajes de soporte ni el identificador interno del pedido; no activamos correspondencia avanzada. Las conversiones de checkout se comunican desde una página de medición aislada con URL fija y sin referencia a la URL privada del pedido."
+            },
+            {
+              "type": "paragraph",
+              "text": "La elección se guarda en mts_meta_ads_consent_v1 por un máximo de 180 días y se puede retirar desde el pie de página. Respetamos Do Not Track y Global Privacy Control. Al retirar el permiso detenemos nuevos eventos, comunicamos la revocación a Meta e intentamos eliminar las cookies publicitarias de primera parte accesibles desde nuestro sitio. La retirada no borra automáticamente los datos ya recibidos por Meta, cuyos controles y plazos están descritos en https://www.facebook.com/privacy/policy/. Para evitar repetir una compra en el mismo navegador guardamos una lista limitada de identificadores seudónimos de eventos, sin importes ni datos de contacto, en mts_meta_purchases_v1; puedes eliminarla al borrar los datos del sitio."
+            },
+            {
+              "type": "paragraph",
+              "text": "Con el mismo permiso opcional, usamos la API de conversiones de Meta para enviar desde el servidor las vistas de planes, adiciones al carrito, inicios de compra y pagos confirmados. El identificador del evento coincide con el del píxel para evitar duplicados. La cookie técnica HttpOnly mts_meta_capi_v1 vincula el permiso al servidor hasta que venza la elección (máximo 180 días). La cola privada usa una ventana de reintento de 24 horas y elimina periódicamente los datos técnicos enviados, vencidos o retirados; conserva identificadores de evento sin datos del cliente durante un máximo de 7 días más el intervalo de limpieza. La retirada cancela envíos pendientes; un envío ya en curso puede terminar. No enviamos correo, teléfono ni nombres mediante esta API."
             }
           ]
         }
@@ -583,7 +605,11 @@
           "blocks": [
             {
               "type": "table",
-              "headers": ["Elemento", "Finalidad", "Duración identificada"],
+              "headers": [
+                "Elemento",
+                "Finalidad",
+                "Duración identificada"
+              ],
               "rows": [
                 [
                   "Cookies de autenticación Supabase sb-*",
@@ -689,7 +715,7 @@
           ]
         },
         {
-          "id": "google-ads",
+          "id": "section-6",
           "title": "Medición publicitaria opcional con Google Ads",
           "blocks": [
             {
@@ -703,6 +729,28 @@
             {
               "type": "paragraph",
               "text": "Guardamos únicamente tu elección publicitaria, sin identificador de persona, en el almacenamiento local mts_google_ads_consent_v1 durante un máximo de 180 días. Al retirar el permiso comunicamos el rechazo a Google; la etiqueta puede seguir enviando señales sin cookies. El permiso de estadísticas internas se gestiona por separado."
+            }
+          ]
+        },
+        {
+          "id": "section-7",
+          "title": "Medición publicitaria opcional con Meta",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Utilizamos Meta Pixel 1787726812346482 para medir visitas a páginas públicas, consultas de planes, adiciones al carrito, inicio del pago y compras confirmadas. Facebook e Instagram reciben estos eventos solo después de seleccionar expresamente la opción de Meta en Preferencias de privacidad. Aceptar estadísticas propias o Google Ads no concede permiso a Meta. Rechazar no impide comprar."
+            },
+            {
+              "type": "paragraph",
+              "text": "Antes del permiso no cargamos el código de Meta ni su imagen de seguimiento sin JavaScript. Tras aceptarlo, Meta puede recibir la dirección IP, datos técnicos del navegador, la página pública consultada, identificadores públicos de planes, importe, moneda y un identificador seudónimo para deduplicar compras. Puede utilizar cookies como _fbp y _fbc para atribuir publicidad. No enviamos correos, teléfonos, datos de tarjetas, QR, códigos de instalación, mensajes de soporte ni el identificador interno del pedido; no activamos correspondencia avanzada. Las conversiones de checkout se comunican desde una página de medición aislada con URL fija y sin referencia a la URL privada del pedido."
+            },
+            {
+              "type": "paragraph",
+              "text": "La elección se guarda en mts_meta_ads_consent_v1 por un máximo de 180 días y se puede retirar desde el pie de página. Respetamos Do Not Track y Global Privacy Control. Al retirar el permiso detenemos nuevos eventos, comunicamos la revocación a Meta e intentamos eliminar las cookies publicitarias de primera parte accesibles desde nuestro sitio. La retirada no borra automáticamente los datos ya recibidos por Meta, cuyos controles y plazos están descritos en https://www.facebook.com/privacy/policy/. Para evitar repetir una compra en el mismo navegador guardamos una lista limitada de identificadores seudónimos de eventos, sin importes ni datos de contacto, en mts_meta_purchases_v1; puedes eliminarla al borrar los datos del sitio."
+            },
+            {
+              "type": "paragraph",
+              "text": "Con el mismo permiso opcional, usamos la API de conversiones de Meta para enviar desde el servidor las vistas de planes, adiciones al carrito, inicios de compra y pagos confirmados. El identificador del evento coincide con el del píxel para evitar duplicados. La cookie técnica HttpOnly mts_meta_capi_v1 vincula el permiso al servidor hasta que venza la elección (máximo 180 días). La cola privada usa una ventana de reintento de 24 horas y elimina periódicamente los datos técnicos enviados, vencidos o retirados; conserva identificadores de evento sin datos del cliente durante un máximo de 7 días más el intervalo de limpieza. La retirada cancela envíos pendientes; un envío ya en curso puede terminar. No enviamos correo, teléfono ni nombres mediante esta API."
             }
           ]
         }
@@ -1112,7 +1160,7 @@
           ]
         },
         {
-          "id": "google-ads",
+          "id": "section-11",
           "title": "Optional advertising measurement with Google Ads",
           "blocks": [
             {
@@ -1126,6 +1174,28 @@
             {
               "type": "paragraph",
               "text": "We store only your advertising choice, with no personal identifier, in mts_google_ads_consent_v1 local storage for up to 180 days. Withdrawal signals denied consent to Google; the tag may continue sending cookieless signals. Internal statistics permission is managed separately."
+            }
+          ]
+        },
+        {
+          "id": "section-12",
+          "title": "Optional advertising measurement with Meta",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "We use Meta Pixel 1787726812346482 to measure public page visits, plan views, cart additions, checkout entry and confirmed purchases. These events are shared with Facebook and Instagram only after you explicitly select the Meta option in Privacy preferences. Accepting our internal statistics or Google Ads does not grant Meta permission. Refusal does not prevent purchases."
+            },
+            {
+              "type": "paragraph",
+              "text": "Before permission, we do not load Meta code or a JavaScript-free tracking image. Once permitted, Meta may receive your IP address, technical browser information, the public page visited, public plan identifiers, amount, currency and a pseudonymous event identifier for purchase deduplication. Cookies such as _fbp and _fbc may be used for advertising attribution. We do not send emails, phone numbers, card details, QR codes, installation codes, support messages or the internal order identifier, and we do not enable advanced matching. Checkout conversions are sent from an isolated measurement page with a fixed URL and no referrer disclosing the private order URL."
+            },
+            {
+              "type": "paragraph",
+              "text": "We store the choice in mts_meta_ads_consent_v1 for up to 180 days. You can withdraw it through the footer. We respect Do Not Track and Global Privacy Control. Withdrawal stops new events, signals revoked consent to Meta and attempts to remove first-party advertising cookies accessible from our site. It does not automatically erase data previously received by Meta; Meta's controls and retention are described at https://www.facebook.com/privacy/policy/. To avoid repeating purchases in the same browser, mts_meta_purchases_v1 holds a bounded list of pseudonymous event identifiers, without amounts or contact details; clearing site data removes it."
+            },
+            {
+              "type": "paragraph",
+              "text": "With the same optional permission, we use Meta Conversions API to send plan views, cart additions, checkout entry and confirmed payments from our server. Event identifiers match the pixel to prevent duplicates. The HttpOnly technical cookie mts_meta_capi_v1 links permission to the server until the choice expires (up to 180 days). The private queue uses a 24-hour retry window and periodically removes delivered, expired or withdrawn technical data; event identifiers without customer data remain for up to 7 days plus the cleanup interval. Withdrawal cancels pending deliveries; a transmission already in progress may finish. We do not send email, phone numbers or names through this API."
             }
           ]
         }
@@ -1285,7 +1355,11 @@
           "blocks": [
             {
               "type": "table",
-              "headers": ["Item", "Purpose", "Duration"],
+              "headers": [
+                "Item",
+                "Purpose",
+                "Duration"
+              ],
               "rows": [
                 [
                   "Supabase authentication cookies sb-*",
@@ -1391,7 +1465,7 @@
           ]
         },
         {
-          "id": "google-ads",
+          "id": "section-6",
           "title": "Optional advertising measurement with Google Ads",
           "blocks": [
             {
@@ -1405,6 +1479,28 @@
             {
               "type": "paragraph",
               "text": "We store only your advertising choice, with no personal identifier, in mts_google_ads_consent_v1 local storage for up to 180 days. Withdrawal signals denied consent to Google; the tag may continue sending cookieless signals. Internal statistics permission is managed separately."
+            }
+          ]
+        },
+        {
+          "id": "section-7",
+          "title": "Optional advertising measurement with Meta",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "We use Meta Pixel 1787726812346482 to measure public page visits, plan views, cart additions, checkout entry and confirmed purchases. These events are shared with Facebook and Instagram only after you explicitly select the Meta option in Privacy preferences. Accepting our internal statistics or Google Ads does not grant Meta permission. Refusal does not prevent purchases."
+            },
+            {
+              "type": "paragraph",
+              "text": "Before permission, we do not load Meta code or a JavaScript-free tracking image. Once permitted, Meta may receive your IP address, technical browser information, the public page visited, public plan identifiers, amount, currency and a pseudonymous event identifier for purchase deduplication. Cookies such as _fbp and _fbc may be used for advertising attribution. We do not send emails, phone numbers, card details, QR codes, installation codes, support messages or the internal order identifier, and we do not enable advanced matching. Checkout conversions are sent from an isolated measurement page with a fixed URL and no referrer disclosing the private order URL."
+            },
+            {
+              "type": "paragraph",
+              "text": "We store the choice in mts_meta_ads_consent_v1 for up to 180 days. You can withdraw it through the footer. We respect Do Not Track and Global Privacy Control. Withdrawal stops new events, signals revoked consent to Meta and attempts to remove first-party advertising cookies accessible from our site. It does not automatically erase data previously received by Meta; Meta's controls and retention are described at https://www.facebook.com/privacy/policy/. To avoid repeating purchases in the same browser, mts_meta_purchases_v1 holds a bounded list of pseudonymous event identifiers, without amounts or contact details; clearing site data removes it."
+            },
+            {
+              "type": "paragraph",
+              "text": "With the same optional permission, we use Meta Conversions API to send plan views, cart additions, checkout entry and confirmed payments from our server. Event identifiers match the pixel to prevent duplicates. The HttpOnly technical cookie mts_meta_capi_v1 links permission to the server until the choice expires (up to 180 days). The private queue uses a 24-hour retry window and periodically removes delivered, expired or withdrawn technical data; event identifiers without customer data remain for up to 7 days plus the cleanup interval. Withdrawal cancels pending deliveries; a transmission already in progress may finish. We do not send email, phone numbers or names through this API."
             }
           ]
         }

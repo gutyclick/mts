@@ -32,7 +32,8 @@ function safe(value: bigint): number {
 
 export function quoteTotals(input: QuoteInput) {
   const unit = integer(input.unitCents, "unitCents", 1);
-  if (unit % 100n !== 0n) throw new RangeError("Price must be whole USD");
+  if (unit % 50n !== 0n)
+    throw new RangeError("Price must use USD 0.50 increments");
   const quantity = integer(input.quantity, "quantity", 1, 10000);
   const tax = integer(input.taxCents, "taxCents");
   const wholesale =

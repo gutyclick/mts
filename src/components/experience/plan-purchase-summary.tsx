@@ -15,7 +15,7 @@ import { CompatibilityChecker } from "@/components/compatibility-checker";
 import { PlanInformation } from "./plan-information";
 import { PlanNetworkDetails } from "./plan-network-details";
 import { PlanVariant } from "../plan-variant";
-import { Price } from "@/components/price";
+import { OfferPrice } from "@/components/offer-price";
 
 export function PlanPurchaseSummary({
   locale,
@@ -64,10 +64,15 @@ export function PlanPurchaseSummary({
         <PlanVariant plan={plan} locale={locale} />
         {plan.retailPriceCents != null && (
           <strong className="selected-plan-price">
-            {<Price cents={plan.retailPriceCents} locale={locale} />}
+            <OfferPrice plan={plan} locale={locale} />
           </strong>
         )}
       </div>
+      {plan.recommended && (
+        <p className="pc-recommended-badge">
+          {es ? "Recomendado" : "Recommended"}
+        </p>
+      )}
       <div
         className="selected-plan-stats"
         role="status"
@@ -86,6 +91,21 @@ export function PlanPurchaseSummary({
         </div>
       </div>
       <dl className="plan-essential-facts">
+        {plan.technical?.networks && (
+          <div>
+            <dt>{es ? "Redes del plan" : "Plan networks"}</dt>
+            <dd>
+              <details>
+                <summary>
+                  {es
+                    ? "Ver operadores y países"
+                    : "View operators and countries"}
+                </summary>
+                {plan.technical.networks}
+              </details>
+            </dd>
+          </div>
+        )}
         <div>
           <dt>
             <RadioTower size={16} aria-hidden="true" />
@@ -159,6 +179,24 @@ export function PlanPurchaseSummary({
           destination={destination}
           plan={plan}
         />
+        {plan.technical && (
+          <dl>
+            <dt>{es ? "Variante / salida IP" : "Variant / IP exit"}</dt>
+            <dd>
+              {plan.technical.variant} / {plan.technical.ipExit || "—"}
+            </dd>
+            <dt>{es ? "Activación" : "Activation"}</dt>
+            <dd>
+              {plan.technical.activation === "First Network Connection"
+                ? es
+                  ? "Se activa al conectarse en destino"
+                  : "Activates when connected at destination"
+                : plan.technical.activation}
+            </dd>
+            <dt>{es ? "Notas" : "Notes"}</dt>
+            <dd>{plan.technical.notes}</dd>
+          </dl>
+        )}
       </details>
     </section>
   );

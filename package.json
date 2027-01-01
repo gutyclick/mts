@@ -4,6 +4,13 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "mobile": "npm --prefix apps/mobile start",
+    "mobile:setup": "node scripts/setup-mobile.mjs",
+    "mobile:api": "next dev --hostname 0.0.0.0 --port 3100",
+    "mobile:typecheck": "npm --prefix apps/mobile run typecheck",
+    "test:mobile": "node --experimental-strip-types --test tests/mobile-api.test.mjs tests/mobile-storage.test.mjs tests/customer-security.test.mjs",
+    "test:mobile:payments": "node --experimental-strip-types --test tests/mobile-payments.test.mjs tests/mobile-payment-db.test.mjs",
+    "mobile:commerce:check": "node scripts/check-mobile-commerce.mjs",
     "import:catalog": "node scripts/import-catalog.mjs",
     "import:details": "node scripts/import-plan-details.mjs",
     "sync:images": "node scripts/sync-destination-images.mjs",

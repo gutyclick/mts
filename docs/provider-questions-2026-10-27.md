@@ -1,4 +1,4 @@
-# Consulta preparada para eSIM Access — no enviada
+# Consulta a eSIM Access — envío aceptado
 
 Subject: EU-42_20_90: APN, home operator and pre-activation expiry clarification
 
@@ -17,3 +17,5 @@ We will not advertise a universal manual APN or an inferred activation deadline 
 Thank you,
 MyTripSim
 hello@mytripsim.com
+
+Envío autorizado desde hello@mytripsim.com a help@esimaccess.com. Resend aceptó el mensaje; la entrega final no pudo consultarse con las credenciales disponibles. Pendiente de respuesta técnica.

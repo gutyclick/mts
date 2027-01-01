@@ -36,6 +36,17 @@ test("AI transport uses no tools or stored responses, redacts text and only reso
     { OPENAI_API_KEY: "sk-fixture", SUPPORT_AI_ENABLED: "true" },
     async (url, init) => {
       assert.equal(url, "https://api.openai.com/v1/responses");
+      const request = JSON.parse(init.body);
+      if (request.text.format.name === "mytripsim_support_scope")
+        return Response.json({
+          status: "completed",
+          output: [
+            {
+              type: "message",
+              content: [{ type: "output_text", text: '{"allowed":true}' }],
+            },
+          ],
+        });
       payload = JSON.parse(init.body);
       assert.equal(payload.store, false);
       assert.equal(payload.tools, undefined);

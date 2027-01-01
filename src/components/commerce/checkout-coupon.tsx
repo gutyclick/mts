@@ -9,6 +9,10 @@ import type { CouponDetails, CouponQuote } from "@/lib/payments/coupons";
 export type CheckoutCouponQuote = CouponQuote;
 
 export function couponErrorMessage(code: string, es: boolean) {
+  if (code === "coupon_offer_not_stackable")
+    return es
+      ? "Las ofertas no se acumulan con cupones. Puedes continuar con el precio de oferta."
+      : "Offers cannot be combined with coupons. You can continue with the sale price.";
   if (code === "account_required")
     return es
       ? "Inicia sesión con una cuenta de correo verificada para usar cupones."

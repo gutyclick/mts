@@ -1,6 +1,6 @@
 import { z } from "zod";
 const cents = z.number().int().min(0).max(99999999);
-const unit = cents.positive().refine((v) => v % 100 === 0);
+const unit = cents.positive().refine((v) => v % 50 === 0);
 const reference = z
   .string()
   .trim()
@@ -22,6 +22,13 @@ export const commerceSettings = z
   .refine((v) => !v.bank_enabled || v.bank_instructions.length >= 10)
   .refine((v) => !v.yappy_enabled || v.yappy_fee_bps !== null);
 export const commerceAdminAction = z.discriminatedUnion("action", [
+  z
+    .object({
+      action: z.literal("set_pricing_tier"),
+      companyId: z.uuid(),
+      tier: z.enum(["aliada", "socio", "premium"]),
+    })
+    .strict(),
   z
     .object({ action: z.literal("save_settings"), value: commerceSettings })
     .strict(),

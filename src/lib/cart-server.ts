@@ -35,6 +35,15 @@ export async function resolveCart(lines: CartLine[]): Promise<ResolvedCart> {
       network: plan.details?.technologies.join(" / ") ?? "",
       planName: plan.name,
       retailPriceCents: plan.retailPriceCents,
+      regularPriceCents: plan.regularPriceCents,
+      onSale: plan.onSale,
+      offerEndsAt: plan.offerEndsAt,
+      networks:
+        plan.technical?.networks ||
+        plan.details?.networks
+          .flatMap((n) => n.operators.map((o) => o.name))
+          .join(", "),
+      activation: plan.technical?.activation || plan.details?.activation,
     });
   }
   return result;

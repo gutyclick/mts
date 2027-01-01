@@ -234,6 +234,36 @@ export function PortalRequest({
                   <dd>{selected.name}</dd>
                 </div>
               )}
+              {selected && (
+                <>
+                  <div>
+                    <dt>
+                      {es ? "Tarifa neta por eSIM" : "Net price per eSIM"} (
+                      {selected.pricing_tier})
+                    </dt>
+                    <dd>USD {(selected.net_price_cents / 100).toFixed(2)}</dd>
+                  </div>
+                  <div>
+                    <dt>{es ? "PVP sugerido" : "Suggested retail"}</dt>
+                    <dd>
+                      USD {(selected.suggested_price_cents / 100).toFixed(2)}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>
+                      {es ? "Ganancia bruta por eSIM" : "Gross profit per eSIM"}
+                    </dt>
+                    <dd>
+                      USD{" "}
+                      {(
+                        (selected.suggested_price_cents -
+                          selected.net_price_cents) /
+                        100
+                      ).toFixed(2)}
+                    </dd>
+                  </div>
+                </>
+              )}
             </dl>
             <p>{t.approvalNote}</p>
           </aside>

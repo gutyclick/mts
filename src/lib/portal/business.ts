@@ -192,6 +192,9 @@ export type BusinessPlan = {
   name: string;
   data_gb: number;
   days: number;
+  net_price_cents: number;
+  suggested_price_cents: number;
+  pricing_tier: "aliada" | "socio" | "premium";
 };
 export function toPortalTrip(
   value: z.infer<typeof tripSchema>,

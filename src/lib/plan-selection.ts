@@ -138,6 +138,10 @@ export function selectDefaultPlan(
       .sort((a, b) => a.dataGb - b.dataGb || comparePrice(a, b))[0];
     if (requested) return requested;
   }
+  const recommended = valid.find(
+    (p) => p.recommended && p.dataGb === 10 && p.days === 30,
+  );
+  if (recommended) return recommended;
   return (
     resolvePlanSelection(valid, { dataGb: first.dataGb }) ?? first.plans[0]
   );

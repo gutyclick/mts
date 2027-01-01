@@ -136,7 +136,7 @@ export function createCatalogAPI(
     async plans(slug: string) {
       if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug))
         throw new Error("Invalid destination slug");
-      const data = await rows("catalog_plans", {
+      const data = await rows("catalog_effective_plans", {
         select:
           "id,name,allowance,data_gb,days,kind,coverage_code,details,retail_price_cents",
         destination_slug: `eq.${slug}`,

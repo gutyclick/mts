@@ -94,6 +94,7 @@ export function couponFailure(error: string): string {
       "coupon_limit",
       "coupon_margin",
       "coupon_cost_unavailable",
+      "coupon_offer_not_stackable",
       "coupon_expired",
       "quote_expired",
       "rate_limit",

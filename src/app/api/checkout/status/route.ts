@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
+import { googleAdsPurchase } from "@/lib/analytics/google-ads-purchase";
+import { metaPurchase } from "@/lib/analytics/meta-purchase";
 import {
   browserCookie,
   sameHash,
@@ -68,6 +70,11 @@ export async function GET(request: NextRequest) {
         total: order.payment_total ?? order.amount_total,
         currency: order.payment_currency ?? order.currency,
         test: !order.livemode,
+        metaPurchase: metaPurchase(order, process.env.ANALYTICS_HASH_SECRET),
+        googleAdsPurchase: googleAdsPurchase(
+          order,
+          process.env.ANALYTICS_HASH_SECRET,
+        ),
         items: items.map((item) => ({
           ...item,
           unit_amount: item.payment_unit_amount ?? item.unit_amount,

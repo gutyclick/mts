@@ -45,6 +45,9 @@ export async function GET(request: NextRequest) {
             name: z.string(),
             data_gb: z.coerce.number().positive(),
             days: z.number().int().positive(),
+            net_price_cents: z.number().int().positive(),
+            suggested_price_cents: z.number().int().positive(),
+            pricing_tier: z.enum(["aliada", "socio", "premium"]),
           }),
         )
         .parse(result.data);

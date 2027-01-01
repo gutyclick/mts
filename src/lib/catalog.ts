@@ -2,6 +2,8 @@ import rawDestinations from "../data/destinations.json" with { type: "json" };
 import banners from "../data/destination-images.json" with { type: "json" };
 import { normalize } from "./text.ts";
 import type { Locale } from "./i18n";
+import { approvedDestinations } from "./catalog-publication.ts";
+import { collapseRegionalDestinations } from "./regional-families.ts";
 
 export interface Destination {
   slug: string;
@@ -24,8 +26,8 @@ const illustrations: Record<string, string> = {
   australia: "/illustrations/australia.svg",
 };
 const images = banners as Record<string, string>;
-export const destinations: Destination[] = rawDestinations.map(
-  (destination) => ({
+export const catalogDestinations: Destination[] = approvedDestinations(
+  rawDestinations.map((destination) => ({
     ...destination,
     type: destination.type as Destination["type"],
     image:
@@ -39,14 +41,15 @@ export const destinations: Destination[] = rawDestinations.map(
       : illustrations[destination.slug] || destination.type === "region"
         ? "illustration"
         : "flag",
-  }),
+  })),
 );
+export const destinations = collapseRegionalDestinations(catalogDestinations);
 export const popularDestinations = [
   "japan",
   "united-states",
   "france",
   "italy",
-  "europe",
+  "europe-33-areas",
   "thailand",
 ].map((slug) => destinations.find((destination) => destination.slug === slug)!);
 export { normalize };

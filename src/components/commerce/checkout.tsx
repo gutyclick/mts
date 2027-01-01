@@ -41,6 +41,8 @@ import {
 } from "@/lib/payments/coupons";
 import { paymentFeedback } from "@/lib/payments/payment-feedback";
 import { recordCheckoutStats } from "@/lib/analytics/client";
+import { syncMetaServerConsent } from "@/lib/analytics/meta-capi-client";
+import { MetaCheckoutEvent } from "@/components/analytics/meta-conversion";
 import {
   CheckoutCoupon,
   couponErrorMessage,
@@ -443,6 +445,7 @@ export function Checkout({
       if (!collected) throw Error("Payment fields unavailable");
       if (latestCheckoutKey.current !== key)
         throw Error("Checkout changed during payment collection");
+      await syncMetaServerConsent();
       const response = await fetch("/api/checkout/session", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -638,6 +641,11 @@ export function Checkout({
   }
   return (
     <div className="container commerce-checkout checkout-streamlined">
+      <MetaCheckoutEvent
+        value={!cart.loading && !cart.error ? cartTotal(cart.resolved) : null}
+        ids={cart.resolved.items.map((item) => item.planId)}
+        quantity={count}
+      />
       <Link className="commerce-back" href={pathFor(locale, "destinations")}>
         <ArrowLeft size={16} />
         {es ? "Seguir explorando" : "Keep exploring"}
@@ -974,6 +982,7 @@ export function Checkout({
                       setBusy(true);
                       setError("");
                       try {
+                        await syncMetaServerConsent();
                         const response = await fetch("/api/checkout/yappy", {
                           method: "POST",
                           headers: { "content-type": "application/json" },

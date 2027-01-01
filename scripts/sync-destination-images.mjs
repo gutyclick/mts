@@ -2,6 +2,9 @@ import { readdir, readFile, writeFile } from "node:fs/promises";
 const destinations = JSON.parse(
   await readFile("src/data/destinations.json", "utf8"),
 );
+const regionalPolicy = JSON.parse(
+  await readFile("src/data/regional-catalog-policy.json", "utf8"),
+);
 const normalize = (value) =>
   value
     .normalize("NFD")
@@ -32,6 +35,15 @@ for (const destination of destinations) {
       names.includes(normalize(file.replace(/\.[^.]+$/, ""))),
   );
   if (file) images[destination.slug] = `/images/destinations/${file}`;
+}
+// A family cover also belongs to the exact regional SKU families shown in discovery.
+for (const group of regionalPolicy.groups) {
+  const image = images[group.group];
+  if (image)
+    for (const slug of group.canonicalSlugs) {
+      if (destinations.some((destination) => destination.slug === slug))
+        images[slug] = image;
+    }
 }
 await writeFile(
   "src/data/destination-images.json",

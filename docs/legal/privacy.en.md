@@ -83,7 +83,6 @@ The service is not directed to children under thirteen and we do not knowingly s
 
 Material changes will carry a new date and version, with any additional notices or permissions required. Provider policies describe their own processing and do not replace MyTripSim's obligations.
 
-
 ## Optional advertising measurement with Google Ads
 
 We use Google Ads AW-653792266 in advanced consent mode on public pages. The tag loads with advertising storage, advertising data, personalization and analytics storage denied by default. Before acceptance or following refusal, it may send cookieless signals to Google for advertising measurement and modeling. Advertising storage and data are enabled only when you explicitly select advertising cookies in Privacy preferences. Internal statistics or email marketing permission does not grant this permission. We do not enable personalized ads or enhanced conversions. You can withdraw permission through the footer without affecting your purchase.
@@ -91,3 +90,13 @@ We use Google Ads AW-653792266 in advanced consent mode on public pages. The tag
 Google receives technical information associated with these requests, such as IP address and browser information. Denied consent does not enable advertising cookies; Ads data redaction applies. Do Not Track and Global Privacy Control prevent advertising consent from being granted. The tag is not configured on account, administration, private support, checkout or installation pages. We do not send it emails, QR codes, installation codes, card details or balances. More information: https://policies.google.com/technologies/partner-sites.
 
 We store only your advertising choice, with no personal identifier, in mts_google_ads_consent_v1 local storage for up to 180 days. Withdrawal signals denied consent to Google; the tag may continue sending cookieless signals. Internal statistics permission is managed separately.
+
+## Optional advertising measurement with Meta
+
+We use Meta Pixel 1787726812346482 to measure public page visits, plan views, cart additions, checkout entry and confirmed purchases. These events are shared with Facebook and Instagram only after you explicitly select the Meta option in Privacy preferences. Accepting our internal statistics or Google Ads does not grant Meta permission. Refusal does not prevent purchases.
+
+Before permission, we do not load Meta code or a JavaScript-free tracking image. Once permitted, Meta may receive your IP address, technical browser information, the public page visited, public plan identifiers, amount, currency and a pseudonymous event identifier for purchase deduplication. Cookies such as _fbp and _fbc may be used for advertising attribution. We do not send emails, phone numbers, card details, QR codes, installation codes, support messages or the internal order identifier, and we do not enable advanced matching. Checkout conversions are sent from an isolated measurement page with a fixed URL and no referrer disclosing the private order URL.
+
+We store the choice in mts_meta_ads_consent_v1 for up to 180 days. You can withdraw it through the footer. We respect Do Not Track and Global Privacy Control. Withdrawal stops new events, signals revoked consent to Meta and attempts to remove first-party advertising cookies accessible from our site. It does not automatically erase data previously received by Meta; Meta's controls and retention are described at https://www.facebook.com/privacy/policy/. To avoid repeating purchases in the same browser, mts_meta_purchases_v1 holds a bounded list of pseudonymous event identifiers, without amounts or contact details; clearing site data removes it.
+
+With the same optional permission, we use Meta Conversions API to send plan views, cart additions, checkout entry and confirmed payments from our server. Event identifiers match the pixel to prevent duplicates. The HttpOnly technical cookie mts_meta_capi_v1 links permission to the server until the choice expires (up to 180 days). The private queue uses a 24-hour retry window and periodically removes delivered, expired or withdrawn technical data; event identifiers without customer data remain for up to 7 days plus the cleanup interval. Withdrawal cancels pending deliveries; a transmission already in progress may finish. We do not send email, phone numbers or names through this API.

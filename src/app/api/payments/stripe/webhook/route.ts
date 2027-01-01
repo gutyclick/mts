@@ -1,5 +1,7 @@
 import { runFulfillmentWorker } from "@/lib/fulfillment/server";
+import { queueMetaDelivery } from "@/lib/analytics/meta-capi-server";
 import { handleBusinessStripeEvent } from "@/lib/portal/commerce-payments";
+import { handleMobileStripeEvent } from "@/lib/mobile/payment-server";
 import { after, NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { recordStripeRefund, refundStripe } from "@/lib/payments/refund-server";
@@ -50,6 +52,18 @@ export async function POST(request: NextRequest) {
     return reply(400);
   }
   try {
+    const mobile = await handleMobileStripeEvent(event);
+    if (mobile) {
+      if (mobile.status === "paid" && event.livemode)
+        after(async () => {
+          try {
+            await runFulfillmentWorker();
+          } catch {
+            /* Scheduled worker retries. */
+          }
+        });
+      return reply(200);
+    }
     if (await handleBusinessStripeEvent(event)) return reply(200);
   } catch {
     return reply(503);
@@ -85,7 +99,10 @@ export async function POST(request: NextRequest) {
       .eq("id", event.id)
       .maybeSingle();
     if (duplicateError) return reply(503);
-    if (duplicate) return reply(200);
+    if (duplicate) {
+      if (event.livemode) queueMetaDelivery();
+      return reply(200);
+    }
     const { data: order, error } = await db
       .from("checkout_orders")
       .select(
@@ -142,6 +159,7 @@ export async function POST(request: NextRequest) {
       p_payment_intent: paymentIntent,
     });
     if (!recordError && status === "paid" && event.livemode) {
+      queueMetaDelivery();
       after(async () => {
         try {
           await runFulfillmentWorker();

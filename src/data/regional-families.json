@@ -1,0 +1,114 @@
+[
+  {
+    "id": "europe",
+    "baseSlug": "europe-33-areas",
+    "slugs": [
+      "europe",
+      "europe-30-areas",
+      "europe-31-areas",
+      "europe-33-areas",
+      "europe-35-areas",
+      "europe-40-areas-and-morocco"
+    ],
+    "name": {
+      "es": "Europa",
+      "en": "Europe"
+    }
+  },
+  {
+    "id": "asia",
+    "baseSlug": "asia-14-areas",
+    "slugs": [
+      "asia-12-areas",
+      "asia-14-areas",
+      "asia-20",
+      "asia-20-areas",
+      "asia-7-areas"
+    ],
+    "name": {
+      "es": "Asia",
+      "en": "Asia"
+    }
+  },
+  {
+    "id": "africa",
+    "baseSlug": "africa-21-areas",
+    "slugs": ["africa", "africa-21-areas"],
+    "name": {
+      "es": "África",
+      "en": "Africa"
+    }
+  },
+  {
+    "id": "central-asia",
+    "baseSlug": "central-asia",
+    "slugs": ["central-asia", "central-asia-4-areas"],
+    "name": {
+      "es": "Asia Central",
+      "en": "Central Asia"
+    }
+  },
+  {
+    "id": "south-america",
+    "baseSlug": "south-america-6-areas",
+    "slugs": ["south-america", "south-america-6-areas"],
+    "name": {
+      "es": "Sudamérica",
+      "en": "South America"
+    }
+  },
+  {
+    "id": "middle-east",
+    "baseSlug": "middle-east-5-areas",
+    "slugs": ["middle-east", "middle-east-5-areas"],
+    "name": {
+      "es": "Oriente Medio",
+      "en": "Middle East"
+    }
+  },
+  {
+    "id": "global",
+    "baseSlug": "global-120-areas",
+    "slugs": ["global-120-areas", "global139"],
+    "name": {
+      "es": "Global",
+      "en": "Global"
+    }
+  },
+  {
+    "id": "gulf",
+    "baseSlug": "gulf-region",
+    "slugs": ["gcc", "gulf-region"],
+    "name": {
+      "es": "Golfo",
+      "en": "Gulf"
+    }
+  },
+  {
+    "id": "north-america",
+    "baseSlug": "usa-and-canada",
+    "slugs": ["north-america", "usa-and-canada"],
+    "name": {
+      "es": "Norteamérica",
+      "en": "North America"
+    }
+  },
+  {
+    "id": "oceania",
+    "baseSlug": "oceania-8-areas",
+    "slugs": ["oceania-8-areas"],
+    "name": {
+      "es": "Oceanía",
+      "en": "Oceania"
+    }
+  },
+  {
+    "id": "caribbean",
+    "baseSlug": "caribbean-20-areas",
+    "slugs": ["caribbean-20-areas"],
+    "name": {
+      "es": "Caribe",
+      "en": "Caribbean"
+    }
+  }
+]

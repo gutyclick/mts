@@ -73,7 +73,7 @@ export async function createSimcoinsCheckoutQuote(
       .eq("id", true)
       .single(),
     db
-      .from("catalog_plans")
+      .from("catalog_effective_plans")
       .select(
         "id,destination_slug,allowance,days,coverage_code,retail_price_cents",
       )

@@ -12,7 +12,12 @@ import { tmpdir } from "node:os";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import catalog from "../src/data/plans.json" with { type: "json" };
-import { destinations, searchDestinations } from "../src/lib/catalog.ts";
+import approved from "../src/data/approved-catalog.json" with { type: "json" };
+import {
+  destinations,
+  catalogDestinations,
+  searchDestinations,
+} from "../src/lib/catalog.ts";
 import { filterPlans, sortPlans, type Plan } from "../src/lib/plan-utils.ts";
 import {
   equivalentPath,
@@ -108,15 +113,17 @@ test("search accepts localized names, aliases, corrected source names and codes"
   assert.equal(searchDestinations("Cayman lslands")[0]?.code, "KY");
   assert.equal(searchDestinations("Philippine")[0]?.code, "PH");
   assert.equal(searchDestinations("unlikely-place").length, 0);
-  assert.equal(searchDestinations(" ").length, 241);
+  assert.equal(searchDestinations(" ").length, 215);
 });
 test("only fixed plans are retained once, organized and allowlisted without prices", () => {
-  assert.equal(destinations.length, 241);
-  assert.equal(destinations.filter((d) => d.type === "country").length, 202);
-  assert.equal(destinations.filter((d) => d.type === "region").length, 39);
+  assert.equal(destinations.length, 215);
+  assert.equal(destinations.filter((d) => d.type === "country").length, 197);
+  assert.equal(destinations.filter((d) => d.type === "region").length, 18);
   const ids = new Set<string>();
-  for (const destination of destinations) {
-    const plans = plansByDestination[destination.slug];
+  for (const destination of catalogDestinations) {
+    const plans = plansByDestination[destination.slug].filter(
+      (p) => approved.plans[p.id as keyof typeof approved.plans]?.visible,
+    );
     assert.equal(plans.length, destination.planCount);
     assert.ok(plans.length > 0);
     assert.ok(existsSync(`public${destination.image}`));
@@ -141,7 +148,7 @@ test("only fixed plans are retained once, organized and allowlisted without pric
         assert.equal(plan.coverageCode, destination.code);
     }
   }
-  assert.equal(ids.size, 1730);
+  assert.equal(ids.size, 1117);
   assert.equal(plansByDestination.japan.length, 23);
   for (const slug of ["japan", "united-states", "france", "italy"])
     assert.equal(

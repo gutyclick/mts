@@ -8,7 +8,7 @@ import { type Locale, pathFor } from "@/lib/i18n";
 import { catalogCopy } from "@/lib/catalog-copy";
 import { PlanPurchaseSummary } from "./experience/plan-purchase-summary";
 import { planVariant } from "@/lib/plan-variants";
-import { Price } from "@/components/price";
+import { OfferPrice } from "@/components/offer-price";
 
 export type CuratedBrowserCatalog = {
   modes: Array<{
@@ -179,7 +179,7 @@ function CuratedPlanBrowser({
                 </span>
                 <span className="curated-plan-price">
                   {plan.retailPriceCents != null && (
-                    <Price cents={plan.retailPriceCents} locale={locale} />
+                    <OfferPrice plan={plan} locale={locale} />
                   )}
                   <span className="plan-option-check" aria-hidden="true">
                     {selected?.id === plan.id && <Check size={14} />}
@@ -218,7 +218,7 @@ function CuratedPlanBrowser({
                     </span>
                     {plan.retailPriceCents != null && (
                       <strong className="curated-long-stay-price">
-                        <Price cents={plan.retailPriceCents} locale={locale} />
+                        <OfferPrice plan={plan} locale={locale} />
                       </strong>
                     )}
                   </label>
@@ -450,12 +450,7 @@ function LegacyPlanBrowser({
                       <span className="plan-validity">
                         {plan.retailPriceCents != null && (
                           <strong className="plan-option-price">
-                            {
-                              <Price
-                                cents={plan.retailPriceCents}
-                                locale={locale}
-                              />
-                            }
+                            {<OfferPrice plan={plan} locale={locale} />}
                           </strong>
                         )}{" "}
                         <span className="plan-option-duration">

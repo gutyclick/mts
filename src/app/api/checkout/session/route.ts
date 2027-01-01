@@ -4,6 +4,7 @@ import { catalogPreviewEnabled } from "@/lib/catalog-preview";
 import { authClient } from "@/lib/supabase/auth-server";
 import { holdOrder, reconcileHold } from "@/lib/payments/hold-server";
 import { queueCheckoutMeasurement } from "@/lib/analytics/server";
+import { attachMetaCheckout } from "@/lib/analytics/meta-capi-server";
 import { verifyHoldSession } from "@/lib/payments/hold-policy";
 import { couponFailure } from "@/lib/payments/coupons";
 import {
@@ -44,6 +45,7 @@ const itemSchema = z.object({
   stripe_price_id: z.string(),
   quantity: z.number().int(),
   unit_amount: z.number().int(),
+  regular_unit_amount: z.number().int().nullable(),
   plan_id: z.string(),
   payment_unit_amount: z.number().int().nullable(),
   payment_stripe_price_id: z.string().nullable(),
@@ -264,6 +266,7 @@ export async function POST(request: NextRequest) {
           p_action: "active",
         });
       queueCheckoutMeasurement(request, order.id);
+      await attachMetaCheckout(request, order.id);
       return NextResponse.json(
         {
           clientSecret: existing.client_secret,
@@ -280,7 +283,7 @@ export async function POST(request: NextRequest) {
     const { data: rawItems, error: itemsError } = await db
       .from("checkout_order_items")
       .select(
-        "stripe_price_id,quantity,unit_amount,plan_id,payment_unit_amount,payment_stripe_price_id",
+        "stripe_price_id,quantity,unit_amount,regular_unit_amount,plan_id,payment_unit_amount,payment_stripe_price_id",
       )
       .eq("order_id", order.id)
       .order("plan_id");
@@ -296,7 +299,7 @@ export async function POST(request: NextRequest) {
         !price.active ||
         price.type !== "one_time" ||
         price.currency !== "usd" ||
-        price.unit_amount !== item.unit_amount ||
+        price.unit_amount !== (item.regular_unit_amount ?? item.unit_amount) ||
         price.metadata.mts_plan_id !== item.plan_id
       )
         return fail("unavailable_plan", 409);
@@ -317,6 +320,7 @@ export async function POST(request: NextRequest) {
         customer_email: email,
         line_items: items.map((item) =>
           order.payment_currency === "USD" &&
+          item.unit_amount === (item.regular_unit_amount ?? item.unit_amount) &&
           item.payment_unit_amount === item.unit_amount
             ? { price: item.stripe_price_id, quantity: item.quantity }
             : {
@@ -393,6 +397,7 @@ export async function POST(request: NextRequest) {
       throw Error("Session persistence failed");
     }
     queueCheckoutMeasurement(request, order.id);
+    await attachMetaCheckout(request, order.id);
     return NextResponse.json(
       {
         clientSecret: session.client_secret,

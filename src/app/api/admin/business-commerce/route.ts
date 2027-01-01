@@ -75,6 +75,16 @@ export async function POST(request: NextRequest) {
     if (!parsed.success) return reply({ error: "invalid" }, 400);
     const value = parsed.data,
       db = checkoutDatabase();
+    if (value.action === "set_pricing_tier") {
+      const result = await db.rpc("catalog_set_b2b_tier", {
+        p_actor: session.user!.id,
+        p_company: value.companyId,
+        p_tier: value.tier,
+      });
+      return result.error
+        ? reply({ error: commerceError(result.error) }, 409)
+        : reply({ ok: true });
+    }
     let payload: Record<string, unknown>;
     if (value.action === "save_settings") {
       const readiness = commerceReadiness();

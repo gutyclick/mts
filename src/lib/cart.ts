@@ -30,6 +30,11 @@ export type CartItem = CartLine & {
   network: string;
   planName: string;
   retailPriceCents?: number;
+  regularPriceCents?: number;
+  onSale?: boolean;
+  offerEndsAt?: string | null;
+  networks?: string;
+  activation?: string;
 };
 export type ResolvedCart = { items: CartItem[]; unavailable: CartLine[] };
 export function cartTotal(cart: ResolvedCart): number | null {

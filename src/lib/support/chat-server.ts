@@ -9,18 +9,21 @@ import { z } from "zod";
 import type { NextRequest } from "next/server";
 import { chatRequest, redactSupportText, supportMessageSchema } from "./model";
 import { supportAnswer } from "./ai";
+import { supportScopeAllowed, supportScopeRefusal } from "./scope";
 import { rpc, supportQuota, ownedOrderContext, SupportError } from "./server";
 import {
   actorArgs,
   conversationActor,
   conversationDetail,
+  type ConversationActor,
 } from "./conversations-server";
 
 export async function chatSupport(
   body: z.infer<typeof chatRequest>,
   request: NextRequest,
+  verifiedActor?: ConversationActor,
 ) {
-  const actor = await conversationActor(request);
+  const actor = verifiedActor ?? (await conversationActor(request));
   if (body.orderId && !actor.user) throw new SupportError("auth_required");
   const ip = (
     request.headers.get("x-vercel-forwarded-for") ??
@@ -95,65 +98,80 @@ export async function chatSupport(
   let answer,
     ai = true;
   try {
-    const order =
-      detail.thread.order_id && actor.user
-        ? await ownedOrderContext(actor.user, detail.thread.order_id)
-        : null;
-    const catalog = await supportCatalog(
-      [...history.filter((m) => m.role === "user").map((m) => m.body), message],
-      detail.thread.topic ?? "general",
-    ).catch(() => null);
-    const direct =
-      !order && catalog
-        ? directPlanRecommendation(message, catalog.plans, body.locale)
-        : null;
-    answer = direct
-      ? { ...direct, references: [], escalate: false }
-      : await supportAnswer(
-          {
-            message,
-            language: body.language,
-            locale: body.locale,
-            history,
-            order,
-            topic: detail.thread.topic,
-            catalog: catalog
-              ? {
-                  destination: catalog.destination.name[body.locale],
-                  plans: catalog.plans,
-                }
-              : null,
-          },
-          process.env,
+    const scopeContext = {
+      message,
+      language: body.language,
+      locale: body.locale,
+      history,
+      topic: detail.thread.topic,
+      order: null,
+    };
+    if (!(await supportScopeAllowed(scopeContext, process.env))) {
+      answer = supportScopeRefusal(scopeContext);
+    } else {
+      const order =
+        detail.thread.order_id && actor.user
+          ? await ownedOrderContext(actor.user, detail.thread.order_id)
+          : null;
+      const catalog = await supportCatalog(
+        [
+          ...history.filter((m) => m.role === "user").map((m) => m.body),
+          message,
+        ],
+        detail.thread.topic ?? "general",
+      ).catch(() => null);
+      const direct =
+        !order && catalog
+          ? directPlanRecommendation(message, catalog.plans, body.locale)
+          : null;
+      answer = direct
+        ? { ...direct, references: [], escalate: false }
+        : await supportAnswer(
+            {
+              message,
+              language: body.language,
+              locale: body.locale,
+              history,
+              order,
+              topic: detail.thread.topic,
+              catalog: catalog
+                ? {
+                    destination: catalog.destination.name[body.locale],
+                    plans: catalog.plans,
+                  }
+                : null,
+            },
+            process.env,
+          );
+      const wantsPlans =
+        /\bplans?\b|paquet|recom|compr|buy|precio|price|\bgb\b|opci[oó]n|option|segund|second/i.test(
+          message,
         );
-    const wantsPlans =
-      /\bplans?\b|paquet|recom|compr|buy|precio|price|\bgb\b|opci[oó]n|option|segund|second/i.test(
-        message,
-      );
-    // Never expose a model-written recommendation when we can state verified catalog facts.
-    const recommendedId = answer.planIds[0];
-    const recommended =
-      !order && catalog && wantsPlans
-        ? catalog.plans.find((plan) => plan.id === recommendedId)
-        : undefined;
-    if (!direct && recommended)
+      // Never expose a model-written recommendation when we can state verified catalog facts.
+      const recommendedId = answer.planIds[0];
+      const recommended =
+        !order && catalog && wantsPlans
+          ? catalog.plans.find((plan) => plan.id === recommendedId)
+          : undefined;
+      if (!direct && recommended)
+        answer = {
+          ...answer,
+          ...catalogPlanRecommendation(recommended, body.locale),
+        };
+      const cards =
+        catalog && wantsPlans
+          ? planReferences(
+              answer.planIds,
+              catalog.plans,
+              catalog.destination,
+              body.locale,
+            )
+          : [];
       answer = {
         ...answer,
-        ...catalogPlanRecommendation(recommended, body.locale),
+        references: [...cards, ...answer.references].slice(0, 4),
       };
-    const cards =
-      catalog && wantsPlans
-        ? planReferences(
-            answer.planIds,
-            catalog.plans,
-            catalog.destination,
-            body.locale,
-          )
-        : [];
-    answer = {
-      ...answer,
-      references: [...cards, ...answer.references].slice(0, 4),
-    };
+    }
   } catch {
     ai = false;
     answer = {

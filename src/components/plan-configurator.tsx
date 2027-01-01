@@ -1,6 +1,7 @@
 "use client";
 
-import { useId, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useState, type KeyboardEvent } from "react";
+import { metaProductEvent } from "@/lib/analytics/meta-pixel-client";
 import {
   CalendarDays,
   Check,
@@ -24,7 +25,7 @@ import {
 } from "@/lib/plan-selection";
 import { PlanPurchaseSummary } from "./experience/plan-purchase-summary";
 import { PlanVariant } from "./plan-variant";
-import { Price } from "./price";
+import { OfferPrice } from "./offer-price";
 import "@/styles/plan-configurator.css";
 
 export function PlanConfigurator({
@@ -33,12 +34,16 @@ export function PlanConfigurator({
   plans,
   initialPlanId = "",
   initialDays = "",
+  canonicalSlug,
+  onSelectionChange,
 }: {
   locale: Locale;
   destination: Destination;
   plans: Plan[];
   initialPlanId?: string;
   initialDays?: string;
+  canonicalSlug?: string;
+  onSelectionChange?: (plan: Plan) => void;
 }) {
   const es = locale === "es",
     id = useId();
@@ -57,6 +62,15 @@ export function PlanConfigurator({
   const [selection, setSelection] = useState(initial?.id ?? "");
   const [notice, setNotice] = useState("");
   const selected = plans.find((p) => p.id === selection) ?? initial;
+  useEffect(() => {
+    const view = () => {
+      if (selected)
+        metaProductEvent("ViewContent", selected.id, selected.retailPriceCents);
+    };
+    view();
+    window.addEventListener("mts:meta-ready", view);
+    return () => window.removeEventListener("mts:meta-ready", view);
+  }, [selected]);
   const mode = selected ? connectivityMode(selected) : "standard";
   const durations = selected
     ? availableDurationOptions(plans, selected.dataGb, mode)
@@ -76,8 +90,10 @@ export function PlanConfigurator({
         mode: "standard",
       })
     : undefined;
-  const main = families.filter((f) => f.dataGb >= 1),
-    small = families.filter((f) => f.dataGb < 1);
+  const main = families
+      .filter((f) => f.plans.some((p) => !p.moreOptions))
+      .sort((a, b) => a.dataGb - b.dataGb),
+    small = families.filter((f) => f.plans.every((p) => p.moreOptions));
   function radioKeys(event: KeyboardEvent<HTMLDivElement>) {
     if (
       ![
@@ -113,6 +129,7 @@ export function PlanConfigurator({
   function choose(plan: Plan | undefined, message = "") {
     if (!plan) return;
     setSelection(plan.id);
+    onSelectionChange?.(plan);
     setNotice(message);
     const query = new URLSearchParams(window.location.search);
     query.set("plan", plan.id);
@@ -120,7 +137,7 @@ export function PlanConfigurator({
     window.history.replaceState(
       null,
       "",
-      `${pathFor(locale, undefined, destination.slug)}?${query}`,
+      `${pathFor(locale, undefined, canonicalSlug ?? destination.slug)}?${query}`,
     );
   }
   function chooseFamily(family: PlanFamily) {
@@ -166,6 +183,11 @@ export function PlanConfigurator({
         className="pc-data-card"
         onClick={() => chooseFamily(family)}
       >
+        {family.plans.some((p) => p.recommended) && (
+          <small className="pc-recommended-badge">
+            {es ? "Recomendado" : "Recommended"}
+          </small>
+        )}
         <span className="pc-card-top">
           <strong>{family.allowance}</strong>
           <span className="pc-check" aria-hidden="true">
@@ -176,7 +198,14 @@ export function PlanConfigurator({
           {es ? "Desde" : "From"} {firstDays} {es ? "días" : "days"}
         </span>
         <span className="pc-card-price">
-          {es ? "Desde" : "From"} <Price cents={fromPrice} locale={locale} />
+          {es ? "Desde" : "From"}{" "}
+          <OfferPrice
+            plan={
+              family.plans.find((p) => p.retailPriceCents === fromPrice) ??
+              family.plans[0]
+            }
+            locale={locale}
+          />
         </span>
       </button>
     );
@@ -233,10 +262,10 @@ export function PlanConfigurator({
             {!!small.length && (
               <details
                 className="pc-small-options"
-                open={selected ? selected.dataGb < 1 : undefined}
+                open={selected?.moreOptions || undefined}
               >
                 <summary>
-                  {es ? "Solo necesitas un poco" : "Just a little data"}
+                  {es ? "Ver más opciones" : "More options"}
                   <ChevronDown size={15} />
                 </summary>
                 <div
@@ -336,10 +365,7 @@ export function PlanConfigurator({
                     <div>
                       <PlanVariant plan={candidate} locale={locale} />
                       <span className="pc-variant-price">
-                        <Price
-                          cents={candidate.retailPriceCents!}
-                          locale={locale}
-                        />{" "}
+                        <OfferPrice plan={candidate} locale={locale} />{" "}
                         <small>{es ? "total del plan" : "plan total"}</small>
                       </span>
                     </div>
@@ -384,7 +410,7 @@ export function PlanConfigurator({
         <div className="pc-mobile-summary">
           <div>
             <strong>
-              <Price cents={selected.retailPriceCents!} locale={locale} />
+              <OfferPrice plan={selected} locale={locale} />
             </strong>
             <span>
               {selected.allowance} · {selected.days} {es ? "días" : "days"}

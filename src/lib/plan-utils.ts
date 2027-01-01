@@ -7,6 +7,19 @@ export interface Plan {
   kind: "fixed";
   coverageCode: string;
   retailPriceCents?: number;
+  regularPriceCents?: number;
+  onSale?: boolean;
+  offerEndsAt?: string | null;
+  moreOptions?: boolean;
+  recommended?: boolean;
+  promotionEligible?: boolean;
+  technical?: {
+    variant: string;
+    ipExit: string;
+    networks: string;
+    activation: string;
+    notes: string;
+  };
   details?: PlanDetails;
 }
 export interface PlanDetails {

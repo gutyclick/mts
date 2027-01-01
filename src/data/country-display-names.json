@@ -1,0 +1,822 @@
+{
+  "AD": {
+    "es": "Andorra",
+    "en": "Andorra"
+  },
+  "AE": {
+    "es": "Emiratos Árabes Unidos",
+    "en": "United Arab Emirates"
+  },
+  "AF": {
+    "es": "Afganistán",
+    "en": "Afghanistan"
+  },
+  "AG": {
+    "es": "Antigua y Barbuda",
+    "en": "Antigua & Barbuda"
+  },
+  "AI": {
+    "es": "Anguila",
+    "en": "Anguilla"
+  },
+  "AL": {
+    "es": "Albania",
+    "en": "Albania"
+  },
+  "AM": {
+    "es": "Armenia",
+    "en": "Armenia"
+  },
+  "AN": {
+    "es": "Curazao",
+    "en": "Curaçao"
+  },
+  "AO": {
+    "es": "Angola",
+    "en": "Angola"
+  },
+  "AR": {
+    "es": "Argentina",
+    "en": "Argentina"
+  },
+  "AT": {
+    "es": "Austria",
+    "en": "Austria"
+  },
+  "AU": {
+    "es": "Australia",
+    "en": "Australia"
+  },
+  "AW": {
+    "es": "Aruba",
+    "en": "Aruba"
+  },
+  "AX": {
+    "es": "Islas Aland",
+    "en": "Åland Islands"
+  },
+  "AZ": {
+    "es": "Azerbaiyán",
+    "en": "Azerbaijan"
+  },
+  "BA": {
+    "es": "Bosnia y Herzegovina",
+    "en": "Bosnia & Herzegovina"
+  },
+  "BB": {
+    "es": "Barbados",
+    "en": "Barbados"
+  },
+  "BD": {
+    "es": "Bangladés",
+    "en": "Bangladesh"
+  },
+  "BE": {
+    "es": "Bélgica",
+    "en": "Belgium"
+  },
+  "BF": {
+    "es": "Burkina Faso",
+    "en": "Burkina Faso"
+  },
+  "BG": {
+    "es": "Bulgaria",
+    "en": "Bulgaria"
+  },
+  "BH": {
+    "es": "Baréin",
+    "en": "Bahrain"
+  },
+  "BJ": {
+    "es": "Benín",
+    "en": "Benin"
+  },
+  "BL": {
+    "es": "San Bartolomé",
+    "en": "St. Barthélemy"
+  },
+  "BM": {
+    "es": "Bermudas",
+    "en": "Bermuda"
+  },
+  "BN": {
+    "es": "Brunéi",
+    "en": "Brunei"
+  },
+  "BO": {
+    "es": "Bolivia",
+    "en": "Bolivia"
+  },
+  "BQ": {
+    "es": "Caribe neerlandés",
+    "en": "Caribbean Netherlands"
+  },
+  "BR": {
+    "es": "Brasil",
+    "en": "Brazil"
+  },
+  "BS": {
+    "es": "Bahamas",
+    "en": "Bahamas"
+  },
+  "BT": {
+    "es": "Bután",
+    "en": "Bhutan"
+  },
+  "BW": {
+    "es": "Botsuana",
+    "en": "Botswana"
+  },
+  "BY": {
+    "es": "Bielorrusia",
+    "en": "Belarus"
+  },
+  "BZ": {
+    "es": "Belice",
+    "en": "Belize"
+  },
+  "CA": {
+    "es": "Canadá",
+    "en": "Canada"
+  },
+  "CD": {
+    "es": "República Democrática del Congo",
+    "en": "Congo - Kinshasa"
+  },
+  "CF": {
+    "es": "República Centroafricana",
+    "en": "Central African Republic"
+  },
+  "CG": {
+    "es": "Congo",
+    "en": "Congo - Brazzaville"
+  },
+  "CH": {
+    "es": "Suiza",
+    "en": "Switzerland"
+  },
+  "CI": {
+    "es": "Côte d’Ivoire",
+    "en": "Côte d’Ivoire"
+  },
+  "CL": {
+    "es": "Chile",
+    "en": "Chile"
+  },
+  "CM": {
+    "es": "Camerún",
+    "en": "Cameroon"
+  },
+  "CN": {
+    "es": "China",
+    "en": "China"
+  },
+  "CO": {
+    "es": "Colombia",
+    "en": "Colombia"
+  },
+  "CR": {
+    "es": "Costa Rica",
+    "en": "Costa Rica"
+  },
+  "CV": {
+    "es": "Cabo Verde",
+    "en": "Cape Verde"
+  },
+  "CW": {
+    "es": "Curazao",
+    "en": "Curaçao"
+  },
+  "CY": {
+    "es": "Chipre",
+    "en": "Cyprus"
+  },
+  "CZ": {
+    "es": "Chequia",
+    "en": "Czechia"
+  },
+  "DE": {
+    "es": "Alemania",
+    "en": "Germany"
+  },
+  "DK": {
+    "es": "Dinamarca",
+    "en": "Denmark"
+  },
+  "DM": {
+    "es": "Dominica",
+    "en": "Dominica"
+  },
+  "DO": {
+    "es": "República Dominicana",
+    "en": "Dominican Republic"
+  },
+  "DZ": {
+    "es": "Argelia",
+    "en": "Algeria"
+  },
+  "EC": {
+    "es": "Ecuador",
+    "en": "Ecuador"
+  },
+  "EE": {
+    "es": "Estonia",
+    "en": "Estonia"
+  },
+  "EG": {
+    "es": "Egipto",
+    "en": "Egypt"
+  },
+  "ES": {
+    "es": "España",
+    "en": "Spain"
+  },
+  "ET": {
+    "es": "Etiopía",
+    "en": "Ethiopia"
+  },
+  "FI": {
+    "es": "Finlandia",
+    "en": "Finland"
+  },
+  "FJ": {
+    "es": "Fiyi",
+    "en": "Fiji"
+  },
+  "FO": {
+    "es": "Islas Feroe",
+    "en": "Faroe Islands"
+  },
+  "FR": {
+    "es": "Francia",
+    "en": "France"
+  },
+  "GA": {
+    "es": "Gabón",
+    "en": "Gabon"
+  },
+  "GB": {
+    "es": "Reino Unido",
+    "en": "United Kingdom"
+  },
+  "GD": {
+    "es": "Granada",
+    "en": "Grenada"
+  },
+  "GE": {
+    "es": "Georgia",
+    "en": "Georgia"
+  },
+  "GF": {
+    "es": "Guayana Francesa",
+    "en": "French Guiana"
+  },
+  "GG": {
+    "es": "Guernesey",
+    "en": "Guernsey"
+  },
+  "GH": {
+    "es": "Ghana",
+    "en": "Ghana"
+  },
+  "GI": {
+    "es": "Gibraltar",
+    "en": "Gibraltar"
+  },
+  "GL": {
+    "es": "Groenlandia",
+    "en": "Greenland"
+  },
+  "GM": {
+    "es": "Gambia",
+    "en": "Gambia"
+  },
+  "GN": {
+    "es": "Guinea",
+    "en": "Guinea"
+  },
+  "GP": {
+    "es": "Guadalupe",
+    "en": "Guadeloupe"
+  },
+  "GR": {
+    "es": "Grecia",
+    "en": "Greece"
+  },
+  "GT": {
+    "es": "Guatemala",
+    "en": "Guatemala"
+  },
+  "GU": {
+    "es": "Guam",
+    "en": "Guam"
+  },
+  "GW": {
+    "es": "Guinea-Bisáu",
+    "en": "Guinea-Bissau"
+  },
+  "GY": {
+    "es": "Guyana",
+    "en": "Guyana"
+  },
+  "HK": {
+    "es": "RAE de Hong Kong (China)",
+    "en": "Hong Kong SAR China"
+  },
+  "HN": {
+    "es": "Honduras",
+    "en": "Honduras"
+  },
+  "HR": {
+    "es": "Croacia",
+    "en": "Croatia"
+  },
+  "HT": {
+    "es": "Haití",
+    "en": "Haiti"
+  },
+  "HU": {
+    "es": "Hungría",
+    "en": "Hungary"
+  },
+  "ID": {
+    "es": "Indonesia",
+    "en": "Indonesia"
+  },
+  "IE": {
+    "es": "Irlanda",
+    "en": "Ireland"
+  },
+  "IL": {
+    "es": "Israel",
+    "en": "Israel"
+  },
+  "IM": {
+    "es": "Isla de Man",
+    "en": "Isle of Man"
+  },
+  "IN": {
+    "es": "India",
+    "en": "India"
+  },
+  "IQ": {
+    "es": "Irak",
+    "en": "Iraq"
+  },
+  "IS": {
+    "es": "Islandia",
+    "en": "Iceland"
+  },
+  "IT": {
+    "es": "Italia",
+    "en": "Italy"
+  },
+  "JE": {
+    "es": "Jersey",
+    "en": "Jersey"
+  },
+  "JM": {
+    "es": "Jamaica",
+    "en": "Jamaica"
+  },
+  "JO": {
+    "es": "Jordania",
+    "en": "Jordan"
+  },
+  "JP": {
+    "es": "Japón",
+    "en": "Japan"
+  },
+  "KE": {
+    "es": "Kenia",
+    "en": "Kenya"
+  },
+  "KG": {
+    "es": "Kirguistán",
+    "en": "Kyrgyzstan"
+  },
+  "KH": {
+    "es": "Camboya",
+    "en": "Cambodia"
+  },
+  "KN": {
+    "es": "San Cristóbal y Nieves",
+    "en": "St. Kitts & Nevis"
+  },
+  "KR": {
+    "es": "Corea del Sur",
+    "en": "South Korea"
+  },
+  "KW": {
+    "es": "Kuwait",
+    "en": "Kuwait"
+  },
+  "KY": {
+    "es": "Islas Caimán",
+    "en": "Cayman Islands"
+  },
+  "KZ": {
+    "es": "Kazajistán",
+    "en": "Kazakhstan"
+  },
+  "LA": {
+    "es": "Laos",
+    "en": "Laos"
+  },
+  "LC": {
+    "es": "Santa Lucía",
+    "en": "St. Lucia"
+  },
+  "LI": {
+    "es": "Liechtenstein",
+    "en": "Liechtenstein"
+  },
+  "LK": {
+    "es": "Sri Lanka",
+    "en": "Sri Lanka"
+  },
+  "LR": {
+    "es": "Liberia",
+    "en": "Liberia"
+  },
+  "LS": {
+    "es": "Lesoto",
+    "en": "Lesotho"
+  },
+  "LT": {
+    "es": "Lituania",
+    "en": "Lithuania"
+  },
+  "LU": {
+    "es": "Luxemburgo",
+    "en": "Luxembourg"
+  },
+  "LV": {
+    "es": "Letonia",
+    "en": "Latvia"
+  },
+  "LY": {
+    "es": "Libia",
+    "en": "Libya"
+  },
+  "MA": {
+    "es": "Marruecos",
+    "en": "Morocco"
+  },
+  "MC": {
+    "es": "Mónaco",
+    "en": "Monaco"
+  },
+  "MD": {
+    "es": "Moldavia",
+    "en": "Moldova"
+  },
+  "ME": {
+    "es": "Montenegro",
+    "en": "Montenegro"
+  },
+  "MF": {
+    "es": "San Martín",
+    "en": "St. Martin"
+  },
+  "MG": {
+    "es": "Madagascar",
+    "en": "Madagascar"
+  },
+  "MK": {
+    "es": "Macedonia del Norte",
+    "en": "North Macedonia"
+  },
+  "ML": {
+    "es": "Mali",
+    "en": "Mali"
+  },
+  "MN": {
+    "es": "Mongolia",
+    "en": "Mongolia"
+  },
+  "MO": {
+    "es": "RAE de Macao (China)",
+    "en": "Macao SAR China"
+  },
+  "MQ": {
+    "es": "Martinica",
+    "en": "Martinique"
+  },
+  "MR": {
+    "es": "Mauritania",
+    "en": "Mauritania"
+  },
+  "MS": {
+    "es": "Montserrat",
+    "en": "Montserrat"
+  },
+  "MT": {
+    "es": "Malta",
+    "en": "Malta"
+  },
+  "MU": {
+    "es": "Mauricio",
+    "en": "Mauritius"
+  },
+  "MV": {
+    "es": "Maldivas",
+    "en": "Maldives"
+  },
+  "MW": {
+    "es": "Malaui",
+    "en": "Malawi"
+  },
+  "MX": {
+    "es": "México",
+    "en": "Mexico"
+  },
+  "MY": {
+    "es": "Malasia",
+    "en": "Malaysia"
+  },
+  "MZ": {
+    "es": "Mozambique",
+    "en": "Mozambique"
+  },
+  "NC": {
+    "es": "Nueva Caledonia",
+    "en": "New Caledonia"
+  },
+  "NE": {
+    "es": "Níger",
+    "en": "Niger"
+  },
+  "NG": {
+    "es": "Nigeria",
+    "en": "Nigeria"
+  },
+  "NI": {
+    "es": "Nicaragua",
+    "en": "Nicaragua"
+  },
+  "NL": {
+    "es": "Países Bajos",
+    "en": "Netherlands"
+  },
+  "NO": {
+    "es": "Noruega",
+    "en": "Norway"
+  },
+  "NP": {
+    "es": "Nepal",
+    "en": "Nepal"
+  },
+  "NR": {
+    "es": "Nauru",
+    "en": "Nauru"
+  },
+  "NZ": {
+    "es": "Nueva Zelanda",
+    "en": "New Zealand"
+  },
+  "OM": {
+    "es": "Omán",
+    "en": "Oman"
+  },
+  "PA": {
+    "es": "Panamá",
+    "en": "Panama"
+  },
+  "PE": {
+    "es": "Perú",
+    "en": "Peru"
+  },
+  "PF": {
+    "es": "Polinesia Francesa",
+    "en": "French Polynesia"
+  },
+  "PG": {
+    "es": "Papúa Nueva Guinea",
+    "en": "Papua New Guinea"
+  },
+  "PH": {
+    "es": "Filipinas",
+    "en": "Philippines"
+  },
+  "PK": {
+    "es": "Pakistán",
+    "en": "Pakistan"
+  },
+  "PL": {
+    "es": "Polonia",
+    "en": "Poland"
+  },
+  "PR": {
+    "es": "Puerto Rico",
+    "en": "Puerto Rico"
+  },
+  "PT": {
+    "es": "Portugal",
+    "en": "Portugal"
+  },
+  "PY": {
+    "es": "Paraguay",
+    "en": "Paraguay"
+  },
+  "QA": {
+    "es": "Catar",
+    "en": "Qatar"
+  },
+  "RE": {
+    "es": "Reunión",
+    "en": "Réunion"
+  },
+  "RO": {
+    "es": "Rumanía",
+    "en": "Romania"
+  },
+  "RS": {
+    "es": "Serbia",
+    "en": "Serbia"
+  },
+  "RU": {
+    "es": "Rusia",
+    "en": "Russia"
+  },
+  "RW": {
+    "es": "Ruanda",
+    "en": "Rwanda"
+  },
+  "SA": {
+    "es": "Arabia Saudí",
+    "en": "Saudi Arabia"
+  },
+  "SC": {
+    "es": "Seychelles",
+    "en": "Seychelles"
+  },
+  "SD": {
+    "es": "Sudán",
+    "en": "Sudan"
+  },
+  "SE": {
+    "es": "Suecia",
+    "en": "Sweden"
+  },
+  "SG": {
+    "es": "Singapur",
+    "en": "Singapore"
+  },
+  "SI": {
+    "es": "Eslovenia",
+    "en": "Slovenia"
+  },
+  "SK": {
+    "es": "Eslovaquia",
+    "en": "Slovakia"
+  },
+  "SL": {
+    "es": "Sierra Leona",
+    "en": "Sierra Leone"
+  },
+  "SM": {
+    "es": "San Marino",
+    "en": "San Marino"
+  },
+  "SN": {
+    "es": "Senegal",
+    "en": "Senegal"
+  },
+  "SR": {
+    "es": "Surinam",
+    "en": "Suriname"
+  },
+  "SS": {
+    "es": "Sudán del Sur",
+    "en": "South Sudan"
+  },
+  "SV": {
+    "es": "El Salvador",
+    "en": "El Salvador"
+  },
+  "SZ": {
+    "es": "Esuatini",
+    "en": "Eswatini"
+  },
+  "TC": {
+    "es": "Islas Turcas y Caicos",
+    "en": "Turks & Caicos Islands"
+  },
+  "TD": {
+    "es": "Chad",
+    "en": "Chad"
+  },
+  "TG": {
+    "es": "Togo",
+    "en": "Togo"
+  },
+  "TH": {
+    "es": "Tailandia",
+    "en": "Thailand"
+  },
+  "TJ": {
+    "es": "Tayikistán",
+    "en": "Tajikistan"
+  },
+  "TL": {
+    "es": "Timor-Leste",
+    "en": "Timor-Leste"
+  },
+  "TN": {
+    "es": "Túnez",
+    "en": "Tunisia"
+  },
+  "TO": {
+    "es": "Tonga",
+    "en": "Tonga"
+  },
+  "TR": {
+    "es": "Turquía",
+    "en": "Türkiye"
+  },
+  "TT": {
+    "es": "Trinidad y Tobago",
+    "en": "Trinidad & Tobago"
+  },
+  "TW": {
+    "es": "Taiwán",
+    "en": "Taiwan"
+  },
+  "TZ": {
+    "es": "Tanzania",
+    "en": "Tanzania"
+  },
+  "UA": {
+    "es": "Ucrania",
+    "en": "Ukraine"
+  },
+  "UG": {
+    "es": "Uganda",
+    "en": "Uganda"
+  },
+  "US": {
+    "es": "Estados Unidos",
+    "en": "United States"
+  },
+  "UY": {
+    "es": "Uruguay",
+    "en": "Uruguay"
+  },
+  "UZ": {
+    "es": "Uzbekistán",
+    "en": "Uzbekistan"
+  },
+  "VA": {
+    "es": "Ciudad del Vaticano",
+    "en": "Vatican City"
+  },
+  "VC": {
+    "es": "San Vicente y las Granadinas",
+    "en": "St. Vincent & Grenadines"
+  },
+  "VE": {
+    "es": "Venezuela",
+    "en": "Venezuela"
+  },
+  "VG": {
+    "es": "Islas Vírgenes Británicas",
+    "en": "British Virgin Islands"
+  },
+  "VN": {
+    "es": "Vietnam",
+    "en": "Vietnam"
+  },
+  "VU": {
+    "es": "Vanuatu",
+    "en": "Vanuatu"
+  },
+  "WS": {
+    "es": "Samoa",
+    "en": "Samoa"
+  },
+  "XK": {
+    "es": "Kosovo",
+    "en": "Kosovo"
+  },
+  "YE": {
+    "es": "Yemen",
+    "en": "Yemen"
+  },
+  "YT": {
+    "es": "Mayotte",
+    "en": "Mayotte"
+  },
+  "ZA": {
+    "es": "Sudáfrica",
+    "en": "South Africa"
+  },
+  "ZM": {
+    "es": "Zambia",
+    "en": "Zambia"
+  },
+  "ZW": {
+    "es": "Zimbabue",
+    "en": "Zimbabwe"
+  }
+}

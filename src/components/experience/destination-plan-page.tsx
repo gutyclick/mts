@@ -2,17 +2,22 @@ import Link from "next/link";
 import { ChevronRight, Home } from "lucide-react";
 import { pathFor, type Locale } from "@/lib/i18n";
 import type { Destination } from "@/lib/catalog";
-import { getPlanOptions } from "@/lib/catalog-server";
+import {
+  getPlanOptions,
+  getRegionalCoverageOptions,
+} from "@/lib/catalog-server";
+import { RegionalPlanConfigurator } from "../regional-plan-configurator";
 import { PlanConfigurator } from "@/components/plan-configurator";
 import { DestinationArtwork } from "@/components/illustrations";
 import { DestinationFlag } from "@/components/destination-flag";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbSchema, absoluteUrl } from "@/lib/seo";
 import { DestinationGuide } from "./destination-guide";
+import { EuropeComparison } from "./europe-comparison";
 
 export async function DestinationPlanPage({
   locale,
-  destination,
+  destination: requestedDestination,
   initialDays = "",
   initialPlanId = "",
 }: {
@@ -22,7 +27,13 @@ export async function DestinationPlanPage({
   initialPlanId?: string;
 }) {
   const es = locale === "es";
-  const plans = await getPlanOptions(destination);
+  const coverageOptions =
+    requestedDestination.type === "region"
+      ? await getRegionalCoverageOptions(requestedDestination)
+      : null;
+  const destination = coverageOptions?.[0].destination ?? requestedDestination;
+  const plans =
+    coverageOptions?.[0].plans ?? (await getPlanOptions(destination));
   return (
     <div className="container destination-page destination-product-page">
       <JsonLd
@@ -107,18 +118,28 @@ export async function DestinationPlanPage({
           </p>
         </div>
       </header>
-      <PlanConfigurator
-        locale={locale}
-        destination={destination}
-        plans={plans}
-        initialDays={initialDays}
-        initialPlanId={initialPlanId}
-      />
+      {coverageOptions ? (
+        <RegionalPlanConfigurator
+          options={coverageOptions}
+          locale={locale}
+          initialDays={initialDays}
+          initialPlanId={initialPlanId}
+        />
+      ) : (
+        <PlanConfigurator
+          locale={locale}
+          destination={destination}
+          plans={plans}
+          initialDays={initialDays}
+          initialPlanId={initialPlanId}
+        />
+      )}
       <DestinationGuide
         locale={locale}
         destination={destination}
         plans={plans}
       />
+      <EuropeComparison destination={destination} locale={locale} />
     </div>
   );
 }

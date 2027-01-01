@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useState, type FormEvent } from "react";
 import { OperationsShell } from "./operations-shell";
-import { destinations } from "@/lib/catalog";
 import type { Locale } from "@/lib/i18n";
 import { businessMessage } from "@/components/portal/portal-business-copy";
 
@@ -30,7 +29,7 @@ type Order = {
 type Snapshot = {
   settings: Settings;
   readiness: { stripe: boolean; yappy: boolean; issuance: boolean };
-  companies: { id: string; name: string }[];
+  companies: { id: string; name: string; pricing_tier?: string }[];
   tariffs: {
     id: string;
     plan_name: string;
@@ -70,9 +69,7 @@ export function BusinessCommerceAdmin({ locale }: { locale: Locale }) {
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
     [notice, setNotice] = useState(""),
-    [revision, setRevision] = useState(0),
-    [destination, setDestination] = useState(""),
-    [plans, setPlans] = useState<{ id: string; name: string }[]>([]);
+    [revision, setRevision] = useState(0);
   const message = (code: string) =>
     /margin|below_cost|insufficient_reserve/.test(code)
       ? t(
@@ -97,24 +94,6 @@ export function BusinessCommerceAdmin({ locale }: { locale: Locale }) {
     return () => controller.abort(); /* locale determines messages */
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [revision, locale]);
-  useEffect(() => {
-    if (!destination) return;
-    const controller = new AbortController();
-    fetch(
-      `/api/admin/business-commerce?destination=${encodeURIComponent(destination)}`,
-      { signal: controller.signal, cache: "no-store" },
-    )
-      .then(async (r) => {
-        const value = await r.json();
-        if (!r.ok) throw Error(value.error);
-        setPlans(value.plans);
-      })
-      .catch((e) => {
-        if (!controller.signal.aborted) setError(message(e.message));
-      });
-    return () => controller.abort();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [destination, locale]);
   async function submit(
     event: FormEvent<HTMLFormElement>,
     build: (form: FormData) => unknown,
@@ -203,25 +182,17 @@ export function BusinessCommerceAdmin({ locale }: { locale: Locale }) {
                           action: "publish_quote",
                           requestId: request.id,
                           version: request.version,
-                          ...(f.get("price")
-                            ? { unitCents: cents(f.get("price"), true) }
-                            : {}),
                           taxCents: cents(f.get("tax")),
                           validHours: Number(f.get("hours")),
                         }))
                       }
                     >
-                      <label>
+                      <p>
                         {t(
-                          "Precio unitario USD (entero, opcional)",
-                          "Unit price USD (whole dollars, optional)",
+                          "Precio neto del CSV según el nivel de la empresa.",
+                          "Net CSV price for the company pricing tier.",
                         )}
-                        <input
-                          name="price"
-                          inputMode="numeric"
-                          pattern="[0-9]+"
-                        />
-                      </label>
+                      </p>
                       <label>
                         {t("Impuesto USD", "Tax USD")}
                         <input
@@ -314,20 +285,21 @@ export function BusinessCommerceAdmin({ locale }: { locale: Locale }) {
                           </button>
                         </form>
                       )}
-                      {order.state === 'ready' && order.ready_units === order.quantity && (
-                        <form
-                          onSubmit={(e) =>
-                            submit(e, () => ({
-                              action: "notify",
-                              orderId: order.id,
-                            }))
-                          }
-                        >
-                          <button>
-                            {t("Notificar entrega", "Notify delivery")}
-                          </button>
-                        </form>
-                      )}
+                      {order.state === "ready" &&
+                        order.ready_units === order.quantity && (
+                          <form
+                            onSubmit={(e) =>
+                              submit(e, () => ({
+                                action: "notify",
+                                orderId: order.id,
+                              }))
+                            }
+                          >
+                            <button>
+                              {t("Notificar entrega", "Notify delivery")}
+                            </button>
+                          </form>
+                        )}
                     </div>
                   </article>
                 ))}
@@ -336,75 +308,12 @@ export function BusinessCommerceAdmin({ locale }: { locale: Locale }) {
             {tab === "rates" && (
               <>
                 <h2>{t("Tarifas por plan", "Plan rates")}</h2>
-                <form
-                  className="bc-form bc-card"
-                  onSubmit={(e) =>
-                    submit(e, (f) => ({
-                      action: "save_tariff",
-                      planId: String(f.get("plan")),
-                      companyId: f.get("company") || null,
-                      unitCents: cents(f.get("price"), true),
-                      active: f.get("active") === "on",
-                    }))
-                  }
-                >
-                  <label>
-                    {t("Destino", "Destination")}
-                    <select
-                      required
-                      value={destination}
-                      onChange={(e) => {
-                        setDestination(e.target.value);
-                        setPlans([]);
-                      }}
-                    >
-                      <option value="">{t("Elegir", "Choose")}</option>
-                      {destinations.map((d) => (
-                        <option key={d.slug} value={d.slug}>
-                          {d.name[locale]}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                  <label>
-                    {t("Plan", "Plan")}
-                    <select name="plan" required key={destination}>
-                      <option value="">{t("Elegir", "Choose")}</option>
-                      {plans.map((p) => (
-                        <option key={p.id} value={p.id}>
-                          {p.name}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                  <label>
-                    {t("Empresa", "Company")}
-                    <select name="company">
-                      <option value="">
-                        {t("Todas (tarifa general)", "All (general rate)")}
-                      </option>
-                      {data.companies.map((c) => (
-                        <option key={c.id} value={c.id}>
-                          {c.name}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                  <label>
-                    {t("Precio USD entero", "Whole-dollar USD price")}
-                    <input
-                      name="price"
-                      required
-                      inputMode="numeric"
-                      pattern="[0-9]+"
-                    />
-                  </label>
-                  <label className="bc-check">
-                    <input type="checkbox" name="active" defaultChecked />
-                    {t("Activa", "Active")}
-                  </label>
-                  <button>{t("Guardar tarifa", "Save rate")}</button>
-                </form>
+                <p>
+                  {t(
+                    "El CSV aprobado determina las tarifas por nivel. Asigna Aliada, Socio o Premium a cada empresa en Ajustes. Las tarifas siguientes son históricas y ya no se aplican a nuevas cotizaciones.",
+                    "The approved CSV determines prices by tier. Assign Aliada, Socio or Premium to each company in Settings. The rates below are historical and no longer apply to new quotes.",
+                  )}
+                </p>
                 {data.tariffs.map((rate) => (
                   <article className="bc-card" key={rate.id}>
                     <strong>{rate.plan_name}</strong>
@@ -420,6 +329,34 @@ export function BusinessCommerceAdmin({ locale }: { locale: Locale }) {
                 ))}
               </>
             )}
+            {tab === "settings" &&
+              data.companies.map((company) => (
+                <form
+                  className="bc-card bc-form"
+                  key={company.id}
+                  onSubmit={(e) =>
+                    submit(e, (f) => ({
+                      action: "set_pricing_tier",
+                      companyId: company.id,
+                      tier: String(f.get("tier")),
+                    }))
+                  }
+                >
+                  <strong>{company.name}</strong>
+                  <label>
+                    {t("Nivel de precios del catálogo", "Catalog pricing tier")}
+                    <select
+                      name="tier"
+                      defaultValue={company.pricing_tier ?? "aliada"}
+                    >
+                      <option value="aliada">Aliada</option>
+                      <option value="socio">Socio</option>
+                      <option value="premium">Premium</option>
+                    </select>
+                  </label>
+                  <button>{t("Guardar nivel", "Save tier")}</button>
+                </form>
+              ))}
             {tab === "settings" && (
               <form
                 className="bc-card bc-form"

@@ -1,0 +1,1316 @@
+{
+  "AS-14": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "AS-5": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "AUNZ-2": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "EU-7": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "CB-25": {
+    "planCount": 4,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 10
+  },
+  "CN-3": {
+    "planCount": 6,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 50
+  },
+  "CNJPKR-3": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "USCA-2": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "EU-33": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "EU-43": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "EU-30": {
+    "planCount": 6,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 50
+  },
+  "GL-120": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "ME-6": {
+    "planCount": 4,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 10
+  },
+  "JPKR-2": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "SA-18": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "ME-13": {
+    "planCount": 3,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 5
+  },
+  "NA-3": {
+    "planCount": 6,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 50
+  },
+  "OCE-8": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "SA-6": {
+    "planCount": 6,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 50
+  },
+  "SEA-8": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "SAS-6": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "AF-21": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "AX": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "AL": {
+    "planCount": 6,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 50
+  },
+  "DZ": {
+    "planCount": 6,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 50
+  },
+  "AD": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "AO": {
+    "planCount": 4,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 10
+  },
+  "AI": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "AG": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "AR": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "AM": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "AW": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "AU": {
+    "planCount": 6,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 50
+  },
+  "AT": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "AZ": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "BS": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "BH": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "BD": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "BB": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "BY": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "BE": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "BZ": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "BJ": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "BM": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "BT": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "BO": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "BQ": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "BA": {
+    "planCount": 6,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 50
+  },
+  "BW": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "BR": {
+    "planCount": 6,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 50
+  },
+  "BN": {
+    "planCount": 4,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "BG": {
+    "planCount": 6,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 50
+  },
+  "BF": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "KH": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "CM": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "CA": {
+    "planCount": 6,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 50
+  },
+  "CV": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "KY": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "TD": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "CL": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "CN": {
+    "planCount": 6,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 50
+  },
+  "CO": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "CR": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "CI": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "HR": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "CW": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "CY": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "CZ": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "CD": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "DK": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "DM": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "DO": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "EC": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "EG": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "SV": {
+    "planCount": 3,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 5
+  },
+  "EE": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "SZ": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "ET": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "FO": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "FJ": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "FI": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "FR": {
+    "planCount": 6,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 50
+  },
+  "GF": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "PF": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "GA": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "GM": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "GE": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "DE": {
+    "planCount": 6,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 50
+  },
+  "GH": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "GI": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "GR": {
+    "planCount": 6,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 50
+  },
+  "GL": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "GD": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "GP": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "GU": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "GT": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "GG": {
+    "planCount": 4,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "GN": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "GW": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "GY": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "HT": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "HN": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "HK": {
+    "planCount": 6,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 50
+  },
+  "HU": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "IS": {
+    "planCount": 6,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 50
+  },
+  "IN": {
+    "planCount": 6,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 50
+  },
+  "ID": {
+    "planCount": 6,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 50
+  },
+  "IQ": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "IE": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "IM": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "IL": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "IT": {
+    "planCount": 6,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 50
+  },
+  "JM": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "JP": {
+    "planCount": 6,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 50
+  },
+  "JE": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "JO": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "KZ": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "KE": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "XK": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "KW": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "KG": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "LA": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "LV": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "LS": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "LR": {
+    "planCount": 3,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 5
+  },
+  "LY": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "LI": {
+    "planCount": 6,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 50
+  },
+  "LT": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "LU": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "MO": {
+    "planCount": 6,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 50
+  },
+  "MG": {
+    "planCount": 4,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 10
+  },
+  "MW": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "MY": {
+    "planCount": 6,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 50
+  },
+  "MV": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "ML": {
+    "planCount": 2,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 3
+  },
+  "MT": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "MQ": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "MR": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "MU": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "YT": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "MX": {
+    "planCount": 6,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 50
+  },
+  "MD": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "MC": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "MN": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "ME": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "MS": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "MA": {
+    "planCount": 6,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 50
+  },
+  "MZ": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "NR": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "NP": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "NL": {
+    "planCount": 6,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 50
+  },
+  "NC": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "NZ": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "NI": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "NG": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "MK": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "NO": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "OM": {
+    "planCount": 6,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 50
+  },
+  "PK": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "PA": {
+    "planCount": 5,
+    "promotionEligible": false,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "PG": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "PY": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "PE": {
+    "planCount": 6,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 50
+  },
+  "PH": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "PL": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "PT": {
+    "planCount": 6,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 50
+  },
+  "PR": {
+    "planCount": 3,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 5
+  },
+  "QA": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "CG": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "RE": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "RO": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "RU": {
+    "planCount": 6,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 50
+  },
+  "RW": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "BL": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "KN": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "LC": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "MF": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "VC": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "WS": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "SM": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "SA": {
+    "planCount": 6,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 50
+  },
+  "SN": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "RS": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "SC": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "SL": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "SG": {
+    "planCount": 6,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 50
+  },
+  "SK": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "SI": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "ZA": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "KR": {
+    "planCount": 6,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 50
+  },
+  "SS": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "ES": {
+    "planCount": 6,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 50
+  },
+  "LK": {
+    "planCount": 6,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 50
+  },
+  "SD": {
+    "planCount": 3,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 5
+  },
+  "SE": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "CH": {
+    "planCount": 6,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 50
+  },
+  "TJ": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "TH": {
+    "planCount": 6,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 50
+  },
+  "TG": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "TO": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "TT": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "TN": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "TR": {
+    "planCount": 6,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 50
+  },
+  "TC": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "UG": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "UA": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "AE": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "GB": {
+    "planCount": 6,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 50
+  },
+  "US": {
+    "planCount": 6,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 50
+  },
+  "UY": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "UZ": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "VU": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "VA": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "VE": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "VN": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "VG": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "YE": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "ZM": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  },
+  "ZW": {
+    "planCount": 5,
+    "promotionEligible": true,
+    "dataMinGb": 1,
+    "dataMaxGb": 20
+  }
+}

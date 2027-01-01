@@ -77,6 +77,7 @@
   gap: 9px;
 }
 .pc-data-card {
+  position: relative;
   background: white;
   border: 1px solid var(--pc-line);
   border-radius: 15px;
@@ -93,6 +94,229 @@
     background 0.15s,
     border-color 0.15s,
     box-shadow 0.15s;
+}
+.pc-recommended-badge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 4px 8px;
+  border-radius: 999px;
+  color: #77460a;
+  background: #fff1cc;
+  border: 1px solid #edcf89;
+  font-size: 0.64rem;
+  font-weight: 750;
+  line-height: 1.25;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+}
+.pc-data-card .pc-recommended-badge {
+  position: absolute;
+  top: -11px;
+  left: 9px;
+  box-shadow: 0 2px 4px #77460a0a;
+}
+.pc-data-grid {
+  row-gap: 19px;
+  padding-top: 9px;
+}
+.coverage-selector {
+  margin: 0 0 28px;
+  padding: 26px;
+  border: 1px solid #dae7eb;
+  border-radius: 24px;
+  background: #f6fafb;
+}
+.coverage-heading {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+.coverage-heading-icon {
+  display: inline-flex;
+  padding: 12px;
+  border-radius: 15px;
+  background: #e3f2ee;
+  color: #19705c;
+}
+.coverage-heading h2 {
+  margin: 3px 0 6px;
+  font-size: 1.4rem;
+  letter-spacing: -0.035em;
+}
+.coverage-heading p {
+  margin: 0;
+  color: #63738a;
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+.coverage-heading .eyebrow {
+  font-size: 0.65rem;
+  color: #19705c;
+}
+.coverage-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.coverage-card {
+  border: 1px solid #dce6ee;
+  border-radius: 18px;
+  background: white;
+  overflow: hidden;
+  min-width: 0;
+}
+.coverage-card[data-selected="true"] {
+  border-color: #126de8;
+  box-shadow:
+    0 0 0 1px #126de8,
+    0 7px 20px #126de80b;
+}
+.coverage-card > button {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 19px;
+  gap: 10px;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  color: #122139;
+}
+.coverage-card > button:focus-visible {
+  outline: 3px solid #126de8;
+  outline-offset: -4px;
+  border-radius: 17px;
+}
+.coverage-card > button:disabled {
+  cursor: not-allowed;
+}
+.coverage-card[data-unavailable="true"] {
+  background: #f9fbfc;
+  color: #63738a;
+}
+.coverage-card-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 0.83rem;
+  font-weight: 750;
+  color: #19705c;
+}
+.coverage-check {
+  display: inline-flex;
+  width: 23px;
+  height: 23px;
+  border: 1px solid #dae3ee;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+}
+.coverage-card[data-selected="true"] .coverage-check {
+  background: #126de8;
+  border-color: #126de8;
+  color: white;
+}
+.coverage-card-count {
+  font-size: 1.75rem;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+.coverage-card-count > span {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.74rem;
+  font-weight: 450;
+  letter-spacing: 0;
+  color: #63738a;
+}
+.coverage-card-price {
+  font-size: 1.25rem;
+  font-weight: 750;
+  color: #126de8;
+}
+.coverage-price-difference {
+  color: #63738a;
+  font-size: 0.72rem;
+  line-height: 1.5;
+}
+.coverage-differences {
+  margin: 0 19px 14px;
+  border-top: 1px solid #eef2f5;
+  padding-top: 13px;
+}
+.coverage-differences p {
+  margin: 0 0 8px;
+  font-size: 0.76rem;
+  line-height: 1.65;
+  color: #276452;
+}
+.coverage-differences svg {
+  display: inline;
+  vertical-align: -2px;
+  margin-right: 5px;
+}
+.coverage-differences .coverage-removals {
+  color: #87591d;
+}
+.coverage-country-list {
+  margin: 0 19px 17px;
+  font-size: 0.75rem;
+  line-height: 1.7;
+  color: #63738a;
+}
+.coverage-country-list summary {
+  cursor: pointer;
+  color: #254a73;
+}
+.coverage-country-list p {
+  margin: 9px 0 0;
+}
+.coverage-unavailable {
+  color: #63738a;
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+@media (max-width: 650px) {
+  .coverage-selector {
+    padding: 19px;
+    border-radius: 20px;
+  }
+  .coverage-heading h2 {
+    font-size: 1.15rem;
+  }
+  .coverage-options {
+    grid-template-columns: 1fr;
+  }
+  .coverage-card > button {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 16px;
+    gap: 8px 14px;
+  }
+  .coverage-card-label {
+    grid-column: 1 / -1;
+  }
+  .coverage-card-price {
+    grid-column: 2;
+    grid-row: 2;
+    text-align: right;
+  }
+  .coverage-price-difference,
+  .coverage-unavailable {
+    grid-column: 1 / -1;
+  }
+  .coverage-differences {
+    margin-inline: 16px;
+  }
+  .coverage-country-list {
+    margin-inline: 16px;
+  }
 }
 .pc-data-card[aria-checked="true"] {
   border: 2px solid var(--pc-blue);

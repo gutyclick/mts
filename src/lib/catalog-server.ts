@@ -1,20 +1,24 @@
 import "server-only";
 import { cache } from "react";
 import { connection } from "next/server";
-import { destinations } from "./catalog";
+import { catalogDestinations } from "./catalog";
+import {
+  canonicalRegion,
+  collapseRegionalDestinations,
+  regionalFamily,
+} from "./regional-families";
 import { getPlans as getLocalPlans } from "./plans";
 import { catalogConfig, createCatalogAPI } from "./supabase/catalog-api";
 import type { Destination } from "./catalog";
-import {
-  curateCatalog,
-  isCommerciallyAllowed,
-  connectivityMode,
-} from "./catalog-curation";
-import { catalogPreviewEnabled } from "./catalog-preview";
+import { curateCatalog, isCommerciallyAllowed } from "./catalog-curation";
 import connectivityEvidence from "../data/catalog-connectivity-evidence.json";
-import { applyRegionalPolicy } from "./regional-catalog-policy";
 import regionalPolicy from "../data/regional-catalog-policy.json";
-import { applyPreviewPrices } from "./catalog-preview-prices";
+import {
+  applyApprovedCatalog,
+  approvedDestinations,
+  promotionEligibleDestination,
+} from "./approved-catalog";
+import { withDestinationArtwork } from "./catalog-artwork";
 
 async function api() {
   const config = catalogConfig(process.env);
@@ -25,24 +29,47 @@ async function api() {
 }
 const getRawDestinations = cache(async (): Promise<Destination[]> => {
   const client = await api();
-  return client ? client.destinations() : destinations;
+  const items = client ? await client.destinations() : catalogDestinations;
+  return items.map(withDestinationArtwork);
 });
 export const getDestinations = cache(async (): Promise<Destination[]> => {
   const all = await getRawDestinations();
-  return applyRegionalPolicy(all);
+  return collapseRegionalDestinations(approvedDestinations(all));
 });
-export const getDestination = cache(
-  async (slug: string) =>
-    // Existing URLs retain their original coverage and SKU family, even when hidden in discovery.
-    (await getDestinations()).find((d) => d.slug === slug) ??
-    (await getRawDestinations()).find((d) => d.slug === slug),
+export const getDestination = cache(async (slug: string) => {
+  const all = approvedDestinations(await getRawDestinations());
+  const destination = all.find((d) => d.slug === slug);
+  if (!destination) return undefined;
+  const canonical = canonicalRegion(destination, all);
+  return canonical.slug === destination.slug ? canonical : destination;
+});
+export const getRegionalCoverageOptions = cache(
+  async (destination: Destination) => {
+    const all = approvedDestinations(await getRawDestinations());
+    const canonical = canonicalRegion(destination, all);
+    const family = regionalFamily(destination.slug);
+    const variants = family
+      ? all.filter((d) => family.slugs.includes(d.slug))
+      : [destination];
+    const sorted = [
+      canonical,
+      ...variants.filter((d) => d.slug !== canonical.slug),
+    ];
+    return Promise.all(
+      sorted.map(async (d) => ({
+        destination: d,
+        plans: await getPlanOptions(d),
+      })),
+    );
+  },
 );
 export const getPublishedPlans = cache(async (destination: Destination) => {
   const client = await api();
   const plans = client
     ? await client.plans(destination.slug)
     : getLocalPlans(destination);
-  return applyPreviewPrices(plans, process.env);
+  await connection();
+  return applyApprovedCatalog(plans);
 });
 const getMerchandising = cache(async () => {
   const client = await api();
@@ -92,7 +119,9 @@ export async function getPopularDestinations() {
     const source =
       regionalPolicy.groups.find((g) => g.canonicalSlugs.includes(slug))
         ?.sourceSlug ?? slug;
-    return items.filter((d) => d.slug === source);
+    return items.filter(
+      (d) => d.slug === source && promotionEligibleDestination(d.code),
+    );
   });
 }
 
@@ -124,16 +153,5 @@ export const getPreviewPlanOptions = cache(async (destination: Destination) => {
 
 /** All real standard GB/day combinations; variants retain existing commercial approvals. */
 export const getPlanOptions = cache(async (destination: Destination) => {
-  const options = await getPreviewPlanOptions(destination);
-  if (catalogPreviewEnabled(process.env)) return options;
-  const curated = await getCuratedCatalog(destination);
-  const approvedVariantIds = new Set(
-    curated.modes.flatMap((mode) => [
-      ...mode.plans.map((item) => item.plan.id),
-      ...mode.secondaryPlans.map((p) => p.id),
-    ]),
-  );
-  return options.filter(
-    (p) => connectivityMode(p) === "standard" || approvedVariantIds.has(p.id),
-  );
+  return getPreviewPlanOptions(destination);
 });

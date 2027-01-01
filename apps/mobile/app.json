@@ -1,0 +1,34 @@
+{
+  "expo": {
+    "name": "MyTripSim",
+    "slug": "mytripsim",
+    "scheme": "mytripsim",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/mytripsim-icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "bundleIdentifier": "com.mytripsim.app",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.mytripsim.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#FFFFFF",
+        "foregroundImage": "./assets/mytripsim-icon.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-web-browser",
+      "expo-router",
+      "expo-font",
+      "./plugins/with-windows-cmake.cjs",
+      ["@stripe/stripe-react-native", { "enableGooglePay": false }]
+    ]
+  }
+}

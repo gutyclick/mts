@@ -9,8 +9,13 @@ const toInternal = new Map(
   Object.entries(spanish).map(([internal, localized]) => [localized, internal]),
 );
 
-// Withdrawn from the catalog; its old address leads to the current Europe page.
-const retired = new Map([["europe", "europe-33-areas"]]);
+// Withdrawn from the catalog; each old address leads to the current page of its region.
+const retired = new Map([
+  ["europe", "europe-33-areas"],
+  ["europe-30-areas", "europe-33-areas"],
+  ["europe-40-areas-and-morocco", "europe-33-areas"],
+  ["south-america", "south-america-6-areas"],
+]);
 
 /** Accepts either address and returns the catalog slug. */
 export function internalSlug(slug: string) {
@@ -26,7 +31,7 @@ export function destinationRedirect(pathname: string) {
   if (!match) return null;
   const expected = localizedSlug(
     match[1] as Locale,
-    retired.get(match[2]) ?? match[2],
+    retired.get(internalSlug(match[2])) ?? match[2],
   );
   return expected === match[2] ? null : `/${match[1]}/esim/${expected}`;
 }

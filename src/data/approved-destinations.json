@@ -17,12 +17,6 @@
     "dataMinGb": 1,
     "dataMaxGb": 20
   },
-  "EU-7": {
-    "planCount": 5,
-    "promotionEligible": true,
-    "dataMinGb": 1,
-    "dataMaxGb": 20
-  },
   "CB-25": {
     "planCount": 4,
     "promotionEligible": true,
@@ -53,24 +47,6 @@
     "dataMinGb": 1,
     "dataMaxGb": 20
   },
-  "EU-43": {
-    "planCount": 5,
-    "promotionEligible": true,
-    "dataMinGb": 1,
-    "dataMaxGb": 20
-  },
-  "EU-30": {
-    "planCount": 6,
-    "promotionEligible": true,
-    "dataMinGb": 1,
-    "dataMaxGb": 50
-  },
-  "GL-120": {
-    "planCount": 5,
-    "promotionEligible": true,
-    "dataMinGb": 1,
-    "dataMaxGb": 20
-  },
   "ME-6": {
     "planCount": 4,
     "promotionEligible": true,
@@ -82,18 +58,6 @@
     "promotionEligible": true,
     "dataMinGb": 1,
     "dataMaxGb": 20
-  },
-  "SA-18": {
-    "planCount": 5,
-    "promotionEligible": true,
-    "dataMinGb": 1,
-    "dataMaxGb": 20
-  },
-  "ME-13": {
-    "planCount": 3,
-    "promotionEligible": true,
-    "dataMinGb": 1,
-    "dataMaxGb": 5
   },
   "NA-3": {
     "planCount": 6,
@@ -240,12 +204,6 @@
     "dataMaxGb": 20
   },
   "BE": {
-    "planCount": 5,
-    "promotionEligible": true,
-    "dataMinGb": 1,
-    "dataMaxGb": 20
-  },
-  "BZ": {
     "planCount": 5,
     "promotionEligible": true,
     "dataMinGb": 1,
@@ -653,12 +611,6 @@
     "dataMinGb": 1,
     "dataMaxGb": 20
   },
-  "IM": {
-    "planCount": 5,
-    "promotionEligible": true,
-    "dataMinGb": 1,
-    "dataMaxGb": 20
-  },
   "IL": {
     "planCount": 5,
     "promotionEligible": true,
@@ -682,12 +634,6 @@
     "promotionEligible": true,
     "dataMinGb": 1,
     "dataMaxGb": 50
-  },
-  "JE": {
-    "planCount": 5,
-    "promotionEligible": true,
-    "dataMinGb": 1,
-    "dataMaxGb": 20
   },
   "JO": {
     "planCount": 5,
@@ -1302,12 +1248,6 @@
     "dataMaxGb": 20
   },
   "ZM": {
-    "planCount": 5,
-    "promotionEligible": true,
-    "dataMinGb": 1,
-    "dataMaxGb": 20
-  },
-  "ZW": {
     "planCount": 5,
     "promotionEligible": true,
     "dataMinGb": 1,

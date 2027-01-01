@@ -40,19 +40,18 @@ test("Europe anchor uses approved prices, hides withdrawn families, and no inven
   assert.equal(europe.regularPriceCents, 2000);
   assert.equal(europe.offerEndsAt, null);
   assert.ok(europe.recommended);
-  assert.equal(
-    publicPlans.find((p) => p.id === "EU-30_10_30").retailPriceCents,
-    2500,
-  );
-  assert.equal(
-    publicPlans.find((p) => p.id === "EU-43_10_30").retailPriceCents,
-    3000,
-  );
-  assert.equal(
-    publicPlans.some((p) =>
-      ["EU-35", "EU-31", "EU-42"].includes(p.coverageCode),
-    ),
-    false,
+  // Families the supplier no longer offers must never be sold.
+  const withdrawn = [
+    "EU-35",
+    "EU-31",
+    "EU-42",
+    "EU-30",
+    "EU-43",
+    "EU-7",
+  ].concat(["GL-120", "SA-18", "ME-13", "BZ", "IM", "JE", "ZW"]);
+  assert.deepEqual(
+    publicPlans.filter((p) => withdrawn.includes(p.coverageCode)),
+    [],
   );
   assert.equal(
     publicPlans.some((p) => p.id === "PH_50_30"),
@@ -86,14 +85,13 @@ test("outside the seasonal window prices revert without a sale badge", () => {
   assert.equal(inactive.onSale, false);
   assert.equal(inactive.offerEndsAt, null);
 });
-test("discovery excludes all unpublished codes and keeps three distinct Europe identities", () => {
+test("discovery excludes all unpublished codes and keeps only the Europe plan still on sale", () => {
   const ds = approvedDestinations(read("src/data/destinations.json"));
   assert.ok(ds.every((d) => d.dataMinGb >= 1 && d.dataMaxGb <= 50));
-  assert.equal(
-    ds.filter((d) => ["EU-33", "EU-30", "EU-43"].includes(d.code)).length,
-    3,
+  assert.deepEqual(
+    ds.filter((d) => /^EU-/.test(d.code)).map((d) => d.code),
+    ["EU-33"],
   );
-  assert.ok(!ds.some((d) => ["EU-35", "EU-31", "EU-42"].includes(d.code)));
   assert.ok(
     ds.every((d) =>
       Object.values(manifest).some((p) => p.visible && p.code === d.code),

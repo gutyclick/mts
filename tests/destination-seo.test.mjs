@@ -41,6 +41,14 @@ test("every published destination has one reversible address per language", () =
 test("addresses in the other language redirect once and private links are untouched", () => {
   assert.equal(destinationRedirect("/es/esim/japan"), "/es/esim/japon");
   assert.equal(destinationRedirect("/en/esim/japon"), "/en/esim/japan");
+  assert.equal(
+    destinationRedirect("/es/esim/europa-30-zonas"),
+    "/es/esim/europa",
+  );
+  assert.equal(
+    destinationRedirect("/en/esim/south-america"),
+    "/en/esim/south-america-6-areas",
+  );
   assert.equal(destinationRedirect("/es/esim/europe"), "/es/esim/europa");
   assert.equal(
     destinationRedirect("/es/esim/europe-33-areas"),

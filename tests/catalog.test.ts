@@ -113,12 +113,12 @@ test("search accepts localized names, aliases, corrected source names and codes"
   assert.equal(searchDestinations("Cayman lslands")[0]?.code, "KY");
   assert.equal(searchDestinations("Philippine")[0]?.code, "PH");
   assert.equal(searchDestinations("unlikely-place").length, 0);
-  assert.equal(searchDestinations(" ").length, 215);
+  assert.equal(searchDestinations(" ").length, 208);
 });
 test("only fixed plans are retained once, organized and allowlisted without prices", () => {
-  assert.equal(destinations.length, 215);
-  assert.equal(destinations.filter((d) => d.type === "country").length, 197);
-  assert.equal(destinations.filter((d) => d.type === "region").length, 18);
+  assert.equal(destinations.length, 208);
+  assert.equal(destinations.filter((d) => d.type === "country").length, 193);
+  assert.equal(destinations.filter((d) => d.type === "region").length, 15);
   const ids = new Set<string>();
   for (const destination of catalogDestinations) {
     const plans = plansByDestination[destination.slug].filter(
@@ -148,7 +148,7 @@ test("only fixed plans are retained once, organized and allowlisted without pric
         assert.equal(plan.coverageCode, destination.code);
     }
   }
-  assert.equal(ids.size, 1117);
+  assert.equal(ids.size, 1068);
   assert.equal(plansByDestination.japan.length, 23);
   for (const slug of ["japan", "united-states", "france", "italy"])
     assert.equal(

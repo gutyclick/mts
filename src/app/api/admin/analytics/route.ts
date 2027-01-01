@@ -16,17 +16,19 @@ export async function GET(request: NextRequest) {
     if (!["1", "7", "30"].includes(days))
       return reply({ error: "invalid" }, 400);
     const args = { p_actor: s.user.id, p_days: Number(days) };
-    const [summary, checkout, countries] = await Promise.all([
+    const [summary, checkout, countries, recovery] = await Promise.all([
       checkoutDatabase().rpc("admin_analytics", args),
       checkoutDatabase().rpc("admin_checkout_analytics", args),
       checkoutDatabase().rpc("admin_country_analytics", args),
+      checkoutDatabase().rpc("admin_cart_recovery", args),
     ]);
     if (summary.error || checkout.error) throw Error();
-    // The existing report stays available if only the country breakdown fails.
+    // The existing report stays available if only an optional section fails.
     return reply({
       ...summary.data,
       checkoutFunnel: checkout.data,
       countries: countries.error ? null : countries.data,
+      recovery: recovery.error ? null : recovery.data,
     });
   } catch {
     return reply({ error: "unavailable" }, 503);

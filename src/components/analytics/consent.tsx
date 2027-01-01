@@ -257,25 +257,30 @@ export function StatsProvider({
       clearTimeout(timer);
     };
   }, [state?.cleanupPending]);
+  const failure = error && (
+    <p role="alert">
+      {es
+        ? "No pudimos guardar la elección. Inténtalo de nuevo."
+        : "We could not save your choice. Please try again."}
+    </p>
+  );
   const card = (
     <>
       <div className="stats-heading">
         <span>
           <BarChart3 size={20} />
         </span>
-        <h2 id={manual ? "stats-dialog-title" : "stats-banner-title"}>
+        <h2 id="stats-dialog-title">
           {es ? "Tu privacidad, tu elección" : "Your privacy, your choice"}
         </h2>
-        {manual && (
-          <button
-            type="button"
-            className="commerce-icon"
-            aria-label={es ? "Cerrar" : "Close"}
-            onClick={() => setManual(false)}
-          >
-            <X size={19} />
-          </button>
-        )}
+        <button
+          type="button"
+          className="commerce-icon"
+          aria-label={es ? "Cerrar" : "Close"}
+          onClick={() => setManual(false)}
+        >
+          <X size={19} />
+        </button>
       </div>
       <p>
         {es
@@ -287,7 +292,7 @@ export function StatsProvider({
           ? "Ver cookies y conservación de datos"
           : "See cookies and data retention"}
       </Link>
-      {manual && (
+      {state?.choice && (
         <p className="stats-current">
           {state?.blocked
             ? es
@@ -309,13 +314,7 @@ export function StatsProvider({
             : "Statistics are off. We will retry clearing this session’s data when the service recovers."}
         </p>
       )}
-      {error && (
-        <p role="alert">
-          {es
-            ? "No pudimos guardar la elección. Inténtalo de nuevo."
-            : "We could not save your choice. Please try again."}
-        </p>
-      )}
+      {failure}
       <label className="stats-ads-choice">
         <input
           type="checkbox"
@@ -380,7 +379,39 @@ export function StatsProvider({
             className="stats-card stats-banner"
             aria-labelledby="stats-banner-title"
           >
-            {card}
+            <p id="stats-banner-title">
+              {es
+                ? "Usamos cookies necesarias y, si aceptas, estadísticas para mejorar la web."
+                : "We use necessary cookies and, if you accept, statistics to improve our website."}{" "}
+              <Link href={pathFor(locale, "cookies")}>
+                {es ? "Más información" : "Learn more"}
+              </Link>
+            </p>
+            {failure}
+            <div className="stats-actions">
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => void choose("no")}
+              >
+                {es ? "Solo necesarias" : "Necessary only"}
+              </button>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => void choose("yes")}
+              >
+                {es ? "Aceptar" : "Accept"}
+              </button>
+              <button
+                type="button"
+                className="stats-configure"
+                disabled={busy}
+                onClick={() => setManual(true)}
+              >
+                {es ? "Configurar" : "Settings"}
+              </button>
+            </div>
           </aside>
         )}
       <dialog

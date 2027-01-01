@@ -277,6 +277,10 @@
             },
             {
               "type": "paragraph",
+              "text": "Si marcas la casilla de recordatorio al comprar, guardamos tu correo, el idioma y los planes del carrito para enviarte un único aviso si no terminas la compra. Es opcional e independiente de las ofertas. Desmarcar la casilla antes del envío borra esos datos; en los demás casos se eliminan a los 30 días. Cada aviso incluye un enlace para no recibir más."
+            },
+            {
+              "type": "paragraph",
               "text": "No describimos los datos de pedidos como una autorización general para fines publicitarios de terceros. Una nueva finalidad incompatible o una nueva categoría de tratamiento requiere la información y, cuando corresponda, la base o el permiso adicional exigidos por la ley."
             },
             {
@@ -678,7 +682,7 @@
             },
             {
               "type": "paragraph",
-              "text": "Las estadísticas propias son opcionales y permanecen desactivadas hasta que aceptes. Puedes elegir «Solo necesarias» o «Aceptar estadísticas» con la misma facilidad y cambiarlo en «Preferencias de privacidad» del pie de página. Rechazar no impide comprar ni usar el soporte. El permiso para ofertas por correo es independiente."
+              "text": "Las estadísticas propias son opcionales y permanecen desactivadas hasta que aceptes. Puedes elegir «Solo necesarias» o «Aceptar» con la misma facilidad y cambiarlo en «Preferencias de privacidad» del pie de página. Rechazar no impide comprar ni usar el soporte. El permiso para ofertas por correo es independiente."
             },
             {
               "type": "paragraph",
@@ -1036,6 +1040,10 @@
             {
               "type": "paragraph",
               "text": "After you use your eSIM we may send the purchaser a single reminder to share their opinion on Trustpilot. To know when to send it we check whether the eSIM has used any data. We do not give your email to Trustpilot; if you choose to post a review, its terms apply. You can refuse these reminders from the email itself."
+            },
+            {
+              "type": "paragraph",
+              "text": "If you tick the reminder box during checkout, we save your email, language and cart plans to send you a single notice if you do not finish the purchase. This is optional and separate from offers. Unticking the box before it is sent deletes that data; otherwise it is removed after 30 days. Every notice includes a link to stop receiving them."
             },
             {
               "type": "paragraph",
@@ -1432,7 +1440,7 @@
             },
             {
               "type": "paragraph",
-              "text": "Our first-party statistics are optional and remain off until you accept. “Necessary only” and “Accept statistics” are equally accessible; change your choice through “Privacy preferences” in the footer. Refusal does not prevent purchases or support. Email marketing permission is separate."
+              "text": "Our first-party statistics are optional and remain off until you accept. “Necessary only” and “Accept” are equally accessible; change your choice through “Privacy preferences” in the footer. Refusal does not prevent purchases or support. Email marketing permission is separate."
             },
             {
               "type": "paragraph",

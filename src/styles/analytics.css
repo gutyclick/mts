@@ -26,6 +26,21 @@
   left: 24px;
   bottom: 24px;
   width: calc(100vw - 48px);
+  max-width: 440px;
+  padding: 16px;
+  border-radius: 18px;
+}
+.stats-banner p {
+  margin: 0;
+}
+.stats-banner .stats-actions {
+  margin-top: 12px;
+}
+.stats-actions .stats-configure {
+  background: none;
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .stats-heading {
   display: flex;
@@ -212,9 +227,9 @@
     left: 12px;
     bottom: calc(82px + env(safe-area-inset-bottom));
     width: calc(100vw - 24px);
-    max-height: calc(100dvh - 110px);
-    overflow: auto;
-    padding: 18px;
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.45;
   }
   .stats-actions {
     gap: 8px;

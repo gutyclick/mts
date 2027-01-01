@@ -69,6 +69,7 @@ function harness({
         ]
       : [],
   };
+  table.catalog_effective_plans = table.catalog_plans;
   const db = {
     from(name) {
       calls.push(name);

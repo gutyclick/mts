@@ -159,6 +159,17 @@ async function checkoutHarness({
     "@/lib/payments/coupons": {},
     "@/lib/payments/payment-feedback": { paymentFeedback },
     "@/lib/analytics/client": { recordCheckoutStats() {} },
+    "@/lib/analytics/meta-capi-client": {
+      syncMetaServerConsent: async () => {},
+    },
+    "@/components/analytics/meta-conversion": {
+      MetaCheckoutEvent: "MetaCheckoutEvent",
+    },
+    "./cart-reminder": {
+      CartReminder: "CartReminder",
+      CartRestore: "CartRestore",
+    },
+    "@/components/portal/yappy-payment": { YappyPayment: "YappyPayment" },
     "./checkout-coupon": { CheckoutCoupon: "CheckoutCoupon" },
     "@/app/checkout-coupons.css": {},
   };

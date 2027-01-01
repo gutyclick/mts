@@ -26,7 +26,7 @@ Third-party names and durations can vary. The inventory is updated with integrat
 
 Account sessions, a requested cart, payment security and recovering a chat you open serve specific functional purposes. Their legal classification depends on actual use and applicable rules.
 
-Our first-party statistics are optional and remain off until you accept. “Necessary only” and “Accept statistics” are equally accessible; change your choice through “Privacy preferences” in the footer. Refusal does not prevent purchases or support. Email marketing permission is separate.
+Our first-party statistics are optional and remain off until you accept. “Necessary only” and “Accept” are equally accessible; change your choice through “Privacy preferences” in the footer. Refusal does not prevent purchases or support. Email marketing permission is separate.
 
 The necessary `mts_stats_consent` cookie remembers a signed yes/no preference (version v1) for 180 days without an individual identifier. Only acceptance creates `mts_stats_session`, an HttpOnly random cookie with an absolute 30-minute lifetime. The server stores its HMAC to count sessions viewing destinations, adding to cart, starting payment and completing a live purchase. No third-party analytics or pixels are used. Events do not include full URLs, email, QR codes or installation credentials.
 

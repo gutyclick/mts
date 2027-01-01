@@ -37,6 +37,16 @@ const count = z.number().nonnegative(),
         beforeAttempt: count,
       }),
     }),
+    recovery: z
+      .object({
+        enabled: z.boolean(),
+        saved: count,
+        sent: count,
+        opened: count,
+        recovered: count,
+        recoveredCents: count,
+      })
+      .nullable(),
     countries: z
       .array(
         z.object({
@@ -372,6 +382,70 @@ export function AnalyticsDashboard({ locale }: { locale: Locale }) {
             </p>
           </section>
           <section className="analytics-card" style={{ marginTop: 20 }}>
+            <h2>{es ? "Carritos recuperados" : "Recovered carts"}</h2>
+            {!data.recovery ? (
+              <p role="alert">
+                {es
+                  ? "Los datos de recordatorios no están disponibles."
+                  : "Reminder data is unavailable."}
+              </p>
+            ) : (
+              <>
+                {!data.recovery.enabled && (
+                  <p>
+                    {es
+                      ? "Los recordatorios están desactivados."
+                      : "Reminders are off."}
+                  </p>
+                )}
+                <div className="analytics-table-wrap">
+                  <table className="analytics-table">
+                    <tbody>
+                      {(
+                        [
+                          [
+                            es
+                              ? "Carritos con permiso"
+                              : "Carts with permission",
+                            data.recovery.saved,
+                          ],
+                          [
+                            es ? "Recordatorios enviados" : "Reminders sent",
+                            data.recovery.sent,
+                          ],
+                          [
+                            es
+                              ? "Volvieron al carrito"
+                              : "Returned to the cart",
+                            data.recovery.opened,
+                          ],
+                          [
+                            es ? "Compraron en 7 días" : "Bought within 7 days",
+                            data.recovery.recovered,
+                          ],
+                          [
+                            es
+                              ? "Ingresos de esas compras"
+                              : "Revenue from those purchases",
+                            money(data.recovery.recoveredCents),
+                          ],
+                        ] as const
+                      ).map(([label, value]) => (
+                        <tr key={label}>
+                          <th scope="row">{label}</th>
+                          <td>{value}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p>
+                  {es
+                    ? "Compras hechas después del recordatorio. Algunas habrían ocurrido igualmente."
+                    : "Purchases made after the reminder. Some would have happened anyway."}
+                </p>
+              </>
+            )}
             <h2>
               {es ? "Países de tus compradores" : "Where your buyers are"}
             </h2>

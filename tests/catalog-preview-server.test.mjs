@@ -6,6 +6,9 @@ import ts from "typescript";
 import { catalogPreviewEnabled } from "../src/lib/catalog-preview.ts";
 import { applyRegionalPolicy } from "../src/lib/regional-catalog-policy.ts";
 import { applyPreviewPrices } from "../src/lib/catalog-preview-prices.ts";
+import * as approvedCatalog from "../src/lib/approved-catalog.ts";
+import * as artwork from "../src/lib/catalog-artwork.ts";
+import * as families from "../src/lib/regional-families.ts";
 import { connectivityMode } from "../src/lib/catalog-curation.ts";
 const policy = JSON.parse(
   readFileSync("src/data/regional-catalog-policy.json", "utf8"),
@@ -34,7 +37,10 @@ function load(env, planRows = [], approvedPlans = []) {
     "server-only": {},
     react: { cache: (fn) => fn },
     "next/server": { connection: async () => {} },
-    "./catalog": { destinations },
+    "./catalog": { catalogDestinations: destinations },
+    "./regional-families": families,
+    "./approved-catalog": approvedCatalog,
+    "./catalog-artwork": artwork,
     "./plans": { getPlans: () => planRows },
     "./supabase/catalog-api": { catalogConfig: () => null },
     "./catalog-curation": {
@@ -75,13 +81,13 @@ function load(env, planRows = [], approvedPlans = []) {
   });
   return exports;
 }
-test("local discovery consolidates regions while legacy URLs retain original coverage", async () => {
+test("local discovery consolidates regions while withdrawn regions stay unpublished", async () => {
   const server = load({ CATALOG_REDESIGN_PREVIEW: "true" });
   assert.deepEqual(
     Array.from(await server.getDestinations(), (d) => d.slug),
     ["europe-33-areas", "asia-14-areas"],
   );
-  assert.equal((await server.getDestination("europe")).code, "EU-42");
+  assert.equal(await server.getDestination("europe"), undefined);
   assert.equal((await server.getDestination("europe-33-areas")).code, "EU-33");
   assert.equal(
     (await server.getPopularDestinations())[0].slug,
@@ -89,18 +95,18 @@ test("local discovery consolidates regions while legacy URLs retain original cov
   );
 });
 
-test("production includes all standard durations without enabling unapproved variants", async () => {
-  const make = (id, days) => ({
+test("production publishes approved plans at approved prices and no other variant", async () => {
+  const make = (id, dataGb, days) => ({
     id,
     name: id,
-    dataGb: 3,
+    dataGb,
     days,
-    allowance: "3GB",
+    allowance: `${dataGb}GB`,
     kind: "fixed",
     coverageCode: "BR",
-    retailPriceCents: 1000,
+    retailPriceCents: 1,
     details: {
-      dataGb: 3,
+      dataGb,
       days,
       coverage: ["BR"],
       networks: [
@@ -112,9 +118,9 @@ test("production includes all standard durations without enabling unapproved var
     },
   });
   const rows = [
-    make("test-standard-15", 15),
-    make("test-standard-30", 30),
-    make("test_iij", 30),
+    make("BR_1_7", 1, 7),
+    make("BR_3_30", 3, 30),
+    make("test_iij", 3, 30),
   ];
   const server = load({ VERCEL_ENV: "production" }, rows, []);
   const selected = await server.getPlanOptions({
@@ -122,8 +128,11 @@ test("production includes all standard durations without enabling unapproved var
     type: "country",
   });
   assert.deepEqual(
-    Array.from(selected, (p) => p.days),
-    [15, 30],
+    Array.from(selected, (p) => [p.id, p.regularPriceCents]),
+    [
+      ["BR_1_7", 400],
+      ["BR_3_30", 1000],
+    ],
   );
   assert.equal(
     selected.some((p) => p.id === "test_iij"),

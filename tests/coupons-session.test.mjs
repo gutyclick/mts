@@ -29,6 +29,8 @@ function harness(user = null) {
     "@/lib/payments/coupons": { couponFailure },
     "@/lib/payments/hold-server": {},
     "@/lib/analytics/server": {},
+    "@/lib/analytics/country-server": { queueOrderCountry() {} },
+    "@/lib/analytics/meta-capi-server": { attachMetaCheckout: async () => {} },
     "@/lib/payments/hold-policy": {},
     "@/lib/simcoins/checkout-server": {},
     "@/lib/payments/checkout-server": {

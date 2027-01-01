@@ -82,6 +82,7 @@ type CartContextValue = {
   error: boolean;
   add: (line: CartLine) => void;
   ensure: (line: CartLine) => void;
+  restore: (lines: CartLine[]) => void;
   update: (line: CartLine, quantity: number) => void;
   open: () => void;
   close: () => void;
@@ -215,6 +216,17 @@ export function CartProvider({
       } catch {
         /* Without persistent storage, leave the cart intact to avoid repeated deductions. */
       }
+    },
+    // Reopens a saved cart without counting it as new activity.
+    restore(saved) {
+      const current = snapshot();
+      write(
+        saved
+          .filter(
+            (line) => !current.some((item) => cartKey(item) === cartKey(line)),
+          )
+          .reduce(addCartLine, current),
+      );
     },
     ensure(line) {
       const current = snapshot();

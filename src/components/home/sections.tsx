@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import {
   ArrowRight,
   Globe2,
@@ -10,7 +11,7 @@ import {
 } from "lucide-react";
 import { dictionaries, pathFor, type Locale } from "@/lib/i18n";
 import { DestinationGrid } from "../destination-grid";
-import { getPopularDestinations } from "@/lib/catalog-server";
+import { getLowestPrices, getPopularDestinations } from "@/lib/catalog-server";
 import { ArrowLink, IconBadge, SectionHeading } from "../ui";
 
 export function TrustStrip({ locale }: { locale: Locale }) {
@@ -34,6 +35,16 @@ export function TrustStrip({ locale }: { locale: Locale }) {
     </div>
   );
 }
+async function PricedDestinations({ locale }: { locale: Locale }) {
+  const items = await getPopularDestinations();
+  return (
+    <DestinationGrid
+      locale={locale}
+      items={items}
+      prices={await getLowestPrices(items)}
+    />
+  );
+}
 export async function PopularDestinations({ locale }: { locale: Locale }) {
   const t = dictionaries[locale];
   return (
@@ -43,7 +54,17 @@ export async function PopularDestinations({ locale }: { locale: Locale }) {
           {t.allDestinations}
         </ArrowLink>
       </SectionHeading>
-      <DestinationGrid locale={locale} items={await getPopularDestinations()} />
+      {/* Prices never delay or break the cards: until they load, each shows its plan count. */}
+      <Suspense
+        fallback={
+          <DestinationGrid
+            locale={locale}
+            items={await getPopularDestinations()}
+          />
+        }
+      >
+        <PricedDestinations locale={locale} />
+      </Suspense>
     </section>
   );
 }

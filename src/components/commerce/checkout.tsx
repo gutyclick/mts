@@ -49,6 +49,7 @@ import {
   type CheckoutCouponQuote,
 } from "./checkout-coupon";
 import "@/app/checkout-coupons.css";
+import { CartReminder, CartRestore } from "./cart-reminder";
 import { YappyPayment } from "@/components/portal/yappy-payment";
 
 export function Checkout({
@@ -656,6 +657,7 @@ export function Checkout({
           {es ? "Tu conexión, a un paso." : "Your connection, one step away."}
         </h1>
       </header>
+      <CartRestore locale={locale} />
       {!count ? (
         <section className="commerce-card">
           <CartItems locale={locale} />
@@ -738,6 +740,12 @@ export function Checkout({
                     : "I’d like to receive MyTripSim news and offers by email. (Optional)"}
                 </span>
               </label>
+              <CartReminder
+                locale={locale}
+                email={buyerEmail}
+                lines={cart.lines}
+                disabled={busy}
+              />
               <section
                 className="checkout-beneficiary"
                 aria-label={es ? "Beneficiario de la eSIM" : "eSIM recipient"}

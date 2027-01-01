@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { legalVersion } from "../src/lib/legal-version.ts";
 import {
   mobileCheckoutRequest,
   verifyMobilePayment,
@@ -18,7 +19,7 @@ test("native payment requests reject client price injection and missing acceptan
     expectedTotal: 500,
     compatible: true,
     terms: true,
-    legalVersion: "2026-10-27-v5",
+    legalVersion,
   };
   assert.equal(mobileCheckoutRequest.safeParse(request).success, true);
   for (const value of [

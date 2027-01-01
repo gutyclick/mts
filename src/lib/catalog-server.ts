@@ -125,6 +125,25 @@ export async function getPopularDestinations() {
   });
 }
 
+/** Lowest price a visitor can buy right now, from the same plans as each destination page. */
+export async function getLowestPrices(items: Destination[]) {
+  const entries = await Promise.all(
+    items.map(async (destination) => {
+      try {
+        const prices = (await getPlanOptions(destination)).map(
+          (plan) => plan.retailPriceCents!,
+        );
+        return prices.length
+          ? [[destination.slug, Math.min(...prices)] as const]
+          : [];
+      } catch {
+        return [];
+      }
+    }),
+  );
+  return Object.fromEntries(entries.flat());
+}
+
 /** Full exact SKU matrix for local review; no approval/publication state is written. */
 export const getPreviewPlanOptions = cache(async (destination: Destination) => {
   const [plans, config] = await Promise.all([

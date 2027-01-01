@@ -4,6 +4,7 @@ import { esimAccess } from "../integrations/esimaccess-server";
 import { checkoutDatabase } from "../payments/checkout-server";
 import { processReview, trustpilotUrl } from "./model";
 
+const profile = "https://www.trustpilot.com/evaluate/mytripsim.com";
 const jobs = z.array(
   z.object({
     orderId: z.uuid(),
@@ -15,10 +16,10 @@ const jobs = z.array(
   }),
 );
 export async function runReviewWorker() {
-  const reviewUrl = trustpilotUrl(process.env.TRUSTPILOT_REVIEW_URL),
+  const reviewUrl = trustpilotUrl(process.env.TRUSTPILOT_REVIEW_URL || profile),
     apiKey = process.env.RESEND_API_KEY,
     secret = process.env.CHECKOUT_REQUEST_SECRET;
-  if (process.env.REVIEW_EMAILS_ENABLED !== "true") return { disabled: true };
+  if (process.env.REVIEW_EMAILS_ENABLED === "false") return { disabled: true };
   if (!reviewUrl || !apiKey?.startsWith("re_") || !secret)
     throw Error("Reviews not configured");
   const db = checkoutDatabase();

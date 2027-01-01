@@ -4,14 +4,18 @@ import type { Destination } from "@/lib/catalog";
 import { dictionaries, pathFor, type Locale } from "@/lib/i18n";
 import { catalogCopy } from "@/lib/catalog-copy";
 import { DestinationArtwork } from "./illustrations";
+import { Price } from "./price";
 import { DestinationFlag } from "./destination-flag";
 
 export function DestinationGrid({
   locale,
   items,
+  prices,
 }: {
   locale: Locale;
   items: Destination[];
+  /** Lowest current price per destination, in USD cents. */
+  prices?: Record<string, number>;
 }) {
   const t = dictionaries[locale];
   const c = catalogCopy[locale];
@@ -35,8 +39,17 @@ export function DestinationGrid({
             <div>
               <h3>{destination.name[locale]}</h3>
               <p className="destination-plan-count">
-                {destination.planCount}{" "}
-                {destination.planCount === 1 ? c.plan : c.plans}
+                {prices?.[destination.slug] ? (
+                  <>
+                    {locale === "es" ? "Desde" : "From"}{" "}
+                    <Price cents={prices[destination.slug]} locale={locale} />
+                  </>
+                ) : (
+                  <>
+                    {destination.planCount}{" "}
+                    {destination.planCount === 1 ? c.plan : c.plans}
+                  </>
+                )}
               </p>
             </div>
             <span className="destination-arrow">

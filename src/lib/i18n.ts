@@ -1,3 +1,5 @@
+import { internalSlug, localizedSlug } from "./destination-slugs.ts";
+import { guidePath, guideFromSegment, guideSegments } from "./guide-routes.ts";
 import { faqTopicSegments, type FAQTopic } from "./faq-topics.ts";
 import { authSegments, authPath, type AuthMode } from "./auth-routes.ts";
 export const locales = ["en", "es"] as const;
@@ -18,13 +20,15 @@ export const routeSegments = {
 export type PageKey = keyof typeof routeSegments;
 export function pathFor(locale: Locale, page?: PageKey, slug?: string) {
   return slug
-    ? `/${locale}/esim/${slug}`
+    ? `/${locale}/esim/${localizedSlug(locale, slug)}`
     : page
       ? `/${locale}/${routeSegments[page][locale]}`
       : `/${locale}`;
 }
 export function equivalentPath(path: string, locale: Locale) {
   const [, , section, slug, planId] = path.split("/");
+  if (Object.values(guideSegments).some((value) => value === section))
+    return guidePath(locale, guideFromSegment(slug));
   if (section === "simcoins") return `/${locale}/simcoins`;
   if (section === "account" && slug === "simcoins") return `/${locale}/account/simcoins`;
   if (section === "admin")
@@ -37,7 +41,7 @@ export function equivalentPath(path: string, locale: Locale) {
   );
   if (accountMode) return authPath(locale, accountMode);
   if (section === "plan" && slug && planId)
-    return `/${locale}/plan/${slug}/${planId}`;
+    return `/${locale}/plan/${internalSlug(slug)}/${planId}`;
   const experience = (Object.keys(experienceSegments) as ExperienceKey[]).find(
     (key) =>
       Object.values(experienceSegments[key]).some((value) => value === section),

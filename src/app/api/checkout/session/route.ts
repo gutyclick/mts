@@ -4,6 +4,7 @@ import { catalogPreviewEnabled } from "@/lib/catalog-preview";
 import { authClient } from "@/lib/supabase/auth-server";
 import { holdOrder, reconcileHold } from "@/lib/payments/hold-server";
 import { queueCheckoutMeasurement } from "@/lib/analytics/server";
+import { queueOrderCountry } from "@/lib/analytics/country-server";
 import { attachMetaCheckout } from "@/lib/analytics/meta-capi-server";
 import { verifyHoldSession } from "@/lib/payments/hold-policy";
 import { couponFailure } from "@/lib/payments/coupons";
@@ -154,6 +155,7 @@ export async function POST(request: NextRequest) {
     stage = "parse_order";
     let order = orderSchema.parse(data);
     if (order.livemode !== live) return fail("attempt_conflict", 409);
+    queueOrderCountry(request, order.id);
     // Record only a version explicitly accepted by this browser. Never backfill old orders.
     const { error: acceptanceError } = await db
       .from("checkout_legal_acceptances")

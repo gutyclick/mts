@@ -33,7 +33,7 @@ test("named variants keep their own selling price through selection, tooltip, ca
   await page.goto("/en/esim/united-states?plan=US_1_7_usip");
   await expect(
     page.locator('.plan-option[data-plan-id="US_1_7_usip"]'),
-  ).toContainText("USIP");
+  ).toContainText("US IP");
   await expect(page.locator(".selected-plan-price")).toHaveText(
     new Intl.NumberFormat("en-US", {
       style: "currency",
@@ -41,7 +41,7 @@ test("named variants keep their own selling price through selection, tooltip, ca
       currencyDisplay: "code",
     }).format(prices.US_1_7_usip / 100),
   );
-  await page.getByRole("button", { name: "About USIP", exact: true }).click();
+  await page.getByRole("button", { name: "About US IP", exact: true }).click();
   // A delayed auto-scroll event must not close a tooltip whose anchor did not move.
   await page.evaluate(() => window.dispatchEvent(new Event("scroll")));
   await expect(page.getByRole("tooltip")).toContainText("United States IP");
@@ -49,7 +49,7 @@ test("named variants keep their own selling price through selection, tooltip, ca
   await expect(page.getByRole("tooltip")).toHaveCount(0);
   await page.getByRole("button", { name: "Add to cart", exact: true }).click();
   const dialog = page.getByRole("dialog", { name: /Your cart/ });
-  await expect(dialog.locator(".cart-variant-name")).toHaveText("USIP");
+  await expect(dialog.locator(".cart-variant-name")).toHaveText("US IP");
   await dialog.getByRole("button", { name: "Increase quantity" }).click();
   const total = new Intl.NumberFormat("en-US", {
     style: "currency",

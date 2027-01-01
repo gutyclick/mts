@@ -68,7 +68,7 @@ test("recommendations select bounded fixed plans and generate only exact local c
     "es",
   );
   assert.equal(refs.length, 1);
-  assert.equal(refs[0].href, "/es/esim/japan?plan=JP_10_30");
+  assert.equal(refs[0].href, "/es/esim/japon?plan=JP_10_30");
   assert.equal(refs[0].priceCents, 1100);
 });
 

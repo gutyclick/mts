@@ -332,7 +332,7 @@ export function PlanConfigurator({
               </p>
             )}
           </fieldset>
-          {!!variants.length && (
+          {(base ? variants.length > 0 : variants.length > 1) && (
             <fieldset className="pc-section pc-variants">
               <legend>
                 <span className="pc-step">3</span>

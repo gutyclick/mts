@@ -1,3 +1,4 @@
+import { localizedSlug } from "../destination-slugs.ts";
 import { planVariant } from "../plan-variants.ts";
 const normalized = (s: string) =>
   s
@@ -117,7 +118,7 @@ export function planReferences(
             kind: "plan" as const,
             id: `plan:${p.id}`,
             title: `${destination.name[locale]} · ${p.dataGb} GB · ${p.days} ${locale === "es" ? "días" : "days"} · ${planVariant(p, locale).label}`,
-            href: `/${locale}/esim/${destination.slug}?plan=${encodeURIComponent(p.id)}`,
+            href: `/${locale}/esim/${localizedSlug(locale, destination.slug)}?plan=${encodeURIComponent(p.id)}`,
             priceCents: p.priceCents,
           },
         ]

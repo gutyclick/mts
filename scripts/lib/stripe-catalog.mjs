@@ -22,7 +22,9 @@ export function buildStripeCatalog(destinations, plansByDestination) {
       )
         throw new Error("Invalid or duplicate retail plan");
       seen.add(plan.id);
-      const variant = planVariant(plan, "es").label;
+      const identity = planVariant(plan, "es");
+      // Renaming the public label must not rename or duplicate existing products.
+      const variant = identity.code ?? identity.label;
       // Explicit projection: supplier costs and arbitrary source fields never leave this boundary.
       rows.push({
         planId: plan.id,

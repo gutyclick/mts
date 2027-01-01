@@ -7,11 +7,15 @@ import {
 } from "@/lib/catalog-server";
 import { destinations } from "@/lib/catalog";
 import { isLocale, locales, pathFor } from "@/lib/i18n";
+import { internalSlug, localizedSlug } from "@/lib/destination-slugs";
 import { metadata } from "@/lib/seo";
 import { DestinationPlanPage } from "@/components/experience/destination-plan-page";
 export function generateStaticParams() {
   return locales.flatMap((locale) =>
-    destinations.map(({ slug }) => ({ locale, slug })),
+    destinations.map(({ slug }) => ({
+      locale,
+      slug: localizedSlug(locale, slug),
+    })),
   );
 }
 export async function generateMetadata({
@@ -19,7 +23,8 @@ export async function generateMetadata({
 }: {
   params: Promise<{ locale: string; slug: string }>;
 }) {
-  const { locale, slug } = await params;
+  const { locale, slug: requestedSlug } = await params;
+  const slug = internalSlug(requestedSlug);
   const requested = await getDestination(slug);
   if (!isLocale(locale) || !requested) return {};
   const destination =
@@ -47,7 +52,8 @@ export default async function DestinationPage({
   params: Promise<{ locale: string; slug: string }>;
   searchParams: Promise<{ days?: string; plan?: string }>;
 }) {
-  const { locale, slug } = await params;
+  const { locale, slug: requestedSlug } = await params;
+  const slug = internalSlug(requestedSlug);
   const destination = await getDestination(slug);
   if (!isLocale(locale) || !destination) notFound();
   const { days, plan } = await searchParams;

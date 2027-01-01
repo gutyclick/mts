@@ -180,7 +180,7 @@ test("language switching preserves informational routes and destinations", () =>
     }
   assert.equal(
     equivalentPath("/en/esim/united-states", "es"),
-    "/es/esim/united-states",
+    "/es/esim/estados-unidos",
   );
   assert.equal(pathFor("en"), "/en");
   for (const locale of locales)

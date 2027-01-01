@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { getDestinations } from "@/lib/catalog-server";
 import { locales, pathFor, faqTopicPath, type PageKey } from "@/lib/i18n";
 import { faqTopicSegments, type FAQTopic } from "@/lib/faq-topics";
+import { guideKeys, guidePath } from "@/lib/guide-routes";
 import { experiencePath } from "@/lib/experience-routes";
 import { getSimcoinsPublicProgram } from "@/lib/simcoins/server";
 import { siteUrl } from "@/lib/seo";
@@ -36,6 +37,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         },
       },
     })),
+    ...[undefined, ...guideKeys].flatMap((guide) =>
+      locales.map((locale) => ({
+        url: `${siteUrl}${guidePath(locale, guide)}`,
+        alternates: {
+          languages: {
+            en: `${siteUrl}${guidePath("en", guide)}`,
+            es: `${siteUrl}${guidePath("es", guide)}`,
+            "x-default": `${siteUrl}${guidePath("en", guide)}`,
+          },
+        },
+      })),
+    ),
     ...entries.flatMap(({ page, slug }) =>
       locales.map((locale) => ({
         url: `${siteUrl}${pathFor(locale, page, slug)}`,

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { queueOrderCountry } from "@/lib/analytics/country-server";
 import { mobileJson, mobileSession } from "@/lib/mobile/server";
 import { mobileCart, mobilePaymentConfig } from "@/lib/mobile/commerce";
 import { mobileCheckoutRequest } from "@/lib/mobile/payment-core";
@@ -85,6 +86,7 @@ export async function POST(request: Request) {
       order.stripe_session_id
     )
       throw new Error("Order mismatch");
+    queueOrderCountry(request, order.id);
     if (order.status === "paid")
       return mobileJson({ orderId: order.id, paid: true });
     if (order.status !== "pending")

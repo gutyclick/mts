@@ -34,7 +34,7 @@ export function metaPreference(
 }
 export function metaPublicPage(path: string) {
   return (
-    /^\/(es|en)(?:\/(?:esim\/[a-z0-9-]+|plan\/[a-z0-9-]+\/[a-zA-Z0-9_.-]+|destinos|destinations|como-funciona|how-it-works|compatibilidad|compatibility|preguntas-frecuentes(?:\/[a-z0-9-]+)?|faq(?:\/[a-z0-9-]+)?|simcoins))?\/?$/.test(
+    /^\/(es|en)(?:\/(?:esim\/[a-z0-9-]+|plan\/[a-z0-9-]+\/[a-zA-Z0-9_.-]+|destinos|destinations|como-funciona|how-it-works|compatibilidad|compatibility|preguntas-frecuentes(?:\/[a-z0-9-]+)?|faq(?:\/[a-z0-9-]+)?|(?:guias|guides)(?:\/[a-z0-9-]+)?|simcoins))?\/?$/.test(
       path,
     ) && !/^\/(es|en)\/esim\/access\/?$/.test(path)
   );

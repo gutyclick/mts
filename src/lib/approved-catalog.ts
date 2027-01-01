@@ -38,12 +38,11 @@ export function applyApprovedCatalog(plans: Plan[], now = new Date()): Plan[] {
         moreOptions: entry.moreOptions,
         recommended: entry.recommended,
         promotionEligible: entry.promotionEligible,
+        // `notes` and `variant` are internal working fields and must never reach visitors.
         technical: {
-          variant: entry.variant,
           ipExit: entry.ipExit,
           networks: entry.networks,
           activation: entry.activation,
-          notes: entry.notes,
         },
       },
     ];

@@ -37,21 +37,21 @@ test("only exact final selling prices are imported; costs and margins never ente
   );
   assert.equal(cartTotal({ items: [{ quantity: 1 }], unavailable: [] }), null);
 });
-test("variants retain supplier labels and explain breakout IP without inventing numbered options", () => {
+test("variants use plain names instead of supplier codes and explain breakout IP without inventing numbered options", () => {
   assert.equal(
     planVariant({ id: "US_1_7_usip", name: "US" }, "es").label,
-    "USIP",
+    "IP de EE. UU.",
   );
   assert.match(
     planVariant({ id: "US_1_7_usip", name: "US" }, "es").description,
     /IP de Estados Unidos/,
   );
   for (const [suffix, label] of [
-    ["nonhkip", "nonhkip"],
+    ["nonhkip", "International IP"],
     ["Premium", "Premium"],
     ["IIJ", "IIJ"],
-    ["myip", "MYIP"],
-    ["usip_FIFA", "USIP · FIFA"],
+    ["myip", "Malaysia IP"],
+    ["usip_FIFA", "US IP · FIFA"],
   ])
     assert.equal(
       planVariant({ id: `fixture_1_7_${suffix}`, name: "test" }, "en").label,

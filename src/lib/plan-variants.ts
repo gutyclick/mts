@@ -1,4 +1,5 @@
 import type { Locale } from "./i18n";
+/** `label` is for travelers. `code` keeps the supplier name used in existing Stripe products. */
 export function planVariant(
   plan: { id: string; name: string },
   locale: Locale,
@@ -6,14 +7,18 @@ export function planVariant(
   const es = locale === "es";
   if (/_usip(?:_|$)/i.test(plan.id))
     return {
-      label: /fifa/i.test(plan.id) ? "USIP · FIFA" : "USIP",
+      code: /fifa/i.test(plan.id) ? "USIP · FIFA" : "USIP",
+      label:
+        (es ? "IP de EE. UU." : "US IP") +
+        (/fifa/i.test(plan.id) ? " · FIFA" : ""),
       description: es
         ? "La conexión sale a internet con una dirección IP de Estados Unidos. Indica la región de la IP, no la ubicación del dispositivo."
         : "Your connection reaches the internet using a United States IP address. This identifies the IP region, not the device’s location.",
     };
   if (/_nonhkip$/i.test(plan.id))
     return {
-      label: "nonhkip",
+      code: "nonhkip",
+      label: es ? "IP internacional" : "International IP",
       description: es
         ? "La conexión sale a internet por un país distinto de Hong Kong. Esa salida puede influir en la región que detectan las aplicaciones y los sitios web."
         : "Internet traffic exits through a country other than Hong Kong. This can affect the region detected by apps and websites.",
@@ -34,7 +39,8 @@ export function planVariant(
     };
   if (/_myip$/i.test(plan.id))
     return {
-      label: "MYIP",
+      code: "MYIP",
+      label: es ? "IP de Malasia" : "Malaysia IP",
       description: es
         ? "La conexión sale a internet con una dirección IP de Malasia. Revisa cuándo empieza su vigencia antes de instalar o comprar."
         : "Internet traffic exits using a Malaysian IP address. Check when validity starts before installing or purchasing.",

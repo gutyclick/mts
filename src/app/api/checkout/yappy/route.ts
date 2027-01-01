@@ -5,6 +5,7 @@ import {
 } from "@/lib/payments/yappy-retail";
 import { paymentHeaders } from "@/lib/payments/checkout-server";
 import { catalogPreviewEnabled } from "@/lib/catalog-preview";
+import { queueOrderCountry } from "@/lib/analytics/country-server";
 import { attachMetaCheckout } from "@/lib/analytics/meta-capi-server";
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -16,7 +17,10 @@ export async function POST(request: NextRequest) {
     );
   try {
     const result = await beginRetailYappy(request);
-    if ("orderId" in result) await attachMetaCheckout(request, result.orderId);
+    if ("orderId" in result) {
+      queueOrderCountry(request, result.orderId);
+      await attachMetaCheckout(request, result.orderId);
+    }
     return NextResponse.json(result, {
       headers: paymentHeaders,
     });

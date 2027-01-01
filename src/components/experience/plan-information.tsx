@@ -2,6 +2,7 @@ import { RadioTower, RefreshCw, Settings2 } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 import type { Destination } from "@/lib/catalog";
 import type { Plan } from "@/lib/plan-utils";
+import { publicPlanName } from "@/lib/destination-schema";
 import { PlanNetworkDetails } from "./plan-network-details";
 
 /** Secondary, variant-specific details. General eSIM guidance lives below the purchase panel. */
@@ -65,7 +66,9 @@ export function PlanInformation({
             : "Technical details for this plan still need confirmation."}
         </p>
       )}
-      <p className="selected-plan-source-name">Plan: {plan.name}</p>
+      <p className="selected-plan-source-name">
+        {publicPlanName(locale, destination, plan)}
+      </p>
     </div>
   );
 }

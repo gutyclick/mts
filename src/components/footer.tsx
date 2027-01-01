@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { dictionaries, pathFor, type Locale, type PageKey } from "@/lib/i18n";
+import { guidePath } from "@/lib/guide-routes";
 import { Brand } from "./ui";
 import { LanguageSwitcher } from "./site-navigation";
 import { StatsPreferences } from "./analytics/consent";
@@ -37,6 +38,9 @@ export function Footer({ locale }: { locale: Locale }) {
           ))}
         </div>
         <div className="footer-experience-links">
+          <Link href={guidePath(locale)}>
+            {locale === "es" ? "Guías de viaje" : "Travel guides"}
+          </Link>
           <Link href={`/${locale}/simcoins`}>SimCoins</Link>
           <StatsPreferences locale={locale}/>
           <Link href={experiencePath(locale, "wallet")}>

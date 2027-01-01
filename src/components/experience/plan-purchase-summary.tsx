@@ -15,6 +15,7 @@ import { CompatibilityChecker } from "@/components/compatibility-checker";
 import { PlanInformation } from "./plan-information";
 import { PlanNetworkDetails } from "./plan-network-details";
 import { PlanVariant } from "../plan-variant";
+import { planVariant } from "@/lib/plan-variants";
 import { OfferPrice } from "@/components/offer-price";
 
 export function PlanPurchaseSummary({
@@ -183,7 +184,7 @@ export function PlanPurchaseSummary({
           <dl>
             <dt>{es ? "Variante / salida IP" : "Variant / IP exit"}</dt>
             <dd>
-              {plan.technical.variant} / {plan.technical.ipExit || "—"}
+              {planVariant(plan, locale).label} / {plan.technical.ipExit || "—"}
             </dd>
             <dt>{es ? "Activación" : "Activation"}</dt>
             <dd>
@@ -193,8 +194,6 @@ export function PlanPurchaseSummary({
                   : "Activates when connected at destination"
                 : plan.technical.activation}
             </dd>
-            <dt>{es ? "Notas" : "Notes"}</dt>
-            <dd>{plan.technical.notes}</dd>
           </dl>
         )}
       </details>

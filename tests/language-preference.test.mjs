@@ -5,6 +5,7 @@ import vm from "node:vm";
 import ts from "typescript";
 import { NextRequest, NextResponse } from "next/server.js";
 import * as language from "../src/lib/language-preference.ts";
+import * as slugs from "../src/lib/destination-slugs.ts";
 import * as routing from "../src/lib/portal/routing.ts";
 import {
   preferredLanguage,
@@ -16,6 +17,7 @@ test("real proxy negotiates neutral URLs without losing campaigns, overriding ex
   const exports = {};
   const dependencies = {
     "next/server": { NextRequest, NextResponse },
+    "./lib/destination-slugs": slugs,
     "./lib/language-preference": language,
     "./lib/portal/routing": routing,
     "./lib/supabase/auth-proxy": {
@@ -55,6 +57,16 @@ test("real proxy negotiates neutral URLs without losing campaigns, overriding ex
     }),
   );
   assert.equal(explicit.headers.get("location"), null);
+  const renamed = await exports.proxy(
+    new NextRequest(
+      "https://www.mytripsim.com/es/esim/japan?plan=JP_1_7&gclid=ad",
+    ),
+  );
+  assert.equal(renamed.status, 308);
+  assert.equal(
+    renamed.headers.get("location"),
+    "https://www.mytripsim.com/es/esim/japon?plan=JP_1_7&gclid=ad",
+  );
   const portal = await exports.proxy(
     new NextRequest("https://portal.mytripsim.com/", {
       headers: { host: "portal.mytripsim.com", "accept-language": "en-US" },

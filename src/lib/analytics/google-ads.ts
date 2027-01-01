@@ -19,7 +19,7 @@ export function adsPreference(
 }
 export function googleAdsPage(path: string) {
   return (
-    /^\/(es|en)(?:\/(?:esim\/[a-z0-9-]+|destinos|destinations|como-funciona|how-it-works|compatibilidad|compatibility|preguntas-frecuentes(?:\/[a-z0-9-]+)?|faq(?:\/[a-z0-9-]+)?|simcoins))?\/?$/.test(
+    /^\/(es|en)(?:\/(?:esim\/[a-z0-9-]+|destinos|destinations|como-funciona|how-it-works|compatibilidad|compatibility|preguntas-frecuentes(?:\/[a-z0-9-]+)?|faq(?:\/[a-z0-9-]+)?|(?:guias|guides)(?:\/[a-z0-9-]+)?|simcoins))?\/?$/.test(
       path,
     ) && !/\/esim\/access\/?$/.test(path)
   );

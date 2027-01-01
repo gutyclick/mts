@@ -11,7 +11,12 @@ import { PlanConfigurator } from "@/components/plan-configurator";
 import { DestinationArtwork } from "@/components/illustrations";
 import { DestinationFlag } from "@/components/destination-flag";
 import { JsonLd } from "@/components/seo/json-ld";
-import { breadcrumbSchema, absoluteUrl } from "@/lib/seo";
+import { breadcrumbSchema } from "@/lib/seo";
+import { destinationContent } from "@/lib/destination-content";
+import {
+  destinationListSchema,
+  destinationProductSchema,
+} from "@/lib/destination-schema";
 import { DestinationGuide } from "./destination-guide";
 import { EuropeComparison } from "./europe-comparison";
 
@@ -34,6 +39,12 @@ export async function DestinationPlanPage({
   const destination = coverageOptions?.[0].destination ?? requestedDestination;
   const plans =
     coverageOptions?.[0].plans ?? (await getPlanOptions(destination));
+  const product = destinationProductSchema(
+    locale,
+    destination,
+    plans,
+    destinationContent(locale, destination, plans).description,
+  );
   return (
     <div className="container destination-page destination-product-page">
       <JsonLd
@@ -49,29 +60,8 @@ export async function DestinationPlanPage({
           },
         ])}
       />
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "CollectionPage",
-          name: destination.name[locale] + " eSIM",
-          url: absoluteUrl(pathFor(locale, undefined, destination.slug)),
-          inLanguage: locale,
-          mainEntity: {
-            "@type": "ItemList",
-            numberOfItems: plans.length,
-            itemListElement: plans.map((plan, index) => ({
-              "@type": "ListItem",
-              position: index + 1,
-              name: plan.name,
-              url: absoluteUrl(
-                pathFor(locale, undefined, destination.slug) +
-                  "?plan=" +
-                  encodeURIComponent(plan.id),
-              ),
-            })),
-          },
-        }}
-      />
+      <JsonLd data={destinationListSchema(locale, destination, plans)} />
+      {product && <JsonLd data={product} />}
       <nav
         className="destination-breadcrumb"
         aria-label={es ? "Ruta de navegación" : "Breadcrumb"}

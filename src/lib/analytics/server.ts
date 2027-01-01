@@ -8,6 +8,7 @@ import {
   validAnalyticsToken,
 } from "./model";
 import { decodeStatsPreference, encodeStatsPreference } from "./consent-cookie";
+import { requestCountry } from "./country";
 import { attemptStatsWithdrawal } from "./withdrawal";
 export async function withdrawStats(request: NextRequest) {
   return attemptStatsWithdrawal(currentStatsHash(request), (cohort) =>
@@ -113,7 +114,16 @@ export async function ensureStatsSession(
       .abortSignal(AbortSignal.timeout(3000));
     if (result.error) throw Error("Measurement unavailable");
     if (result.data === true) {
-      if (raw !== existing)
+      if (raw !== existing) {
+        const country = requestCountry(request.headers);
+        // Country is optional: a failure leaves the session recorded as unknown.
+        if (country)
+          await checkoutDatabase()
+            .from("analytics_cohorts")
+            .update({ country })
+            .eq("hash", cohort)
+            .abortSignal(AbortSignal.timeout(1500))
+            .then(undefined, () => undefined);
         response.cookies.set(statsSessionCookie, raw, {
           httpOnly: true,
           secure: process.env.NODE_ENV === "production",
@@ -121,6 +131,7 @@ export async function ensureStatsSession(
           path: "/",
           maxAge: 1800,
         });
+      }
       return cohort;
     }
   }

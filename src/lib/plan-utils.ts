@@ -14,11 +14,9 @@ export interface Plan {
   recommended?: boolean;
   promotionEligible?: boolean;
   technical?: {
-    variant: string;
     ipExit: string;
     networks: string;
     activation: string;
-    notes: string;
   };
   details?: PlanDetails;
 }

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { sessionResponse } from "./lib/supabase/auth-proxy";
 import { isPortalHost, portalRewrite } from "./lib/portal/routing";
+import { destinationRedirect } from "./lib/destination-slugs";
 import { languageCookie, languageEntryPath } from "./lib/language-preference";
 export async function proxy(request: NextRequest) {
   const entry = languageEntryPath(
@@ -88,6 +89,13 @@ export async function proxy(request: NextRequest) {
     result.headers.set("X-Robots-Tag", "noindex, nofollow");
     refreshed?.cookies.getAll().forEach((cookie) => result.cookies.set(cookie));
     return result;
+  }
+  // Keeps every query parameter (plan, campaign and ad identifiers) intact.
+  const destination = destinationRedirect(request.nextUrl.pathname);
+  if (destination) {
+    const target = request.nextUrl.clone();
+    target.pathname = destination;
+    return NextResponse.redirect(target, 308);
   }
   headers.set(
     "x-mytripsim-locale",

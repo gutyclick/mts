@@ -37,6 +37,16 @@ const count = z.number().nonnegative(),
         beforeAttempt: count,
       }),
     }),
+    countries: z
+      .array(
+        z.object({
+          country: z.string().nullable(),
+          orders: count,
+          grossCents: count,
+          sessions: count,
+        }),
+      )
+      .nullable(),
     destinations: z.array(
       z.object({
         slug: z.string(),
@@ -359,6 +369,60 @@ export function AnalyticsDashboard({ locale }: { locale: Locale }) {
               {es
                 ? "El abandono medido espera 30 minutos desde la primera entrada al checkout, aunque la navegación empezara antes. Las etapas y los pagos solo se observan mientras sigue vigente la sesión original; no se atribuyen compras posteriores. Las cuatro últimas etapas agrupan sin solaparse todas las sesiones maduras sin compra; describen observaciones, no prueban causas. Los grupos de cupón pueden solaparse si alguien corrige un cupón. No se guardan correos, códigos de cupón, datos de pago ni mensajes de error. La medición comienza al activar esta versión y puede ser incompleta por bloqueadores o fallos técnicos."
                 : "Measured abandonment waits 30 minutes after first checkout entry, even if browsing started earlier. Stages and payments are observed only while the original session remains valid; later purchases are not attributed. The four last-stage groups partition all matured unpaid sessions without overlap; observations do not prove causes. Coupon groups can overlap when someone corrects a coupon. No emails, coupon codes, payment details or error messages are stored. Measurement starts when this version is enabled and may be incomplete due to blockers or technical failures."}
+            </p>
+          </section>
+          <section className="analytics-card" style={{ marginTop: 20 }}>
+            <h2>
+              {es ? "Países de tus compradores" : "Where your buyers are"}
+            </h2>
+            {!data.countries ? (
+              <p role="alert">
+                {es
+                  ? "El desglose por país no está disponible."
+                  : "The country breakdown is unavailable."}
+              </p>
+            ) : !data.countries.length ? (
+              <p>
+                {es
+                  ? "Aún no hay actividad registrada en este periodo."
+                  : "No recorded activity for this period yet."}
+              </p>
+            ) : (
+              <div className="analytics-table-wrap">
+                <table className="analytics-table">
+                  <thead>
+                    <tr>
+                      <th>{es ? "País" : "Country"}</th>
+                      <th>{es ? "Pedidos pagados" : "Paid orders"}</th>
+                      <th>{es ? "Ventas brutas" : "Gross sales"}</th>
+                      <th>{es ? "Sesiones" : "Sessions"}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {data.countries.map((row) => (
+                      <tr key={row.country ?? "unknown"}>
+                        <td>
+                          {row.country
+                            ? (new Intl.DisplayNames(locale, {
+                                type: "region",
+                              }).of(row.country) ?? row.country)
+                            : es
+                              ? "Sin identificar"
+                              : "Unknown"}
+                        </td>
+                        <td>{row.orders}</td>
+                        <td>{money(row.grossCents)}</td>
+                        <td>{row.sessions}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+            <p className="analytics-note">
+              {es
+                ? "País desde el que se conectó el comprador al iniciar el pago, no su nacionalidad ni su destino; una VPN o el roaming pueden cambiarlo. Los pedidos anteriores a esta función aparecen sin identificar. Las sesiones solo incluyen visitas con permiso para estadísticas."
+                : "Country the buyer connected from when starting payment, not their nationality or destination; a VPN or roaming may change it. Orders placed before this feature appear as unknown. Sessions only include visits with statistics consent."}
             </p>
           </section>
           <section className="analytics-card" style={{ marginTop: 20 }}>

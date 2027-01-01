@@ -317,12 +317,6 @@
     padding-block: 19px;
     gap: 18px 14px;
   }
-  .trust-item h2 {
-    font-size: 11px;
-  }
-  .trust-item p {
-    font-size: 10px;
-  }
   .preview-note {
     font-size: 10px;
   }
@@ -628,9 +622,6 @@
   }
   .trust-item {
     gap: 7px;
-  }
-  .trust-item h2 {
-    font-size: 10px;
   }
   .connection-card {
     gap: 6px;

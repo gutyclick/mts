@@ -1,6 +1,10 @@
 import { notFound } from "next/navigation";
 import { Hero } from "@/components/home/hero";
-import { PopularDestinations, TrustStrip } from "@/components/home/sections";
+import {
+  PopularDestinations,
+  Steps,
+  TrustStrip,
+} from "@/components/home/sections";
 import { LearningLinks } from "@/components/learning-links";
 import { isLocale } from "@/lib/i18n";
 import { metadata, siteIdentity } from "@/lib/seo";
@@ -39,6 +43,7 @@ export default async function Home({
       <Hero locale={locale} />
       <TrustStrip locale={locale} />
       <PopularDestinations locale={locale} />
+      <Steps locale={locale} />
       <LearningLinks locale={locale} />
     </>
   );

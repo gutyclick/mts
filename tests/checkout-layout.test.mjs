@@ -58,3 +58,13 @@ test("no phone size hides the price on destination cards", () => {
       /\.destination-card-body p > span \{\s*display: none/,
     );
 });
+test("the home headline never invents a price and keeps its parts in selling order", () => {
+  const hero = readFileSync("src/components/home/hero.tsx", "utf8");
+  const page = readFileSync("src/app/[locale]/page.tsx", "utf8");
+  assert.match(hero, /getLowestPrices\(items\)/);
+  assert.doesNotMatch(hero, /USD \d/);
+  const order = ["<Hero", "<TrustStrip", "<PopularDestinations", "<Steps"].map(
+    (name) => page.indexOf(name),
+  );
+  assert.ok(order.every((at, i) => at > 0 && (!i || at > order[i - 1])));
+});

@@ -3,7 +3,7 @@ import {
   ArrowRight,
   Check,
   CircleHelp,
-  MapPin,
+  Mail,
   QrCode,
   ShieldCheck,
   SlidersHorizontal,
@@ -17,7 +17,7 @@ import { SimMascot } from "./sim-mascot";
 export function HowItWorksPage({ locale }: { locale: Locale }) {
   const t = dictionaries[locale];
   const es = locale === "es";
-  const icons = [MapPin, SlidersHorizontal, QrCode];
+  const icons = [SlidersHorizontal, Mail, QrCode];
   return (
     <div className="container how-page">
       <header className="how-heading">

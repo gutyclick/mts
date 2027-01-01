@@ -30,7 +30,8 @@ export function equivalentPath(path: string, locale: Locale) {
   if (Object.values(guideSegments).some((value) => value === section))
     return guidePath(locale, guideFromSegment(slug));
   if (section === "simcoins") return `/${locale}/simcoins`;
-  if (section === "account" && slug === "simcoins") return `/${locale}/account/simcoins`;
+  if (section === "account" && slug === "simcoins")
+    return `/${locale}/account/simcoins`;
   if (section === "admin")
     return `/${locale}/admin${["tickets", "analytics", "operations", "refunds", "security", "simcoins", "catalog"].includes(slug) ? `/${slug}` : ""}`;
   if (section === "support") return `/${locale}/support`;
@@ -110,18 +111,21 @@ export const dictionaries = {
     visualLabel: "A little data. A world of possibilities.",
     trust: [
       {
-        title: "Digital eSIM",
-        body: "Travel without replacing your SIM.",
+        title: "Secure payment",
+        body: "Your payment is processed by Stripe.",
       },
       {
-        title: "Device compatibility",
-        body: "Check your phone before traveling.",
+        title: "Keep your SIM",
+        body: "Your usual card stays in your phone.",
       },
       {
-        title: "Countries & regions",
-        body: "Find a plan for your destination.",
+        title: "Help when you need it",
+        body: "Reach us by chat or email.",
       },
-      { title: "Clear plan details", body: "The details, before you decide." },
+      {
+        title: "Refunds",
+        body: "See when and how to request one.",
+      },
     ],
     previewNotice:
       "Find your destination and choose the data plan for your trip.",
@@ -138,16 +142,16 @@ export const dictionaries = {
       "Your travel plans are complicated enough. Staying connected shouldn't be.",
     steps: [
       {
-        title: "Choose your destination",
-        body: "Pick your destination and a plan that fits your trip.",
+        title: "Choose your plan",
+        body: "Find your destination, choose your data and days, and check that your phone is compatible.",
       },
       {
-        title: "Compare your plans",
-        body: "Compare data, validity and plan variants before choosing.",
+        title: "Get your eSIM by email",
+        body: "Once payment is confirmed, we’ll send your QR code and instructions.",
       },
       {
-        title: "Scan and connect",
-        body: "Install with your guide. Activate when your plan's terms say to.",
+        title: "Install it and connect",
+        body: "Scan the QR on Wi-Fi and follow the guide. Your plan says when its days start counting.",
       },
     ],
     whyEyebrow: "MADE FOR THE WAY YOU TRAVEL",
@@ -343,15 +347,21 @@ export const dictionaries = {
     visualLabel: "Un poco de datos. Un mundo de posibilidades.",
     trust: [
       {
-        title: "eSIM digital",
-        body: "Viaja sin reemplazar tu SIM.",
+        title: "Pago seguro",
+        body: "Tu pago se procesa con Stripe.",
       },
       {
-        title: "Equipo compatible",
-        body: "Revisa tu teléfono antes de viajar.",
+        title: "Conserva tu SIM",
+        body: "Tu tarjeta de siempre se queda en el teléfono.",
       },
-      { title: "Países y regiones", body: "Encuentra planes para tu destino." },
-      { title: "Planes claros", body: "Los detalles, antes de elegir." },
+      {
+        title: "Ayuda cuando la necesites",
+        body: "Escríbenos por chat o por correo.",
+      },
+      {
+        title: "Reembolsos",
+        body: "Consulta cuándo y cómo pedirlo.",
+      },
     ],
     previewNotice:
       "Encuentra tu destino y elige el plan de datos para tu viaje.",
@@ -369,16 +379,16 @@ export const dictionaries = {
       "Planear un viaje ya tiene suficientes detalles. Conectarte debería ser fácil.",
     steps: [
       {
-        title: "Elige tu destino",
-        body: "Elige tu destino y un plan que se ajuste a tu viaje.",
+        title: "Elige tu plan",
+        body: "Busca tu destino, elige los GB y los días, y comprueba que tu teléfono sea compatible.",
       },
       {
-        title: "Compara tus planes",
-        body: "Compara datos, duración y variantes para elegir tu plan.",
+        title: "Recibe tu eSIM por correo",
+        body: "Cuando se confirme el pago, te enviaremos el código QR y las instrucciones.",
       },
       {
-        title: "Escanea y conéctate",
-        body: "Instala con tu guía y activa según las condiciones del plan.",
+        title: "Instálala y conéctate",
+        body: "Escanea el QR con wifi y sigue la guía. Tu plan indica cuándo empiezan a contar los días.",
       },
     ],
     whyEyebrow: "PARA TU FORMA DE VIAJAR",

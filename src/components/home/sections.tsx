@@ -1,9 +1,13 @@
 import { Suspense } from "react";
+import Link from "next/link";
 import {
   ArrowRight,
   Globe2,
-  MapPin,
+  LockKeyhole,
+  Mail,
+  MessageCircle,
   QrCode,
+  ReceiptText,
   SlidersHorizontal,
   Smartphone,
   Sparkles,
@@ -15,7 +19,7 @@ import { getLowestPrices, getPopularDestinations } from "@/lib/catalog-server";
 import { ArrowLink, IconBadge, SectionHeading } from "../ui";
 
 export function TrustStrip({ locale }: { locale: Locale }) {
-  const icons = [QrCode, Smartphone, Globe2, Tags];
+  const icons = [LockKeyhole, Smartphone, MessageCircle, ReceiptText];
   return (
     <div className="container">
       <div className="trust-strip">
@@ -26,7 +30,13 @@ export function TrustStrip({ locale }: { locale: Locale }) {
               <IconBadge icon={Icon} tone={index === 0 ? "orange" : "blue"} />
               <div>
                 <h2>{item.title}</h2>
-                <p>{item.body}</p>
+                <p>
+                  {index === 3 ? (
+                    <Link href={pathFor(locale, "refunds")}>{item.body}</Link>
+                  ) : (
+                    item.body
+                  )}
+                </p>
               </div>
             </div>
           );
@@ -76,16 +86,14 @@ export function Steps({
   standalone?: boolean;
 }) {
   const t = dictionaries[locale];
-  const icons = [MapPin, SlidersHorizontal, QrCode];
+  const icons = [SlidersHorizontal, Mail, QrCode];
   return (
     <section
       className={`steps-section ${standalone ? "standalone-steps" : ""}`}
     >
       <div className="container">
         <div className="center-heading">
-          <p className="eyebrow">{t.stepsEyebrow}</p>
           <h2>{t.stepsTitle}</h2>
-          <p>{t.stepsDescription}</p>
         </div>
         <div className="steps-grid">
           {t.steps.map((step, index) => {

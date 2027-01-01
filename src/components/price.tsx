@@ -6,10 +6,13 @@ export function Price({
   cents,
   locale,
   quantity = 1,
+  short = false,
 }: {
   cents: number;
   locale: Locale;
   quantity?: number;
+  /** Drops empty decimals, for headlines and small links: USD 4. */
+  short?: boolean;
 }) {
   const pricing = useCurrency();
   return (
@@ -20,7 +23,7 @@ export function Price({
               quantity,
             pricing.currency,
             locale,
-          )
+          ).replace(short ? /[.,]00$/ : /$^/, "")
         : "—"}
     </span>
   );

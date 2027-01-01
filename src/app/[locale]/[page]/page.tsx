@@ -23,7 +23,7 @@ import {
 } from "@/lib/i18n";
 import { publicPageCopy } from "@/lib/seo-copy";
 import { metadata, localizedMetadata } from "@/lib/seo";
-import { getDestinations } from "@/lib/catalog-server";
+import { getAllLowestPrices, getDestinations } from "@/lib/catalog-server";
 import { authMode, authSegments, authPath } from "@/lib/auth-routes";
 import { AuthPage } from "@/components/account/auth-page";
 import {
@@ -200,6 +200,7 @@ export default async function ContentPage({
           <DestinationDirectory
             locale={locale}
             items={await getDestinations()}
+            prices={getAllLowestPrices()}
           />
           <DestinationIndex locale={locale} items={await getDestinations()} />
         </section>

@@ -10,6 +10,7 @@ import {
 import { getPlans as getLocalPlans } from "./plans";
 import { catalogConfig, createCatalogAPI } from "./supabase/catalog-api";
 import type { Destination } from "./catalog";
+import type { Plan } from "./plan-utils";
 import { curateCatalog, isCommerciallyAllowed } from "./catalog-curation";
 import connectivityEvidence from "../data/catalog-connectivity-evidence.json";
 import regionalPolicy from "../data/regional-catalog-policy.json";
@@ -144,30 +145,73 @@ export async function getLowestPrices(items: Destination[]) {
   return Object.fromEntries(entries.flat());
 }
 
+let priceList: { at: number; prices: Promise<Record<string, number>> } | null =
+  null;
+/** "From" price of every destination. One catalog read, reused for five minutes. */
+export async function getAllLowestPrices() {
+  const items = await getDestinations();
+  const client = await api();
+  if (!client) return getLowestPrices(items);
+  if (!priceList || Date.now() - priceList.at > 300_000) {
+    const entry = {
+      at: Date.now(),
+      prices: Promise.all([client.allPlans(), getMerchandising()]).then(
+        ([rows, config]) => {
+          const prices: Record<string, number> = {};
+          for (const destination of items) {
+            const cents = applyApprovedCatalog(
+              rows
+                .filter((r) => r.slug === destination.slug)
+                .map((r) => r.plan),
+            )
+              .filter((p) => isSellable(p, destination, config))
+              .map((p) => p.retailPriceCents!);
+            if (cents.length) prices[destination.slug] = Math.min(...cents);
+          }
+          return prices;
+        },
+      ),
+    };
+    priceList = entry;
+    // A failed read is not kept: the next visit tries again.
+    entry.prices.catch(() => {
+      if (priceList === entry) priceList = null;
+    });
+  }
+  return priceList.prices.catch(() => ({}) as Record<string, number>);
+}
+
+function isSellable(
+  p: Plan,
+  destination: Destination,
+  config: Awaited<ReturnType<typeof getMerchandising>>,
+) {
+  return (
+    isCommerciallyAllowed(p.id, config?.overrides ?? []) &&
+    (!config || config.availableIds.includes(p.id)) &&
+    p.kind === "fixed" &&
+    p.coverageCode === destination.code &&
+    p.details?.dataGb === p.dataGb &&
+    p.details.days === p.days &&
+    Number.isSafeInteger(p.retailPriceCents) &&
+    p.retailPriceCents! > 0 &&
+    (destination.type === "region" ||
+      p.details.coverage.includes(destination.code)) &&
+    p.details.networks.some(
+      (n) =>
+        n.operators.length > 0 &&
+        (destination.type === "region" || n.countryCode === destination.code),
+    )
+  );
+}
+
 /** Full exact SKU matrix for local review; no approval/publication state is written. */
 export const getPreviewPlanOptions = cache(async (destination: Destination) => {
   const [plans, config] = await Promise.all([
     getPublishedPlans(destination),
     getMerchandising(),
   ]);
-  return plans.filter(
-    (p) =>
-      isCommerciallyAllowed(p.id, config?.overrides ?? []) &&
-      (!config || config.availableIds.includes(p.id)) &&
-      p.kind === "fixed" &&
-      p.coverageCode === destination.code &&
-      p.details?.dataGb === p.dataGb &&
-      p.details.days === p.days &&
-      Number.isSafeInteger(p.retailPriceCents) &&
-      p.retailPriceCents! > 0 &&
-      (destination.type === "region" ||
-        p.details.coverage.includes(destination.code)) &&
-      p.details.networks.some(
-        (n) =>
-          n.operators.length > 0 &&
-          (destination.type === "region" || n.countryCode === destination.code),
-      ),
-  );
+  return plans.filter((p) => isSellable(p, destination, config));
 });
 
 /** All real standard GB/day combinations; variants retain existing commercial approvals. */

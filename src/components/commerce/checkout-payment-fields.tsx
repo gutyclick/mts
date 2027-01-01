@@ -41,6 +41,10 @@ type Props = {
   currency: Currency;
   email: string;
   canPay: boolean;
+  /** The total or an earlier payment is still being settled. */
+  locked: boolean;
+  /** Checks the form before a wallet opens and points to what is missing. */
+  onExpressClick: () => boolean;
   onReady: (ready: boolean) => void;
   onSubmit: () => boolean;
 };
@@ -80,6 +84,7 @@ const Fields = forwardRef<PaymentFieldsHandle, Props>(
     const stripe = useStripe(),
       elements = useElements();
     const [wallets, setWallets] = useState(false);
+    const [incomplete, setIncomplete] = useState(false);
     const express = useRef<StripeExpressCheckoutElementConfirmEvent | null>(
       null,
     );
@@ -118,7 +123,7 @@ const Fields = forwardRef<PaymentFieldsHandle, Props>(
           className="checkout-express"
           data-visible={wallets}
           aria-hidden={!wallets}
-          inert={!props.canPay}
+          inert={props.locked}
         >
           <h3>{props.locale === "es" ? "Pago exprés" : "Express payment"}</h3>
           <ExpressCheckoutElement
@@ -127,6 +132,12 @@ const Fields = forwardRef<PaymentFieldsHandle, Props>(
               setWallets(hasExpressWallet(event.availablePaymentMethods))
             }
             onLoadError={() => setWallets(false)}
+            onClick={(event) => {
+              const ready = props.onExpressClick();
+              setIncomplete(!ready);
+              if (ready) event.resolve();
+              else event.reject();
+            }}
             onCancel={() => {
               express.current = null;
             }}
@@ -143,11 +154,18 @@ const Fields = forwardRef<PaymentFieldsHandle, Props>(
             }}
           />
         </div>
-        {wallets && !props.canPay && (
-          <p className="commerce-muted">
+        {wallets && incomplete && !props.canPay && (
+          <p className="checkout-error" role="alert">
             {props.locale === "es"
-              ? "Acepta las condiciones para habilitar el pago exprés."
-              : "Accept the terms to enable express payment."}
+              ? "Escribe tu correo y marca las dos casillas de arriba. Después vuelve a tocar el botón."
+              : "Enter your email and tick the two boxes above, then tap the button again."}
+          </p>
+        )}
+        {wallets && (
+          <p className="checkout-payment-divider">
+            <span>
+              {props.locale === "es" ? "o paga con tarjeta" : "or pay by card"}
+            </span>
           </p>
         )}
         <PaymentElement

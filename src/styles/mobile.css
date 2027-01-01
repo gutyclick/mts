@@ -357,7 +357,7 @@
   }
   .destination-card-body p > span {
     display: inline;
-    font-size: 8px;
+    font-size: inherit;
   }
   .destination-arrow {
     width: 24px;
@@ -621,9 +621,6 @@
   }
   .destination-card-body strong {
     font-size: 13px;
-  }
-  .destination-card-body p > span {
-    display: none;
   }
   .destination-arrow {
     width: 21px;

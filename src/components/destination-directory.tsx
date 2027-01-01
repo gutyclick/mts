@@ -1,16 +1,29 @@
 "use client";
-import { useState } from "react";
+import { Suspense, use, useState } from "react";
 import { Search, X } from "lucide-react";
 import { searchDestinations, type Destination } from "@/lib/catalog";
 import { catalogCopy } from "@/lib/catalog-copy";
 import { dictionaries, type Locale } from "@/lib/i18n";
 import { DestinationGrid } from "./destination-grid";
-export function DestinationDirectory({
-  locale,
-  items,
+type Prices = Promise<Record<string, number>>;
+function PricedGrid({
+  prices,
+  ...grid
 }: {
   locale: Locale;
   items: Destination[];
+  prices: Prices;
+}) {
+  return <DestinationGrid {...grid} prices={use(prices)} />;
+}
+export function DestinationDirectory({
+  locale,
+  items,
+  prices,
+}: {
+  locale: Locale;
+  items: Destination[];
+  prices: Prices;
 }) {
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState("all");
@@ -84,7 +97,17 @@ export function DestinationDirectory({
         {t.nav.destinations.toLowerCase()}
       </p>
       {results.length ? (
-        <DestinationGrid locale={locale} items={results.slice(0, limit)} />
+        <Suspense
+          fallback={
+            <DestinationGrid locale={locale} items={results.slice(0, limit)} />
+          }
+        >
+          <PricedGrid
+            locale={locale}
+            items={results.slice(0, limit)}
+            prices={prices}
+          />
+        </Suspense>
       ) : (
         <div className="empty-state">
           <Search size={28} />

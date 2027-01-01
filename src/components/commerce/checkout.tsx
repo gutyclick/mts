@@ -286,6 +286,15 @@ export function Checkout({
   const rewardsQuote =
     !couponQuote && rewards?.key === rewardsKey ? rewards.quote : null;
   const effectiveRewardsBusy = !couponQuote && rewardsBusy;
+  /** The total or an earlier payment is still being settled, whatever the buyer has filled in. */
+  const paymentLocked =
+    busy ||
+    !!verificationOrder ||
+    effectiveRewardsBusy ||
+    couponBusy ||
+    cart.loading ||
+    cart.error ||
+    !!pricing.busy;
   const paymentTotal =
     couponQuote?.paymentTotal ??
     rewardsQuote?.paymentTotal ??
@@ -726,74 +735,106 @@ export function Checkout({
                     : "Signed in · Go to My TripSim"}
                 </Link>
               )}
-              <label className="commerce-checkbox checkout-marketing">
-                <input
-                  type="checkbox"
-                  name="marketingOptIn"
-                  checked={marketingOptIn}
-                  onChange={(event) => setMarketingOptIn(event.target.checked)}
-                  disabled={busy}
-                />
-                <span>
+              <details className="checkout-extras">
+                <summary>
                   {es
-                    ? "Quiero recibir novedades y ofertas de MyTripSim por correo. (Opcional)"
-                    : "I’d like to receive MyTripSim news and offers by email. (Optional)"}
-                </span>
-              </label>
-              <CartReminder
-                locale={locale}
-                email={buyerEmail}
-                lines={cart.lines}
-                disabled={busy}
-              />
-              <section
-                className="checkout-beneficiary"
-                aria-label={es ? "Beneficiario de la eSIM" : "eSIM recipient"}
-              >
-                <label className="commerce-checkbox">
+                    ? "Enviar a otra persona, recordatorio y ofertas"
+                    : "Send to someone else, reminder and offers"}{" "}
+                  <span>{es ? "(opcional)" : "(optional)"}</span>
+                </summary>
+                <section
+                  className="checkout-beneficiary"
+                  aria-label={es ? "Beneficiario de la eSIM" : "eSIM recipient"}
+                >
+                  <label className="commerce-checkbox">
+                    <input
+                      type="checkbox"
+                      name="differentRecipient"
+                      checked={differentRecipient}
+                      onChange={(event) =>
+                        setDifferentRecipient(event.target.checked)
+                      }
+                      disabled={busy}
+                    />
+                    <span>
+                      {es
+                        ? "Enviar la eSIM a otra persona"
+                        : "Send the eSIM to someone else"}
+                    </span>
+                  </label>
+                  {differentRecipient && (
+                    <label htmlFor="checkout-recipient-email">
+                      {es ? "Correo del beneficiario" : "Recipient email"}
+                      <span className="account-input">
+                        <Mail size={18} aria-hidden="true" />
+                        <input
+                          id="checkout-recipient-email"
+                          name="recipientEmail"
+                          type="email"
+                          inputMode="email"
+                          autoComplete="section-beneficiary email"
+                          onInvalid={(event) => {
+                            // A closed section would hide the browser's message.
+                            const section =
+                              event.currentTarget.closest("details");
+                            if (section) section.open = true;
+                          }}
+                          maxLength={254}
+                          value={recipientEmail}
+                          onChange={(event) =>
+                            setRecipientEmail(event.target.value)
+                          }
+                          disabled={busy}
+                          required
+                          placeholder={
+                            es
+                              ? "beneficiario@correo.com"
+                              : "recipient@example.com"
+                          }
+                        />
+                      </span>
+                    </label>
+                  )}
+                </section>
+                <label className="commerce-checkbox checkout-marketing">
                   <input
                     type="checkbox"
-                    name="differentRecipient"
-                    checked={differentRecipient}
+                    name="marketingOptIn"
+                    checked={marketingOptIn}
                     onChange={(event) =>
-                      setDifferentRecipient(event.target.checked)
+                      setMarketingOptIn(event.target.checked)
                     }
                     disabled={busy}
                   />
                   <span>
                     {es
-                      ? "Enviar la eSIM a otra persona"
-                      : "Send the eSIM to someone else"}
+                      ? "Quiero recibir novedades y ofertas de MyTripSim por correo. (Opcional)"
+                      : "I’d like to receive MyTripSim news and offers by email. (Optional)"}
                   </span>
                 </label>
-                {differentRecipient && (
-                  <label htmlFor="checkout-recipient-email">
-                    {es ? "Correo del beneficiario" : "Recipient email"}
-                    <span className="account-input">
-                      <Mail size={18} aria-hidden="true" />
-                      <input
-                        id="checkout-recipient-email"
-                        name="recipientEmail"
-                        type="email"
-                        inputMode="email"
-                        autoComplete="section-beneficiary email"
-                        maxLength={254}
-                        value={recipientEmail}
-                        onChange={(event) =>
-                          setRecipientEmail(event.target.value)
-                        }
-                        disabled={busy}
-                        required
-                        placeholder={
-                          es
-                            ? "beneficiario@correo.com"
-                            : "recipient@example.com"
-                        }
-                      />
-                    </span>
-                  </label>
-                )}
-              </section>
+                <CartReminder
+                  locale={locale}
+                  email={buyerEmail}
+                  lines={cart.lines}
+                  disabled={busy}
+                />
+              </details>
+              <CheckoutCoupon
+                locale={locale}
+                signedIn={!!email}
+                quote={couponQuote}
+                details={couponDetails}
+                onCheck={(code) => void applyCoupon(code, "details")}
+                busy={couponBusy}
+                disabled={busy || !!activePayment}
+                ready={couponReady}
+                error={couponError}
+                onApply={(code) => void applyCoupon(code)}
+                onRemove={() => {
+                  setCoupon(null);
+                  setCouponError("");
+                }}
+              />
               {activePayment && (
                 <PreparedPaymentHold
                   orderId={activePayment.orderId}
@@ -861,6 +902,51 @@ export function Checkout({
                   )}
                 </fieldset>
               )}
+              <div className="checkout-consent">
+                <label className="commerce-checkbox">
+                  <input
+                    type="checkbox"
+                    name="compatible"
+                    required
+                    disabled={busy}
+                    checked={compatible}
+                    onChange={(e) => setCompatible(e.target.checked)}
+                  />
+                  <span>
+                    {es
+                      ? "Mi dispositivo es compatible con eSIM y está desbloqueado."
+                      : "My device supports eSIM and is carrier-unlocked."}{" "}
+                    <Link href={pathFor(locale, "compatibility")}>
+                      {es ? "Comprobar" : "Check"}
+                    </Link>
+                  </span>
+                </label>
+                <label className="commerce-checkbox">
+                  <input
+                    type="checkbox"
+                    name="terms"
+                    required
+                    disabled={busy}
+                    checked={terms}
+                    onChange={(e) => setTerms(e.target.checked)}
+                  />
+                  <span>
+                    {es ? "Acepto los" : "I agree to the"}{" "}
+                    <Link href={pathFor(locale, "terms")}>
+                      {es ? "términos" : "terms"}
+                    </Link>{" "}
+                    {es ? "y la" : "and"}{" "}
+                    <Link href={pathFor(locale, "refunds")}>
+                      {es ? "política de reembolsos" : "refund policy"}
+                    </Link>
+                    {es ? " y he leído el " : " and have read the "}
+                    <Link href={pathFor(locale, "privacy")}>
+                      {es ? "aviso de privacidad" : "privacy notice"}
+                    </Link>
+                    .
+                  </span>
+                </label>
+              </div>
               {paymentMethod === "stripe" &&
                 enabled &&
                 publishableKey &&
@@ -874,16 +960,10 @@ export function Checkout({
                     total={paymentTotal}
                     currency={pricing.currency}
                     email={buyerEmail}
-                    canPay={
-                      terms &&
-                      compatible &&
-                      !busy &&
-                      !verificationOrder &&
-                      !effectiveRewardsBusy &&
-                      !couponBusy &&
-                      !cart.loading &&
-                      !cart.error &&
-                      !pricing.busy
+                    canPay={terms && compatible && !paymentLocked}
+                    locked={paymentLocked}
+                    onExpressClick={() =>
+                      !paymentLocked && !!form.current?.reportValidity()
                     }
                     onReady={setFieldsReady}
                     onSubmit={() => {
@@ -893,64 +973,6 @@ export function Checkout({
                     }}
                   />
                 )}
-              <CheckoutCoupon
-                locale={locale}
-                quote={couponQuote}
-                details={couponDetails}
-                onCheck={(code) => void applyCoupon(code, "details")}
-                busy={couponBusy}
-                disabled={busy || !!activePayment}
-                ready={couponReady}
-                error={couponError}
-                onApply={(code) => void applyCoupon(code)}
-                onRemove={() => {
-                  setCoupon(null);
-                  setCouponError("");
-                }}
-              />
-              <label className="commerce-checkbox">
-                <input
-                  type="checkbox"
-                  name="compatible"
-                  required
-                  disabled={busy}
-                  checked={compatible}
-                  onChange={(e) => setCompatible(e.target.checked)}
-                />
-                <span>
-                  {es
-                    ? "Mi dispositivo es compatible con eSIM y está desbloqueado."
-                    : "My device supports eSIM and is carrier-unlocked."}{" "}
-                  <Link href={pathFor(locale, "compatibility")}>
-                    {es ? "Comprobar" : "Check"}
-                  </Link>
-                </span>
-              </label>
-              <label className="commerce-checkbox">
-                <input
-                  type="checkbox"
-                  name="terms"
-                  required
-                  disabled={busy}
-                  checked={terms}
-                  onChange={(e) => setTerms(e.target.checked)}
-                />
-                <span>
-                  {es ? "Acepto los" : "I agree to the"}{" "}
-                  <Link href={pathFor(locale, "terms")}>
-                    {es ? "términos" : "terms"}
-                  </Link>{" "}
-                  {es ? "y la" : "and"}{" "}
-                  <Link href={pathFor(locale, "refunds")}>
-                    {es ? "política de reembolsos" : "refund policy"}
-                  </Link>
-                  {es ? " y he leído el " : " and have read the "}
-                  <Link href={pathFor(locale, "privacy")}>
-                    {es ? "aviso de privacidad" : "privacy notice"}
-                  </Link>
-                  .
-                </span>
-              </label>
               {paymentMethod === "yappy" && yappyEnabled && (
                 <div className="checkout-yappy">
                   <YappyPayment
@@ -1085,8 +1107,6 @@ export function Checkout({
                     paymentTotal == null ||
                     !pricing.ready ||
                     !!pricing.busy ||
-                    !compatible ||
-                    !terms ||
                     !fieldsReady
                   }
                   aria-describedby="checkout-payment-note"

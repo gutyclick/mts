@@ -709,7 +709,7 @@ input::placeholder {
   margin-left: 3px;
 }
 .destination-card-body p > span {
-  font-size: 10px;
+  font-size: inherit;
 }
 .destination-arrow {
   display: grid;
@@ -1537,7 +1537,7 @@ input::placeholder {
     margin-left: 1px;
   }
   .destination-card-body p > span {
-    font-size: 8px;
+    font-size: inherit;
   }
   .destination-arrow {
     width: 22px;
@@ -1681,9 +1681,6 @@ input::placeholder {
   }
   .destination-card h3 {
     font-size: 11px;
-  }
-  .destination-card-body p > span {
-    display: none;
   }
   .card-sample {
     margin-left: 9px;

@@ -54,6 +54,7 @@ export function couponErrorMessage(code: string, es: boolean) {
 
 export function CheckoutCoupon({
   locale,
+  signedIn = false,
   quote,
   busy,
   disabled,
@@ -63,6 +64,7 @@ export function CheckoutCoupon({
   onRemove,
 }: {
   locale: Locale;
+  signedIn?: boolean;
   quote: CheckoutCouponQuote | null;
   busy: boolean;
   disabled: boolean;
@@ -78,10 +80,6 @@ export function CheckoutCoupon({
   const submitCode = () => onApply(code.trim());
   return (
     <div className="checkout-coupon" aria-busy={busy}>
-      <div className="checkout-coupon-heading">
-        <Tag size={19} aria-hidden="true" />
-        <strong>{es ? "Código de descuento" : "Discount code"}</strong>
-      </div>
       {quote ? (
         <div role="status">
           <div className="checkout-coupon-applied">
@@ -111,7 +109,11 @@ export function CheckoutCoupon({
           </p>
         </div>
       ) : (
-        <>
+        <details>
+          <summary className="checkout-coupon-heading">
+            <Tag size={17} aria-hidden="true" />
+            {es ? "¿Tienes un código de descuento?" : "Have a discount code?"}
+          </summary>
           <div id="checkout-coupon-fields" className="checkout-coupon-fields">
             <label className="sr-only" htmlFor="checkout-coupon-code">
               {es ? "Código de descuento" : "Discount code"}
@@ -179,26 +181,30 @@ export function CheckoutCoupon({
                 : "One code per order. Cannot be combined with SimCoins."}
             </p>
           </div>
-        </>
+          {!signedIn && (
+            <>
+              <p className="commerce-muted">
+                {es
+                  ? "Los cupones requieren una cuenta con correo verificado. Crea una cuenta o inicia sesión."
+                  : "Coupons require an account with a verified email. Create an account or sign in."}
+              </p>
+              <p className="commerce-muted">
+                <a
+                  href={`/${locale}/${es ? "iniciar-sesion" : "sign-in"}?next=${encodeURIComponent(`/${locale}/${es ? "compra" : "checkout"}`)}`}
+                >
+                  {es ? "Inicia sesión" : "Sign in"}
+                </a>
+                {" · "}
+                <a
+                  href={`/${locale}/${es ? "crear-cuenta" : "sign-up"}?next=${encodeURIComponent(`/${locale}/${es ? "compra" : "checkout"}`)}`}
+                >
+                  {es ? "Crea una cuenta" : "Create an account"}
+                </a>
+              </p>
+            </>
+          )}
+        </details>
       )}
-      <p className="commerce-muted">
-        {es
-          ? "Los cupones requieren una cuenta con correo verificado. Crea una cuenta o inicia sesión."
-          : "Coupons require an account with a verified email. Create an account or sign in."}
-      </p>
-      <p className="commerce-muted">
-        <a
-          href={`/${locale}/${es ? "iniciar-sesion" : "sign-in"}?next=${encodeURIComponent(`/${locale}/${es ? "compra" : "checkout"}`)}`}
-        >
-          {es ? "Inicia sesión" : "Sign in"}
-        </a>
-        {" · "}
-        <a
-          href={`/${locale}/${es ? "crear-cuenta" : "sign-up"}?next=${encodeURIComponent(`/${locale}/${es ? "compra" : "checkout"}`)}`}
-        >
-          {es ? "Crea una cuenta" : "Create an account"}
-        </a>
-      </p>
       {error && (
         <p
           id="checkout-coupon-error"

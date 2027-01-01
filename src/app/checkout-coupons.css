@@ -177,20 +177,44 @@
 .checkout-streamlined .checkout-delivery p {
   font-size: 12px;
 }
+.checkout-streamlined :is(.checkout-extras, .checkout-coupon) {
+  border-top: 1px solid var(--checkout-line);
+  padding-top: 4px;
+}
+.checkout-streamlined :is(.checkout-extras, .checkout-coupon) summary {
+  min-height: 44px;
+  padding-block: 10px;
+  color: #155eac;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.checkout-streamlined .checkout-extras summary span {
+  color: var(--checkout-muted);
+  font-weight: 400;
+}
+.checkout-streamlined .checkout-extras[open] > :not(summary) {
+  margin-block: 0 12px;
+}
+.checkout-streamlined .checkout-consent {
+  display: grid;
+  gap: 12px;
+}
+.checkout-streamlined .checkout-payment-divider {
+  margin: 4px 0 16px;
+}
 .checkout-streamlined .checkout-coupon {
-  padding: 18px;
-  border: 1px solid #b9d5f5;
-  border-radius: 14px;
-  background: #f0f7ff;
   font-size: 13px;
   min-width: 0;
 }
 .checkout-streamlined .checkout-coupon-heading {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: #174d89;
-  font-size: 14px;
+  list-style-position: inside;
+}
+.checkout-streamlined .checkout-coupon-heading svg {
+  display: inline;
+  margin: 0 4px 0 2px;
+  vertical-align: -3px;
 }
 .checkout-streamlined .checkout-coupon-fields {
   display: grid;

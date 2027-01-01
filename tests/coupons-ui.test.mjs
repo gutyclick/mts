@@ -36,14 +36,24 @@ const props = {
   onApply() {},
   onRemove() {},
 };
-test("coupon input is visible on initial checkout in both languages without opening a disclosure", () => {
+test("coupon waits in a closed section in both languages, and account notes only reach guests", () => {
   for (const locale of ["es", "en"]) {
     const html = renderToStaticMarkup(
       createElement(exports.CheckoutCoupon, { ...props, locale }),
     );
     assert.match(html, /name="discountCode"/);
     assert.match(html, /checkout-coupon-heading/);
-    assert.doesNotMatch(html, /aria-expanded/);
+    assert.match(html, /<details><summary/);
+    assert.doesNotMatch(
+      renderToStaticMarkup(
+        createElement(exports.CheckoutCoupon, {
+          ...props,
+          locale,
+          signedIn: true,
+        }),
+      ),
+      /sign-in|iniciar-sesion/,
+    );
     assert.match(
       html,
       locale === "es" ? /Introduce tu código/ : /Enter your code/,

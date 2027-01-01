@@ -21,6 +21,7 @@ import {
   availableVariantOptions,
   resolvePlanSelection,
   selectDefaultPlan,
+  splitPlanFamilies,
   type PlanFamily,
 } from "@/lib/plan-selection";
 import { PlanPurchaseSummary } from "./experience/plan-purchase-summary";
@@ -90,10 +91,7 @@ export function PlanConfigurator({
         mode: "standard",
       })
     : undefined;
-  const main = families
-      .filter((f) => f.plans.some((p) => !p.moreOptions))
-      .sort((a, b) => a.dataGb - b.dataGb),
-    small = families.filter((f) => f.plans.every((p) => p.moreOptions));
+  const { main, more: small } = splitPlanFamilies(families);
   function radioKeys(event: KeyboardEvent<HTMLDivElement>) {
     if (
       ![
@@ -262,7 +260,9 @@ export function PlanConfigurator({
             {!!small.length && (
               <details
                 className="pc-small-options"
-                open={selected?.moreOptions || undefined}
+                open={
+                  small.some((f) => f.dataGb === selected?.dataGb) || undefined
+                }
               >
                 <summary>
                   {es ? "Ver más opciones" : "More options"}
@@ -272,7 +272,7 @@ export function PlanConfigurator({
                   className="pc-data-grid"
                   role="radiogroup"
                   onKeyDown={radioKeys}
-                  aria-label={es ? "Planes pequeños" : "Small data plans"}
+                  aria-label={es ? "Más planes" : "More plans"}
                 >
                   {small.map(card)}
                 </div>

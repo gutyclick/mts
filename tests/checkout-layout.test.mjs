@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import config from "../next.config.ts";
+import { splitPlanFamilies } from "../src/lib/plan-selection.ts";
 
 const checkout = readFileSync("src/components/commerce/checkout.tsx", "utf8");
 const fields = readFileSync(
@@ -67,4 +68,38 @@ test("the home headline never invents a price and keeps its parts in selling ord
     (name) => page.indexOf(name),
   );
   assert.ok(order.every((at, i) => at > 0 && (!i || at > order[i - 1])));
+});
+test("phones get chat inside checkout instead of a button over the form", () => {
+  const css = readFileSync("src/styles/support.css", "utf8");
+  assert.match(
+    css,
+    /body:has\(\.checkout-form\) \.support-launcher \{\s*display: none/,
+  );
+  const help = checkout.slice(checkout.indexOf('className="checkout-help"'));
+  assert.match(help, /<SupportWidget locale=\{locale\} inline \/>/);
+  assert.ok(
+    checkout.indexOf("</form>") < checkout.indexOf("<SupportWidget"),
+    "outside the form, so opening help can never submit a payment",
+  );
+});
+test("the advertised lowest price is always visible on the destination page", () => {
+  const family = (dataGb, minPriceCents, moreOptions) => ({
+    dataGb,
+    minPriceCents,
+    plans: [{ moreOptions }],
+  });
+  const { main, more } = splitPlanFamilies([
+    family(1, 400, true),
+    family(3, 800, false),
+    family(10, 1900, false),
+    family(50, 4500, true),
+  ]);
+  assert.deepEqual(
+    main.map((f) => f.dataGb),
+    [1, 3, 10],
+  );
+  assert.deepEqual(
+    more.map((f) => f.dataGb),
+    [50],
+  );
 });

@@ -784,10 +784,17 @@
 }
 @media (max-width: 767px) {
   .support-launcher {
-    right: 15px;
-    bottom: calc(82px + env(safe-area-inset-bottom));
-    padding: 13px;
-    border-radius: 18px;
+    right: 10px;
+    bottom: calc(80px + env(safe-area-inset-bottom));
+    width: 44px;
+    height: 44px;
+    justify-content: center;
+    padding: 0;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px #15355930;
+  }
+  body:has(.checkout-form) .support-launcher {
+    display: none;
   }
   .support-launcher span {
     display: none;

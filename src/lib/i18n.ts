@@ -180,16 +180,6 @@ export const dictionaries = {
     faqDescription: "A little clarity before your next big trip.",
     faqs: [
       {
-        question: "What is an eSIM?",
-        answer:
-          "An eSIM is a digital SIM profile installed on a compatible device. Travel data plans can provide mobile internet without replacing your physical SIM. Features depend on the plan.",
-      },
-      {
-        question: "How do I install my eSIM?",
-        answer:
-          "Installation usually uses a QR code or manual details in your device's mobile settings. You'll need an internet connection during setup. Follow the instructions supplied with your specific plan.",
-      },
-      {
         question: "Is my phone compatible?",
         answer:
           "Your phone must support eSIM and be unlocked by your carrier. Compatibility varies by model and purchase region. Check your device settings and the manufacturer's specifications before purchasing.",
@@ -203,6 +193,16 @@ export const dictionaries = {
         question: "When does my eSIM activate?",
         answer:
           "Activation rules vary. Some plans begin at installation; others begin when connecting to a supported network. Review the exact plan terms before installation. Check the validity start shown for your selected plan.",
+      },
+      {
+        question: "How do I install my eSIM?",
+        answer:
+          "Installation usually uses a QR code or manual details in your device's mobile settings. You'll need an internet connection during setup. Follow the instructions supplied with your specific plan.",
+      },
+      {
+        question: "What is an eSIM?",
+        answer:
+          "An eSIM is a digital SIM profile installed on a compatible device. Travel data plans can provide mobile internet without replacing your physical SIM. Features depend on the plan.",
       },
     ],
     footerDescription: "A world to explore.\nA simpler way to stay connected.",
@@ -417,16 +417,6 @@ export const dictionaries = {
     faqDescription: "Resuelve tus dudas antes de tu próxima aventura.",
     faqs: [
       {
-        question: "¿Qué es una eSIM?",
-        answer:
-          "Una eSIM es un perfil SIM digital que instalas en un dispositivo compatible. Los planes de viaje pueden darte internet móvil sin reemplazar tu tarjeta física. Las funciones dependen del plan.",
-      },
-      {
-        question: "¿Cómo instalo mi eSIM?",
-        answer:
-          "Normalmente se instala con un código QR o datos manuales en los ajustes móviles del dispositivo. Necesitarás internet durante la instalación. Sigue las instrucciones de tu plan específico.",
-      },
-      {
         question: "¿Mi teléfono es compatible?",
         answer:
           "Tu teléfono debe admitir eSIM y estar desbloqueado por el operador. La compatibilidad varía según el modelo y la región de compra. Revisa los ajustes y las especificaciones del fabricante antes de comprar.",
@@ -440,6 +430,16 @@ export const dictionaries = {
         question: "¿Cuándo se activa mi eSIM?",
         answer:
           "Las condiciones varían: algunos planes empiezan al instalarse; otros al conectarse a una red compatible. Revisa las condiciones exactas antes de instalarla. Consulta el inicio de vigencia indicado en el plan seleccionado.",
+      },
+      {
+        question: "¿Cómo instalo mi eSIM?",
+        answer:
+          "Normalmente se instala con un código QR o datos manuales en los ajustes móviles del dispositivo. Necesitarás internet durante la instalación. Sigue las instrucciones de tu plan específico.",
+      },
+      {
+        question: "¿Qué es una eSIM?",
+        answer:
+          "Una eSIM es un perfil SIM digital que instalas en un dispositivo compatible. Los planes de viaje pueden darte internet móvil sin reemplazar tu tarjeta física. Las funciones dependen del plan.",
       },
     ],
     footerDescription:

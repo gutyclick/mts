@@ -50,6 +50,7 @@ import {
 } from "./checkout-coupon";
 import "@/app/checkout-coupons.css";
 import { CartReminder, CartRestore } from "./cart-reminder";
+import { SupportWidget } from "@/components/support/widget";
 import { YappyPayment } from "@/components/portal/yappy-payment";
 
 export function Checkout({
@@ -1177,6 +1178,8 @@ export function Checkout({
                   <ArrowRight size={14} />
                 </Link>
               </p>
+              {/* Replaces the floating button on phones, where it covered the form. */}
+              <SupportWidget locale={locale} inline />
             </div>
           </section>
           <aside

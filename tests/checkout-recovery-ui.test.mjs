@@ -172,6 +172,7 @@ async function checkoutHarness({
     "@/components/portal/yappy-payment": { YappyPayment: "YappyPayment" },
     "./checkout-coupon": { CheckoutCoupon: "CheckoutCoupon" },
     "@/app/checkout-coupons.css": {},
+    "@/components/support/widget": { SupportWidget: "SupportWidget" },
   };
   const exports = {};
   vm.runInNewContext(source, {

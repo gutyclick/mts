@@ -146,3 +146,17 @@ export function selectDefaultPlan(
     resolvePlanSelection(valid, { dataGb: first.dataGb }) ?? first.plans[0]
   );
 }
+
+/**
+ * Splits the data options into those always visible and those behind "More options".
+ * The cheapest one is always visible: home, destinations and search results advertise it as "from".
+ */
+export function splitPlanFamilies(families: PlanFamily[]) {
+  const cheapest = Math.min(...families.map((f) => f.minPriceCents));
+  const visible = (f: PlanFamily) =>
+    f.minPriceCents === cheapest || f.plans.some((p) => !p.moreOptions);
+  return {
+    main: families.filter(visible),
+    more: families.filter((f) => !visible(f)),
+  };
+}

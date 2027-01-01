@@ -5,6 +5,7 @@ import {
   Steps,
   TrustStrip,
 } from "@/components/home/sections";
+import { FAQ } from "@/components/faq";
 import { LearningLinks } from "@/components/learning-links";
 import { isLocale } from "@/lib/i18n";
 import { metadata, siteIdentity } from "@/lib/seo";
@@ -44,6 +45,7 @@ export default async function Home({
       <TrustStrip locale={locale} />
       <PopularDestinations locale={locale} />
       <Steps locale={locale} />
+      <FAQ locale={locale} />
       <LearningLinks locale={locale} />
     </>
   );

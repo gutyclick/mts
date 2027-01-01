@@ -387,3 +387,23 @@
   font-size: 13px;
   line-height: 1.5;
 }
+.checkout-streamlined .checkout-help {
+  flex-wrap: wrap;
+}
+.checkout-streamlined .checkout-help p {
+  flex: 1;
+}
+.checkout-streamlined .checkout-help .trip-support-chat {
+  display: none;
+}
+@media (max-width: 767px) {
+  .checkout-streamlined .checkout-help .trip-support-chat {
+    display: inline-flex;
+    width: 100%;
+    min-height: 46px;
+    border: 1px solid #b9d5f5;
+    background: #fff;
+    color: #155eac;
+    box-shadow: none;
+  }
+}

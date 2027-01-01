@@ -9,6 +9,15 @@ export const guideTopics = {
     es: "que-esim-comprar-para-estados-unidos",
   },
   europe: { en: "best-esim-for-europe", es: "que-esim-comprar-para-europa" },
+  china: { en: "best-esim-for-china", es: "que-esim-comprar-para-china" },
+  germany: {
+    en: "best-esim-for-germany",
+    es: "que-esim-comprar-para-alemania",
+  },
+  ukIreland: {
+    en: "best-esim-for-uk-and-ireland",
+    es: "que-esim-comprar-para-reino-unido-e-irlanda",
+  },
 } as const;
 export type GuideKey = keyof typeof guideTopics;
 export const guideKeys = Object.keys(guideTopics) as GuideKey[];

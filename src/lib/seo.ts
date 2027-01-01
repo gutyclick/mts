@@ -50,6 +50,24 @@ export function localizedMetadata(
   };
 }
 
+/** Search title with the lowest price on sale; long names drop the ending so the price is not cut off. */
+export function destinationTitle(
+  locale: Locale,
+  name: string,
+  lowestCents?: number,
+) {
+  const es = locale === "es";
+  // People search for “Europa”, not for the catalog label “Región Europa”.
+  const place = name.replace(/^Región /, "").replace(/ Region$/, "");
+  const base = es ? `eSIM para ${place}` : `${place} eSIM`;
+  if (!lowestCents)
+    return `${base}: ${es ? "datos y cobertura" : "data plans and coverage"}`;
+  const amount = (lowestCents / 100).toFixed(lowestCents % 100 ? 2 : 0);
+  const priced = `${base} ${es ? "desde" : "from"} USD ${amount}`;
+  const full = `${priced}: ${es ? "planes y cobertura" : "plans and coverage"}`;
+  return full.length <= 52 ? full : priced;
+}
+
 export function absoluteUrl(path: string) {
   return new URL(path, siteUrl).href;
 }

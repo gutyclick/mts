@@ -1,4 +1,4 @@
-import type { GuideKey } from "./guide-routes";
+import { guideKeys, type GuideKey } from "./guide-routes.ts";
 import type { Locale } from "./i18n";
 
 type Section = { title: string; body: string[]; list?: string[] };
@@ -9,6 +9,8 @@ export type Guide = {
   sections: Section[];
   /** Catalog slug whose published plans and prices are shown live. */
   destination?: string;
+  /** Other catalog slugs worth comparing, linked with their current lowest price. */
+  related?: string[];
 };
 // Keep statements general or sourced from the live catalog. No reviews, rankings
 // or coverage promises: prices, networks and activation come from the page's plans.
@@ -173,6 +175,145 @@ export const guides: Record<Locale, Record<GuideKey, Guide>> = {
         },
       ],
     },
+    china: {
+      title: "¿Qué eSIM comprar para China?",
+      description:
+        "Elige tu eSIM para China: cuántos GB llevar, qué pasa con Google y WhatsApp y cuándo te conviene un plan con Hong Kong y Macao. Con precios actualizados.",
+      intro:
+        "Para una o dos semanas en China, 10 GB cubren un uso medio con mapas, traductor y mensajes. Lo más importante es dejar la eSIM instalada antes de viajar.",
+      destination: "china",
+      related: [
+        "hong-kong",
+        "china-mainland-hk-macao",
+        "china-mainland-and-japan-and-south-korea",
+      ],
+      sections: [
+        {
+          title: "¿Funcionan Google y WhatsApp?",
+          body: [
+            "En China continental, servicios como Google, WhatsApp, Instagram y YouTube están restringidos en las redes locales y en el wifi de hoteles, cafés y aeropuertos.",
+            "Una eSIM de viaje puede conectarte a internet desde fuera de China continental. La ficha de cada plan indica esa salida en los datos técnicos, como IP. Con una salida en Singapur o Hong Kong, estas aplicaciones suelen funcionar con datos móviles, pero no podemos garantizar el acceso a un servicio concreto: las condiciones pueden cambiar.",
+            "Si dependes de una aplicación para trabajar, pregúntanos antes de comprar y lleva una alternativa.",
+          ],
+        },
+        {
+          title: "Cuántos GB llevar a China",
+          body: [
+            "Cuenta con usar más datos móviles que en otros viajes si prefieres no depender del wifi del hotel.",
+          ],
+          list: [
+            "Hasta una semana con uso ligero: 3 GB.",
+            "De una a dos semanas con uso medio: 5 o 10 GB.",
+            "Estancias largas, trabajo o video frecuente: 20 GB o más.",
+          ],
+        },
+        {
+          title: "Hong Kong y Macao van aparte",
+          body: [
+            "Un plan de China continental no incluye Hong Kong ni Macao, aunque estén a poca distancia. Si tu ruta pasa por allí, busca un plan que mencione los tres destinos en su cobertura.",
+            "Si combinas China con Japón o Corea del Sur, compara también un plan conjunto.",
+          ],
+        },
+        {
+          title: "Antes de salir",
+          body: [
+            "Instala la eSIM con wifi antes de volar: una vez en China puede ser más difícil descargarla o recibir ayuda. La ficha del plan te dice cuándo empieza a contar la vigencia.",
+          ],
+          list: [
+            "Comprueba que tu teléfono admite eSIM y está liberado. Muchos iPhone comprados en China continental no la incluyen.",
+            "Descarga el mapa, el traductor y los idiomas que vayas a usar sin conexión.",
+            "Prepara tus aplicaciones de pago y transporte mientras estás en casa.",
+            "Guarda en papel o en una foto la dirección del hotel en chino.",
+          ],
+        },
+      ],
+    },
+    germany: {
+      title: "¿Qué eSIM comprar para Alemania?",
+      description:
+        "Guía para elegir tu eSIM para Alemania: cuántos GB llevar, plan nacional o de Europa y qué revisar si vas en tren. Con planes y precios actualizados.",
+      intro:
+        "Para una semana en Alemania con uso medio, 5 GB suelen bastar. Si te quedas dos semanas o vas a cruzar a otro país, compara 10 GB y los planes de Europa.",
+      destination: "germany",
+      related: ["europe-33-areas"],
+      sections: [
+        {
+          title: "Plan de Alemania o de Europa",
+          body: [
+            "Si todo el viaje es en Alemania, empieza por el plan nacional. Si vas a pasar por Austria, Suiza, Francia, Países Bajos o Chequia, mira el regional: usas la misma eSIM al cruzar la frontera.",
+            "Compara los dos precios aunque solo visites Alemania. En algunos tamaños, el plan de Europa puede costar lo mismo o menos.",
+          ],
+        },
+        {
+          title: "Cuántos GB llevar a Alemania",
+          body: ["Elige según tus días y tu forma de usar el móvil:"],
+          list: [
+            "Una escapada a Berlín, Múnich o Hamburgo: de 1 a 3 GB.",
+            "Una semana con mapas, redes y fotos: 5 GB.",
+            "Dos semanas, varias ciudades o internet compartido: 10 GB o más.",
+            "Un mes, estudios o trabajo: 20 GB o más.",
+          ],
+        },
+        {
+          title: "En tren y en carretera",
+          body: [
+            "La señal puede cortarse en túneles, zonas rurales y trayectos rápidos, con cualquier operador. Guarda el billete en el teléfono y descarga el mapa de cada ciudad antes de salir.",
+            "Muchos trenes y estaciones ofrecen wifi. Sirve para descargar contenido y ahorrar datos, pero evita usarlo para operaciones bancarias.",
+          ],
+        },
+        {
+          title: "Ferias y Oktoberfest",
+          body: [
+            "Cuando se junta mucha gente, la red puede ir lenta aunque tengas cobertura. Acuerda un punto de encuentro con tu grupo y lleva las entradas descargadas.",
+          ],
+        },
+      ],
+    },
+    ukIreland: {
+      title: "¿Qué eSIM comprar para Reino Unido e Irlanda?",
+      description:
+        "Londres, Edimburgo, Belfast o Dublín: qué plan cubre cada lugar, cuándo elegir uno de Europa y cuántos GB llevar. Con precios actualizados.",
+      intro:
+        "Reino Unido e Irlanda son dos países y cada uno tiene su plan. Si visitas los dos, busca uno regional que incluya ambos en su cobertura.",
+      destination: "united-kingdom",
+      related: ["ireland", "europe-33-areas"],
+      sections: [
+        {
+          title: "Qué plan cubre cada lugar",
+          body: [
+            "La confusión más común está en Irlanda del Norte, que forma parte de Reino Unido:",
+          ],
+          list: [
+            "Londres, Mánchester, Edimburgo, Glasgow y Cardiff: plan de Reino Unido.",
+            "Belfast y la Calzada de los Gigantes: plan de Reino Unido.",
+            "Dublín, Galway, Cork y los acantilados de Moher: plan de Irlanda.",
+          ],
+        },
+        {
+          title: "Si visitas los dos países",
+          body: [
+            "Una eSIM regional evita cambiar de plan entre Londres y Dublín, o al ir de Dublín a Belfast. Abre la cobertura del plan de Europa y comprueba que aparecen Reino Unido e Irlanda: no todos los planes de Europa los incluyen.",
+            "Cerca de la frontera entre Irlanda e Irlanda del Norte, el teléfono puede conectarse a una red del otro país. Si tu plan no lo cubre, te quedarás sin datos hasta que vuelva a la red correcta.",
+          ],
+        },
+        {
+          title: "Cuántos GB llevar",
+          body: ["Depende de tus días y de cuánto te muevas:"],
+          list: [
+            "Un fin de semana en Londres, Edimburgo o Dublín: de 1 a 3 GB.",
+            "Una semana con mapas, transporte y redes: 5 GB.",
+            "Dos semanas o una ruta en coche: 10 GB.",
+            "Estudios, trabajo o internet compartido: 20 GB o más.",
+          ],
+        },
+        {
+          title: "Tierras Altas, islas y costa oeste",
+          body: [
+            "En las Tierras Altas de Escocia, las islas y la costa oeste de Irlanda hay zonas sin señal, con cualquier operador. Descarga los mapas y avisa de tu ruta antes de salir a caminar o conducir.",
+          ],
+        },
+      ],
+    },
   },
   en: {
     data: {
@@ -320,5 +461,152 @@ export const guides: Record<Locale, Record<GuideKey, Guide>> = {
         },
       ],
     },
+    china: {
+      title: "Which eSIM should I buy for China?",
+      description:
+        "Choose your China eSIM: how much data to take, what happens with Google and WhatsApp, and when to add Hong Kong and Macao. With current prices.",
+      intro:
+        "For one or two weeks in China, 10 GB covers medium use with maps, translation and messages. The most important step is installing the eSIM before you travel.",
+      destination: "china",
+      related: [
+        "hong-kong",
+        "china-mainland-hk-macao",
+        "china-mainland-and-japan-and-south-korea",
+      ],
+      sections: [
+        {
+          title: "Do Google and WhatsApp work?",
+          body: [
+            "In mainland China, services such as Google, WhatsApp, Instagram and YouTube are restricted on local networks and on hotel, café and airport Wi-Fi.",
+            "A travel eSIM can connect you to the internet from outside mainland China. Each plan's page lists that exit point in its technical details, as the IP. With an exit in Singapore or Hong Kong, these apps usually work on mobile data, but we cannot guarantee access to a particular service: conditions can change.",
+            "If you rely on an app for work, ask us before buying and have an alternative ready.",
+          ],
+        },
+        {
+          title: "How much data to take to China",
+          body: [
+            "Expect to use more mobile data than on other trips if you would rather not depend on hotel Wi-Fi.",
+          ],
+          list: [
+            "Up to a week with light use: 3 GB.",
+            "One to two weeks with medium use: 5 or 10 GB.",
+            "Long stays, work or frequent video: 20 GB or more.",
+          ],
+        },
+        {
+          title: "Hong Kong and Macao are separate",
+          body: [
+            "A mainland China plan does not include Hong Kong or Macao, even though they are close by. If your route goes through them, look for a plan that lists all three in its coverage.",
+            "If you are combining China with Japan or South Korea, compare a joint plan too.",
+          ],
+        },
+        {
+          title: "Before you leave",
+          body: [
+            "Install the eSIM on Wi-Fi before you fly: once in China it can be harder to download it or get help. The plan's page tells you when validity starts.",
+          ],
+          list: [
+            "Check that your phone supports eSIM and is unlocked. Many iPhones bought in mainland China do not include it.",
+            "Download your map, translator and languages for offline use.",
+            "Set up your payment and transport apps while you are still at home.",
+            "Keep your hotel's address in Chinese on paper or in a photo.",
+          ],
+        },
+      ],
+    },
+    germany: {
+      title: "Which eSIM should I buy for Germany?",
+      description:
+        "How to choose your Germany eSIM: how much data to take, country or Europe plan, and what to check if you travel by train. With current plans and prices.",
+      intro:
+        "For a week in Germany with medium use, 5 GB is usually enough. If you are staying two weeks or crossing into another country, compare 10 GB and the Europe plans.",
+      destination: "germany",
+      related: ["europe-33-areas"],
+      sections: [
+        {
+          title: "Germany plan or Europe plan",
+          body: [
+            "If your whole trip is in Germany, start with the country plan. If you will pass through Austria, Switzerland, France, the Netherlands or Czechia, look at the regional one: you keep the same eSIM across the border.",
+            "Compare both prices even if you are only visiting Germany. In some sizes, the Europe plan can cost the same or less.",
+          ],
+        },
+        {
+          title: "How much data to take to Germany",
+          body: ["Choose by your days and how you use your phone:"],
+          list: [
+            "A short break in Berlin, Munich or Hamburg: 1 to 3 GB.",
+            "A week with maps, social media and photos: 5 GB.",
+            "Two weeks, several cities or a shared connection: 10 GB or more.",
+            "A month, studies or work: 20 GB or more.",
+          ],
+        },
+        {
+          title: "On trains and on the road",
+          body: [
+            "Signal can drop in tunnels, rural areas and on fast routes, with any operator. Save your ticket on your phone and download each city's map before you set off.",
+            "Many trains and stations offer Wi-Fi. It is useful for downloads and saving data, but avoid it for banking.",
+          ],
+        },
+        {
+          title: "Trade fairs and Oktoberfest",
+          body: [
+            "When a lot of people gather, the network can be slow even where you have coverage. Agree on a meeting point with your group and keep your tickets downloaded.",
+          ],
+        },
+      ],
+    },
+    ukIreland: {
+      title: "Which eSIM should I buy for the UK and Ireland?",
+      description:
+        "London, Edinburgh, Belfast or Dublin: which plan covers each place, when to choose a Europe plan and how much data to take. With current prices.",
+      intro:
+        "The United Kingdom and Ireland are two countries, each with its own plan. If you are visiting both, look for a regional one that lists both in its coverage.",
+      destination: "united-kingdom",
+      related: ["ireland", "europe-33-areas"],
+      sections: [
+        {
+          title: "Which plan covers each place",
+          body: [
+            "The most common mix-up is Northern Ireland, which is part of the United Kingdom:",
+          ],
+          list: [
+            "London, Manchester, Edinburgh, Glasgow and Cardiff: United Kingdom plan.",
+            "Belfast and the Giant's Causeway: United Kingdom plan.",
+            "Dublin, Galway, Cork and the Cliffs of Moher: Ireland plan.",
+          ],
+        },
+        {
+          title: "If you are visiting both countries",
+          body: [
+            "A regional eSIM saves you changing plans between London and Dublin, or when going from Dublin to Belfast. Open the Europe plan's coverage and check that the United Kingdom and Ireland are listed: not every Europe plan includes them.",
+            "Near the border between Ireland and Northern Ireland, your phone may connect to a network in the other country. If your plan does not cover it, you will have no data until it returns to the right network.",
+          ],
+        },
+        {
+          title: "How much data to take",
+          body: ["It depends on your days and how much you move around:"],
+          list: [
+            "A weekend in London, Edinburgh or Dublin: 1 to 3 GB.",
+            "A week with maps, transport and social media: 5 GB.",
+            "Two weeks or a road trip: 10 GB.",
+            "Studies, work or a shared connection: 20 GB or more.",
+          ],
+        },
+        {
+          title: "Highlands, islands and the west coast",
+          body: [
+            "The Scottish Highlands, the islands and Ireland's west coast have areas with no signal, with any operator. Download your maps and tell someone your route before hiking or driving.",
+          ],
+        },
+      ],
+    },
   },
 };
+
+/** The guide to offer from a destination page: its own first, then one that compares it. */
+export function guideForDestination(slug: string) {
+  return (
+    guideKeys.find((key) => guides.en[key].destination === slug) ??
+    guideKeys.find((key) => guides.en[key].related?.includes(slug))
+  );
+}

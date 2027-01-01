@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  destinationTitle,
   metadata,
   localizedMetadata,
   breadcrumbSchema,
@@ -103,5 +104,28 @@ test("regional related links only recommend explicitly covered published countri
   assert.deepEqual(
     result.map((x) => x.slug),
     ["panama"],
+  );
+});
+
+test("destination titles show the real lowest price and never an invented one", () => {
+  assert.equal(
+    destinationTitle("es", "China", 400),
+    "eSIM para China desde USD 4: planes y cobertura",
+  );
+  assert.equal(
+    destinationTitle("en", "China", 450),
+    "China eSIM from USD 4.50: plans and coverage",
+  );
+  assert.equal(
+    destinationTitle("es", "República Centroafricana", 1200),
+    "eSIM para República Centroafricana desde USD 12",
+  );
+  assert.equal(
+    destinationTitle("es", "China"),
+    "eSIM para China: datos y cobertura",
+  );
+  assert.equal(
+    destinationTitle("es", "Región Europa", 500),
+    "eSIM para Europa desde USD 5: planes y cobertura",
   );
 });

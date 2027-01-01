@@ -16,7 +16,7 @@ import {
 } from "../src/lib/approved-catalog.ts";
 import { equivalentPath, pathFor } from "../src/lib/i18n.ts";
 import { guideKeys, guidePath } from "../src/lib/guide-routes.ts";
-import { guides } from "../src/lib/guide-content.ts";
+import { guideForDestination, guides } from "../src/lib/guide-content.ts";
 import { destinationFromPath } from "../src/lib/analytics/model.ts";
 import { catalogDestinations } from "../src/lib/catalog.ts";
 
@@ -117,6 +117,15 @@ test("guides exist in both languages, keep their pair and avoid unverifiable cla
       guidePath("en", key),
     );
     assert.equal(guides.es[key].destination, guides.en[key].destination);
+    assert.deepEqual(guides.es[key].related, guides.en[key].related);
+    for (const slug of [
+      guides.es[key].destination,
+      ...(guides.es[key].related ?? []),
+    ])
+      assert.ok(
+        !slug || catalogDestinations.some((d) => d.slug === slug),
+        slug,
+      );
     for (const locale of ["es", "en"]) {
       const guide = guides[locale][key];
       assert.ok(guide.description.length <= 165, guide.description);
@@ -124,6 +133,9 @@ test("guides exist in both languages, keep their pair and avoid unverifiable cla
     }
   }
   assert.equal(equivalentPath("/es/guias", "en"), "/en/guides");
+  assert.equal(guideForDestination("europe-33-areas"), "europe");
+  assert.equal(guideForDestination("ireland"), "ukIreland");
+  assert.equal(guideForDestination("panama"), undefined);
 });
 test("the proxy keeps campaign parameters on redirects", () => {
   const source = readFileSync("src/proxy.ts", "utf8");

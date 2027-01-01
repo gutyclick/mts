@@ -160,6 +160,14 @@ async function GuideArticle({
   const plans = (live?.plans ?? [])
     .filter((plan) => plan.retailPriceCents)
     .sort((a, b) => a.dataGb - b.dataGb || a.days - b.days);
+  const related = (await Promise.all((guide.related ?? []).map(guidePlans)))
+    .filter((item) => item !== null)
+    .flatMap((item) => {
+      const cheapest = item.plans
+        .filter((plan) => plan.retailPriceCents)
+        .sort((a, b) => a.retailPriceCents! - b.retailPriceCents!)[0];
+      return cheapest ? [{ ...item, cheapest }] : [];
+    });
   return (
     <div className="container travel-guide">
       <JsonLd
@@ -206,6 +214,28 @@ async function GuideArticle({
                     </span>
                     <strong>
                       <OfferPrice plan={plan} locale={locale} />
+                    </strong>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {related.length > 0 && (
+          <section>
+            <h2>{es ? "Compara también" : "Also compare"}</h2>
+            <ul className="travel-guide-plans">
+              {related.map(({ destination, cheapest }) => (
+                <li key={destination.slug}>
+                  <Link href={pathFor(locale, undefined, destination.slug)}>
+                    <span>
+                      {es
+                        ? `eSIM para ${destination.name.es}`
+                        : `${destination.name.en} eSIM`}
+                    </span>
+                    <strong>
+                      {es ? "Desde " : "From "}
+                      <OfferPrice plan={cheapest} locale={locale} />
                     </strong>
                   </Link>
                 </li>

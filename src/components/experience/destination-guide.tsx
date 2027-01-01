@@ -18,6 +18,8 @@ import { relatedCoverageDestinations } from "@/lib/destination-links";
 import { getDestinations } from "@/lib/catalog-server";
 import { experienceCopy } from "@/lib/experience-copy";
 import { experiencePath } from "@/lib/experience-routes";
+import { guideForDestination, guides } from "@/lib/guide-content";
+import { guidePath } from "@/lib/guide-routes";
 
 export async function DestinationGuide({
   locale,
@@ -37,6 +39,7 @@ export async function DestinationGuide({
     await getDestinations(),
     locale,
   );
+  const travelGuide = guideForDestination(destination.slug);
   return (
     <div className="destination-guide">
       <section
@@ -54,6 +57,15 @@ export async function DestinationGuide({
               : `Your eSIM for ${content.name}`}
           </h2>
           <p>{content.selectionSummary}</p>
+          {travelGuide && (
+            <Link
+              className="destination-faq-link"
+              href={guidePath(locale, travelGuide)}
+            >
+              {guides[locale][travelGuide].title}
+              <ArrowRight size={17} aria-hidden="true" />
+            </Link>
+          )}
           <div className="destination-editorial-facts">
             <div>
               <h3>

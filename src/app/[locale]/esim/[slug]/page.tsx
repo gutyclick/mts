@@ -2,13 +2,14 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { destinationContent } from "@/lib/destination-content";
 import {
   getDestination,
+  getLowestPrices,
   getPublishedPlans,
   getRegionalCoverageOptions,
 } from "@/lib/catalog-server";
 import { destinations } from "@/lib/catalog";
 import { isLocale, locales, pathFor } from "@/lib/i18n";
 import { internalSlug, localizedSlug } from "@/lib/destination-slugs";
-import { metadata } from "@/lib/seo";
+import { destinationTitle, metadata } from "@/lib/seo";
 import { DestinationPlanPage } from "@/components/experience/destination-plan-page";
 export function generateStaticParams() {
   return locales.flatMap((locale) =>
@@ -33,9 +34,11 @@ export async function generateMetadata({
       : requested;
   return metadata(
     locale,
-    locale === "es"
-      ? `eSIM para ${destination.name[locale]}: datos y cobertura`
-      : `${destination.name[locale]} eSIM: data plans and coverage`,
+    destinationTitle(
+      locale,
+      destination.name[locale],
+      (await getLowestPrices([destination]))[destination.slug],
+    ),
     destinationContent(
       locale,
       destination,

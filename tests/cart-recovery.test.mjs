@@ -98,7 +98,7 @@ test("queue never reminds buyers who paid, are paying, withdrew, opted out or we
   const db = new PGlite();
   try {
     await db.exec(
-      "create role anon;create role authenticated;create role service_role bypassrls;create table admin_memberships(user_id uuid primary key);create table operational_email_events(id text primary key,email_id text,kind text);create table checkout_orders(id uuid primary key default gen_random_uuid(),status text,livemode boolean default true,payment_in_progress boolean default false,billing_email text,browser_hash text,amount_total integer default 900,paid_at timestamptz);",
+      "create role anon;create role authenticated;create role service_role bypassrls;create table admin_memberships(user_id uuid primary key);create table operational_email_events(id text primary key,email_id uuid,kind text);create table checkout_orders(id uuid primary key default gen_random_uuid(),status text,livemode boolean default true,payment_in_progress boolean default false,billing_email text,browser_hash text,amount_total integer default 900,paid_at timestamptz);",
     );
     await db.exec(
       readFileSync(

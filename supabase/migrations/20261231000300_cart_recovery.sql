@@ -56,7 +56,7 @@ begin
   c.updated_at<now()-interval '24 hours'
   or exists(select 1 from public.cart_recovery_optouts x where x.email_hash=c.email_hash)
   or exists(select 1 from public.cart_recoveries s where s.email_hash=c.email_hash and s.sent_at>now()-interval '7 days')
-  or exists(select 1 from public.cart_recoveries s join public.operational_email_events e on e.email_id=s.email_id
+  or exists(select 1 from public.cart_recoveries s join public.operational_email_events e on e.email_id::text=s.email_id
    where s.email_hash=c.email_hash and e.kind in ('email.bounced','email.complained','email.suppressed'))
   -- Paid, or a payment whose result is not known yet: never remind.
   or exists(select 1 from public.checkout_orders o where (o.browser_hash=c.browser_hash or lower(trim(o.billing_email))=c.email)

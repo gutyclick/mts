@@ -32,7 +32,7 @@ export function CartReminder({
     if (!checked) {
       if (saved.current) {
         saved.current = false;
-        post("/api/cart-recovery", { action: "cancel" }).catch(() => {});
+        post("/api/checkout/reminder", { action: "cancel" }).catch(() => {});
       }
       return;
     }
@@ -42,7 +42,7 @@ export function CartReminder({
       // Set before sending so a later withdrawal always reaches the server.
       saved.current = true;
       post(
-        "/api/cart-recovery",
+        "/api/checkout/reminder",
         {
           action: "save",
           consent: "cart-reminder-v1",

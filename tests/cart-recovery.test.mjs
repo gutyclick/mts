@@ -250,3 +250,24 @@ test("queue never reminds buyers who paid, are paying, withdrew, opted out or we
     await db.close();
   }
 });
+test("the reminder is saved where the checkout browser cookie is sent", () => {
+  const path = readFileSync(
+    "src/app/api/checkout/config/route.ts",
+    "utf8",
+  ).match(/path: "([^"]+)"/)[1];
+  const client = readFileSync(
+    "src/components/commerce/cart-reminder.tsx",
+    "utf8",
+  );
+  const calls = [...client.matchAll(/"(\/api\/[^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual([...new Set(calls)].sort(), [
+    "/api/cart-recovery/restore",
+    "/api/checkout/reminder",
+  ]);
+  assert.ok("/api/checkout/reminder".startsWith(`${path}/`));
+  assert.ok(
+    readFileSync("src/app/api/checkout/reminder/route.ts", "utf8").includes(
+      "browserCookie",
+    ),
+  );
+});

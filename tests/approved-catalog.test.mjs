@@ -119,3 +119,15 @@ test("the public projection never contains supplier economics or B2B price field
     /provider_cost|b2b_price|aliada_cents|premium_cents|wholesale/,
   );
 });
+test("the five main European countries never cost more than the Europe plan", () => {
+  const price = (id) => {
+    const p = manifest[id];
+    return p.offerGroup === "Ancla" ? p.salePriceCents : p.regularPriceCents;
+  };
+  for (const code of ["ES", "FR", "IT", "DE", "GB"])
+    for (const size of ["1_7", "3_30", "5_30", "10_30", "20_30"])
+      assert.ok(
+        price(`${code}_${size}`) <= price(`EU-33_${size}`),
+        code + size,
+      );
+});
